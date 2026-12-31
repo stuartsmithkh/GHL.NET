@@ -7,6 +7,7 @@ on:
 
 permissions:
   contents: write
+  id-token: write
 
 jobs:
   release:
@@ -26,7 +27,12 @@ jobs:
         run: |
           version=$(grep -oP '(?<=<Version>)[^<]+' GHL.NET.csproj | head -1)
           echo "version=$version" >> "$GITHUB_OUTPUT"
-          if git rev-parse -q --verify "refs/tags/v$version" >/dev/null; then
+          tag_exists=false
+          git rev-parse -q --verify "refs/tags/v$version" >/dev/null && tag_exists=true
+          # Push-triggered runs only release versions that were never tagged.
+          # Manual runs (workflow_dispatch) always proceed, so an existing
+          # version can still be (re)published to NuGet.
+          if [ "$tag_exists" = true ] && [ "${{ github.event_name }}" != "workflow_dispatch" ]; then
             echo "skip=true" >> "$GITHUB_OUTPUT"
           else
             echo "skip=false" >> "$GITHUB_OUTPUT"
@@ -49,22 +55,27 @@ jobs:
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
         run: |
-          gh release create "v${{ steps.ver.outputs.version }}" \
-            artifacts/GHL.NET.${{ steps.ver.outputs.version }}.nupkg \
-            --title "v${{ steps.ver.outputs.version }}" \
+          version="${{ steps.ver.outputs.version }}"
+          if gh release view "v$version" >/dev/null 2>&1; then
+            echo "Release v$version already exists; skipping creation."
+            exit 0
+          fi
+          gh release create "v$version" \
+            "artifacts/GHL.NET.$version.nupkg" \
+            --title "v$version" \
             --generate-notes
+
+      - name: NuGet login (OIDC to short-lived API key)
+        if: steps.ver.outputs.skip != 'true'
+        uses: NuGet/login@v1
+        id: login
+        with:
+          user: ${{ vars.NUGET_USER }}
 
       - name: NuGet push
         if: steps.ver.outputs.skip != 'true'
-        env:
-          NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
-        shell: bash
         run: |
-          if [ -z "$NUGET_API_KEY" ]; then
-            echo "NUGET_API_KEY secret is not set; skipping NuGet push."
-            exit 0
-          fi
           dotnet nuget push "artifacts/GHL.NET.${{ steps.ver.outputs.version }}.nupkg" \
-            --api-key "$NUGET_API_KEY" \
+            --api-key "${{ steps.login.outputs.NUGET_API_KEY }}" \
             --source https://api.nuget.org/v3/index.json \
             --skip-duplicate
