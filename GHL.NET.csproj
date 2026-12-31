@@ -1,0 +1,98 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<!-- Multi-target: net11.0 for modern .NET consumers, netstandard2.0 for
+		     .NET Framework 4.6.1+ / Unity / older runtimes. -->
+		<TargetFrameworks>net11.0;netstandard2.0</TargetFrameworks>
+		<ImplicitUsings>enable</ImplicitUsings>
+		<Nullable>enable</Nullable>
+		<LangVersion>latest</LangVersion>
+		<RootNamespace>GHL.NET</RootNamespace>
+		<PackageId>GHL.NET</PackageId>
+		<Version>1.0.0</Version>
+		<Authors>stuartsmithkh</Authors>
+		<Description>C# client for the GoHighLevel (HighLevel) API v2/v3/v4, generated with NSwag from the official highlevel-api-docs OpenAPI specs.</Description>
+		<PackageLicenseExpression>MIT</PackageLicenseExpression>
+		<PackageTags>gohighlevel;ghl;ghl-api;highlevel;csharp;dotnet;sdk;api-client;nswag;openapi</PackageTags>
+		<PackageReadmeFile>README.md</PackageReadmeFile>
+		<RepositoryType>git</RepositoryType>
+		<RepositoryUrl>https://github.com/stuartsmithkh/GHL.NET</RepositoryUrl>
+		<NoWarn>$(NoWarn);CS1591;CS0108;CS0114;CS0649;CS0612;CS0472;CS3016;CS1573;CS8765;CS8600;CS8601;CS8602;CS8603;CS8604;CS8618;CS8625;CS8613;CS8619;CS8631;CS8767;CS8769;CS8981</NoWarn>
+		<GenerateDocumentationFile>true</GenerateDocumentationFile>
+		<!-- Client generation defaults OFF: normal builds compile the checked-in
+		     sources in Generated/. Opt in with -p:GenerateHighlevelClient=true
+		     (e.g. in CI); generation then runs only when Generated/ is empty
+		     (tracked by a sentinel), so repeated opt-in builds stay fast. Use
+		     regenerate.ps1 to force a regeneration. -->
+		<GenerateHighlevelClient Condition=" '$(GenerateHighlevelClient)' == '' ">false</GenerateHighlevelClient>
+	</PropertyGroup>
+
+	<PropertyGroup>
+		<!-- Where the NSwag-generated sources are written -->
+		<HighlevelClientOutputDir>$(MSBuildThisFileDirectory)Generated</HighlevelClientOutputDir>
+		<!-- Cache location for the GoHighLevel API docs repo. ensure-docs.ps1
+		     clones/updates it on demand; prepare-specs.ps1 bootstraps if missing.
+		     Override with -p:HighlevelDocsRoot=<path> to use a different checkout. -->
+		<HighlevelDocsRoot>$(LOCALAPPDATA)\highlevel-client\highlevel-api-docs</HighlevelDocsRoot>
+		<!-- Single spec-cache location shared by all TFMs and by the outer build. -->
+		<GhlSpecsDir>$(MSBuildProjectDirectory)\obj\ghl-specs</GhlSpecsDir>
+	</PropertyGroup>
+
+	<!-- Generation sentinel: written by generate-clients.ps1 as its last step.
+	     Generation runs only while the sentinel is missing; ensure-generated.ps1
+	     serializes concurrent per-TFM builds with a lock file (the solution
+	     build dispatches one inner MSBuild process per TFM, in parallel). -->
+	<PropertyGroup>
+		<_GenerationSentinel>$(HighlevelClientOutputDir)\.generation-complete</_GenerationSentinel>
+	</PropertyGroup>
+
+	<!-- Generated clients use Newtonsoft.Json attributes and serialization. -->
+	<ItemGroup>
+		<PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+		<!-- NSwag 14 emits [Required] from System.ComponentModel.DataAnnotations,
+		     which netstandard2.0 lacks; this shim package supplies it. -->
+		<PackageReference Include="System.ComponentModel.Annotations" Version="5.0.0" Condition=" '$(TargetFramework)' == 'netstandard2.0' " />
+		<!-- The GenerateHighlevelClients target adds Generated/**/*.cs as Compile
+		     items after generation. Remove them from the SDK's default glob so
+		     they are never specified twice (CS2002). -->
+		<Compile Remove="Generated\**\*.cs" />
+		<!-- smoke-test/ is a separate project inside this folder; keep its
+		     sources out of the library's default compile glob. -->
+		<Compile Remove="smoke-test/**/*.cs" />
+		<None Remove="smoke-test/**" />
+		<None Include="README.md" Pack="true" PackagePath="\" />
+		<None Include="LICENSE" Pack="true" PackagePath="\" />
+	</ItemGroup>
+
+	<ItemGroup Condition=" '$(GenerateHighlevelClient)' == 'true' ">
+		<PackageReference Include="NSwag.MSBuild" Version="14.8.0">
+			<IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+			<PrivateAssets>all</PrivateAssets>
+		</PackageReference>
+	</ItemGroup>
+
+	<!--
+    Ensure the generated clients exist before compiling, for every TFM and on
+    every build (fast no-op when the sentinel is present). ensure-generated.ps1
+    generates at most once across concurrent builds via a lock file: the first
+    build to arrive generates; others block on the lock and then skip.
+
+    The Compile items are added here (after the Exec) because MSBuild evaluates
+    globs before targets run - on a clean build a static ItemGroup would see an
+    empty Generated folder. The default glob is removed in the package
+    ItemGroup above, so there are never CS2002 duplicates.
+  -->
+	<Target Name="EnsureHighlevelClients" BeforeTargets="CoreCompile" Condition=" '$(GenerateHighlevelClient)' == 'true' ">
+		<Exec Condition=" !Exists('$(_GenerationSentinel)') " Command="powershell -NoProfile -ExecutionPolicy Bypass -File &quot;$(MSBuildThisFileDirectory)ensure-generated.ps1&quot; -NswagExe &quot;$(NSwagDir_Net80)dotnet-nswag.dll&quot; -DocsRoot &quot;$(HighlevelDocsRoot)&quot; -SpecsRoot &quot;$(GhlSpecsDir)&quot; -OutputDir &quot;$(HighlevelClientOutputDir)&quot; -LockFile &quot;$(MSBuildProjectDirectory)\obj\ghl-generation.lock&quot;" />
+		<ItemGroup>
+			<FileWrites Include="$(HighlevelClientOutputDir)\**\*.cs" />
+			<Compile Include="$(HighlevelClientOutputDir)\**\*.cs" />
+		</ItemGroup>
+	</Target>
+
+	<!-- When generation is disabled, still compile the checked-in sources. -->
+	<ItemGroup Condition=" '$(GenerateHighlevelClient)' != 'true' ">
+		<Compile Include="$(HighlevelClientOutputDir)\**\*.cs" />
+	</ItemGroup>
+
+</Project>
