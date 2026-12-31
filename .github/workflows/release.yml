@@ -70,7 +70,7 @@ jobs:
         uses: NuGet/login@v1
         id: login
         with:
-          user: ${{ vars.NUGET_USER }}
+          user: stuartsmithkh
 
       - name: NuGet push
         if: steps.ver.outputs.skip != 'true'
