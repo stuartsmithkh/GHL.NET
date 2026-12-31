@@ -35,6 +35,27 @@ GHL.NET.V3.<Spec>   e.g. GHL.NET.V3.Calendars.CalendarsClient
 GHL.NET.V4.<Spec>   e.g. GHL.NET.V4.Courses.CoursesClient
 ```
 
+## Installation
+
+### nuget.org
+
+```sh
+dotnet add package GHL.NET
+```
+
+### GitHub Packages
+
+The same package is published to [GitHub Packages](https://docs.github.com/en/packages/working-with-a-github-packages-registry/working-with-the-nuget-registry) as well. Package visibility follows this repository's visibility. GitHub Packages requires a personal access token (classic) with `read:packages` for **all** operations, including public packages.
+
+```sh
+dotnet nuget add source https://nuget.pkg.github.com/stuartsmithkh/index.json \
+  --name github \
+  --username <your-github-username> \
+  --password <PAT-with-read-packages>
+
+dotnet add package GHL.NET
+```
+
 ## Usage
 
 ```csharp
