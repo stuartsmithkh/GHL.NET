@@ -6,9 +6,12 @@ full GoHighLevel API surface (v2, v3, v4), generated with
 [highlevel-api-docs](https://github.com/GoHighLevel/highlevel-api-docs)
 OpenAPI specs. Targets modern .NET **and** .NET Framework / Unity.
 
+[![CI](https://github.com/stuartsmithkh/GHL.NET/actions/workflows/ci.yml/badge.svg)](https://github.com/stuartsmithkh/GHL.NET/actions/workflows/ci.yml)
+[![Release](https://github.com/stuartsmithkh/GHL.NET/actions/workflows/release.yml/badge.svg)](https://github.com/stuartsmithkh/GHL.NET/actions/workflows/release.yml)
 [![NuGet](https://img.shields.io/nuget/v/GHL.NET.svg)](https://www.nuget.org/packages/GHL.NET)
+[![Downloads](https://img.shields.io/nuget/dt/GHL.NET.svg)](https://www.nuget.org/packages/GHL.NET)
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![.NET](https://img.shields.io/badge/.NET-net11.0%20%7C%20netstandard2.0-512BD4)
+[![.NET](https://img.shields.io/badge/.NET-net11.0%20%7C%20netstandard2.0-512BD4)](https://dotnet.microsoft.com/download/dotnet/11.0)
 
 ## Features
 
