@@ -195,8 +195,8 @@ namespace GHL.NET.V4.CountdownTimer
         #pragma warning restore 8618
 
         private System.Net.Http.HttpClient _httpClient;
-        private static System.Lazy<Newtonsoft.Json.JsonSerializerSettings> _settings = new System.Lazy<Newtonsoft.Json.JsonSerializerSettings>(CreateSerializerSettings, true);
-        private Newtonsoft.Json.JsonSerializerSettings _instanceSettings;
+        private static System.Lazy<System.Text.Json.JsonSerializerOptions> _settings = new System.Lazy<System.Text.Json.JsonSerializerOptions>(CreateSerializerSettings, true);
+        private System.Text.Json.JsonSerializerOptions _instanceSettings;
 
     #pragma warning disable CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider declaring as nullable.
         public CountdownTimerClient(System.Net.Http.HttpClient httpClient)
@@ -207,9 +207,9 @@ namespace GHL.NET.V4.CountdownTimer
             Initialize();
         }
 
-        private static Newtonsoft.Json.JsonSerializerSettings CreateSerializerSettings()
+        private static System.Text.Json.JsonSerializerOptions CreateSerializerSettings()
         {
-            var settings = new Newtonsoft.Json.JsonSerializerSettings();
+            var settings = new System.Text.Json.JsonSerializerOptions();
             UpdateJsonSerializerSettings(settings);
             return settings;
         }
@@ -225,9 +225,9 @@ namespace GHL.NET.V4.CountdownTimer
             }
         }
 
-        protected Newtonsoft.Json.JsonSerializerSettings JsonSerializerSettings { get { return _instanceSettings ?? _settings.Value; } }
+        protected System.Text.Json.JsonSerializerOptions JsonSerializerSettings { get { return _instanceSettings ?? _settings.Value; } }
 
-        static partial void UpdateJsonSerializerSettings(Newtonsoft.Json.JsonSerializerSettings settings);
+        static partial void UpdateJsonSerializerSettings(System.Text.Json.JsonSerializerOptions settings);
 
         partial void Initialize();
 
@@ -448,8 +448,8 @@ namespace GHL.NET.V4.CountdownTimer
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("POST");
@@ -872,8 +872,8 @@ namespace GHL.NET.V4.CountdownTimer
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("PATCH");
@@ -1176,10 +1176,10 @@ namespace GHL.NET.V4.CountdownTimer
                 var responseText = await ReadAsStringAsync(response.Content, cancellationToken).ConfigureAwait(false);
                 try
                 {
-                    var typedBody = Newtonsoft.Json.JsonConvert.DeserializeObject<T>(responseText, JsonSerializerSettings);
+                    var typedBody = System.Text.Json.JsonSerializer.Deserialize<T>(responseText, JsonSerializerSettings);
                     return new ObjectResponseResult<T>(typedBody, responseText);
                 }
-                catch (Newtonsoft.Json.JsonException exception)
+                catch (System.Text.Json.JsonException exception)
                 {
                     var message = "Could not deserialize the response body string as " + typeof(T).FullName + ".";
                     throw new ApiException(message, (int)response.StatusCode, responseText, headers, exception);
@@ -1190,15 +1190,12 @@ namespace GHL.NET.V4.CountdownTimer
                 try
                 {
                     using (var responseStream = await ReadAsStreamAsync(response.Content, cancellationToken).ConfigureAwait(false))
-                    using (var streamReader = new System.IO.StreamReader(responseStream))
-                    using (var jsonTextReader = new Newtonsoft.Json.JsonTextReader(streamReader))
                     {
-                        var serializer = Newtonsoft.Json.JsonSerializer.Create(JsonSerializerSettings);
-                        var typedBody = serializer.Deserialize<T>(jsonTextReader);
+                        var typedBody = await System.Text.Json.JsonSerializer.DeserializeAsync<T>(responseStream, JsonSerializerSettings, cancellationToken).ConfigureAwait(false);
                         return new ObjectResponseResult<T>(typedBody, string.Empty);
                     }
                 }
-                catch (Newtonsoft.Json.JsonException exception)
+                catch (System.Text.Json.JsonException exception)
                 {
                     var message = "Could not deserialize the response body stream as " + typeof(T).FullName + ".";
                     throw new ApiException(message, (int)response.StatusCode, string.Empty, headers, exception);
@@ -1268,18 +1265,18 @@ namespace GHL.NET.V4.CountdownTimer
         /// <summary>
         /// HTTP status code for invalid location access
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("statusCode", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("statusCode")]
         public double StatusCode { get; set; }
 
         /// <summary>
         /// Error message describing the location access failure
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         public string Message { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -1295,30 +1292,30 @@ namespace GHL.NET.V4.CountdownTimer
         /// <summary>
         /// Label for days unit
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("days", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("days")]
         public string Days { get; set; }
 
         /// <summary>
         /// Label for hours unit
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("hours", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("hours")]
         public string Hours { get; set; }
 
         /// <summary>
         /// Label for minutes unit
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("minutes", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("minutes")]
         public string Minutes { get; set; }
 
         /// <summary>
         /// Label for seconds unit
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("seconds", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("seconds")]
         public string Seconds { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -1334,30 +1331,30 @@ namespace GHL.NET.V4.CountdownTimer
         /// <summary>
         /// Show days
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("days", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("days")]
         public bool Days { get; set; }
 
         /// <summary>
         /// Show hours
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("hours", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("hours")]
         public bool Hours { get; set; }
 
         /// <summary>
         /// Show minutes
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("minutes", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("minutes")]
         public bool Minutes { get; set; }
 
         /// <summary>
         /// Show seconds
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("seconds", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("seconds")]
         public bool Seconds { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -1373,30 +1370,30 @@ namespace GHL.NET.V4.CountdownTimer
         /// <summary>
         /// Top padding in px
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("top", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("top")]
         public double Top { get; set; }
 
         /// <summary>
         /// Bottom padding in px
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("bottom", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("bottom")]
         public double Bottom { get; set; }
 
         /// <summary>
         /// Left padding in px
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("left", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("left")]
         public double Left { get; set; }
 
         /// <summary>
         /// Right padding in px
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("right", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("right")]
         public double Right { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -1412,150 +1409,150 @@ namespace GHL.NET.V4.CountdownTimer
         /// <summary>
         /// Counter font size in px
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("counterFontSize", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("counterFontSize")]
         public double CounterFontSize { get; set; }
 
         /// <summary>
         /// Counter font family
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("counterFontFamily", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("counterFontFamily")]
         public string CounterFontFamily { get; set; }
 
         /// <summary>
         /// Counter font weight
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("counterFontWeight", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("counterFontWeight")]
         public string CounterFontWeight { get; set; }
 
         /// <summary>
         /// Label font size in px
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("labelFontSize", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("labelFontSize")]
         public double LabelFontSize { get; set; }
 
         /// <summary>
         /// Label font family
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("labelFontFamily", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("labelFontFamily")]
         public string LabelFontFamily { get; set; }
 
         /// <summary>
         /// Label font weight
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("labelFontWeight", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("labelFontWeight")]
         public string LabelFontWeight { get; set; }
 
         /// <summary>
         /// Digit color (hex)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("digitColor", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("digitColor")]
         public string DigitColor { get; set; }
 
         /// <summary>
         /// Label color (hex)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("labelColor", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("labelColor")]
         public string LabelColor { get; set; }
 
         /// <summary>
         /// Separator color (hex)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("separatorColor", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("separatorColor")]
         public string SeparatorColor { get; set; }
 
         /// <summary>
         /// Background color (hex)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("backgroundColor", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("backgroundColor")]
         public string BackgroundColor { get; set; }
 
         /// <summary>
         /// Circle border color (hex)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("circleBorderColor", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("circleBorderColor")]
         public string CircleBorderColor { get; set; }
 
         /// <summary>
         /// Circle fill color (hex)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("circleFillColor", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("circleFillColor")]
         public string CircleFillColor { get; set; }
 
         /// <summary>
         /// Box color (hex)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("boxColor", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("boxColor")]
         public string BoxColor { get; set; }
 
         /// <summary>
         /// Border color (hex)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("borderColor", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("borderColor")]
         public string BorderColor { get; set; }
 
         /// <summary>
         /// Transparent background
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("isTransparent", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("isTransparent")]
         public bool IsTransparent { get; set; }
 
         /// <summary>
         /// Show separator between units
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("hasSeparator", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("hasSeparator")]
         public bool HasSeparator { get; set; }
 
         /// <summary>
         /// Show filling border animation
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("hasFillingBorder", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("hasFillingBorder")]
         public bool HasFillingBorder { get; set; }
 
         /// <summary>
         /// Show box color behind digits
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("hasBoxColor", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("hasBoxColor")]
         public bool HasBoxColor { get; set; }
 
         /// <summary>
         /// Unit labels
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("labels", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("labels")]
         public DesignLabelsDto Labels { get; set; }
 
         /// <summary>
         /// Unit visibility toggles
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("unitVisibility", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("unitVisibility")]
         public UnitVisibilityDto UnitVisibility { get; set; }
 
         /// <summary>
         /// Border radius in px
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("borderRadius", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("borderRadius")]
         public double BorderRadius { get; set; }
 
         /// <summary>
         /// Enable padding
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("hasPadding", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("hasPadding")]
         public bool HasPadding { get; set; }
 
         /// <summary>
         /// Padding values
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("padding", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("padding")]
         public PaddingDto Padding { get; set; }
 
         /// <summary>
         /// Preview image URL from template
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("previewUrl", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("previewUrl")]
         public string PreviewUrl { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -1571,157 +1568,157 @@ namespace GHL.NET.V4.CountdownTimer
         /// <summary>
         /// Timer ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Id { get; set; }
 
         /// <summary>
         /// Timer name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Name { get; set; }
 
         /// <summary>
         /// Template ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("templateId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("templateId")]
         public string TemplateId { get; set; }
 
         /// <summary>
         /// Location ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string LocationId { get; set; }
 
         /// <summary>
         /// Timer status
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("status", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("status")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<CountdownTimerResponseDtoStatus>))]
         public CountdownTimerResponseDtoStatus Status { get; set; }
 
         /// <summary>
         /// Timer type
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("timerType", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("timerType")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<CountdownTimerResponseDtoTimerType>))]
         public CountdownTimerResponseDtoTimerType TimerType { get; set; }
 
         /// <summary>
         /// End date (ISO 8601)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("endDate", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("endDate")]
         public string EndDate { get; set; }
 
         /// <summary>
         /// Start date (ISO 8601)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("startDate", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("startDate")]
         public string StartDate { get; set; }
 
         /// <summary>
         /// Timezone
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("timezone", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("timezone")]
         public string Timezone { get; set; }
 
         /// <summary>
         /// Design metadata for timer appearance
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("designMeta", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("designMeta")]
         public DesignMetaApiDto DesignMeta { get; set; }
 
         /// <summary>
         /// Timer duration
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("timerDuration", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("timerDuration")]
         public object TimerDuration { get; set; }
 
         /// <summary>
         /// Timer links
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("links", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("links")]
         public object Links { get; set; }
 
         /// <summary>
         /// Tracking link URL
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("trackingLink", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("trackingLink")]
         public string TrackingLink { get; set; }
 
         /// <summary>
         /// Whether timer has an active link
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("hasLink", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("hasLink")]
         public bool HasLink { get; set; }
 
         /// <summary>
         /// Preview image URL
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("previewUrl", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("previewUrl")]
         public string PreviewUrl { get; set; }
 
         /// <summary>
         /// Thumbnail image URL
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("thumbnailUrl", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("thumbnailUrl")]
         public string ThumbnailUrl { get; set; }
 
         /// <summary>
         /// Expiry image link
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("expiryImageLink", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("expiryImageLink")]
         public string ExpiryImageLink { get; set; }
 
         /// <summary>
         /// Number of recurring loops
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("loopCount", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("loopCount")]
         public double LoopCount { get; set; }
 
         /// <summary>
         /// Wait time between loops
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("waitTime", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("waitTime")]
         public object WaitTime { get; set; }
 
         /// <summary>
         /// Hide timer for Apple Mail clients
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("hideTimerForAppleMail", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("hideTimerForAppleMail")]
         public bool HideTimerForAppleMail { get; set; }
 
         /// <summary>
         /// Hide recurring timer in funnels
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("hideRecurringTimerFunnels", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("hideRecurringTimerFunnels")]
         public bool HideRecurringTimerFunnels { get; set; }
 
         /// <summary>
         /// Dynamic timer parameters
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("dynamicTimerParams", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("dynamicTimerParams")]
         public object DynamicTimerParams { get; set; }
 
         /// <summary>
         /// Created timestamp
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("createdAt", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("createdAt")]
         public string CreatedAt { get; set; }
 
         /// <summary>
         /// Updated timestamp
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("updatedAt", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("updatedAt")]
         public string UpdatedAt { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -1737,19 +1734,19 @@ namespace GHL.NET.V4.CountdownTimer
         /// <summary>
         /// List of countdown timers
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("countdownTimers", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("countdownTimers")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<CountdownTimerResponseDto> CountdownTimers { get; set; } = new System.Collections.ObjectModel.Collection<CountdownTimerResponseDto>();
 
         /// <summary>
         /// Total count of matching timers
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("total", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("total")]
         public double Total { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -1765,30 +1762,30 @@ namespace GHL.NET.V4.CountdownTimer
         /// <summary>
         /// Number of days
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("days", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("days")]
         public double Days { get; set; }
 
         /// <summary>
         /// Number of hours
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("hours", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("hours")]
         public double Hours { get; set; }
 
         /// <summary>
         /// Number of minutes
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("minutes", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("minutes")]
         public double Minutes { get; set; }
 
         /// <summary>
         /// Number of seconds
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("seconds", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("seconds")]
         public double Seconds { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -1804,21 +1801,21 @@ namespace GHL.NET.V4.CountdownTimer
         /// <summary>
         /// End time for dynamic timer
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("endTime", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("endTime")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string EndTime { get; set; }
 
         /// <summary>
         /// Trigger event
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("trigger", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("trigger")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<DynamicTimerParamsApiDtoTrigger>))]
         public DynamicTimerParamsApiDtoTrigger Trigger { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -1834,24 +1831,24 @@ namespace GHL.NET.V4.CountdownTimer
         /// <summary>
         /// Active state redirect link
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("activeLink", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("activeLink")]
         public string ActiveLink { get; set; }
 
         /// <summary>
         /// Expired state redirect link
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("expiryLink", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("expiryLink")]
         public string ExpiryLink { get; set; }
 
         /// <summary>
         /// Non-user redirect link
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("notUserLink", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("notUserLink")]
         public string NotUserLink { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -1867,89 +1864,89 @@ namespace GHL.NET.V4.CountdownTimer
         /// <summary>
         /// Timer name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Name { get; set; }
 
         /// <summary>
         /// Timer type
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("timerType", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("timerType")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<CreateCountdownTimerPublicV1BodyDtoTimerType>))]
         public CreateCountdownTimerPublicV1BodyDtoTimerType TimerType { get; set; }
 
         /// <summary>
         /// Template ID from the list-templates endpoint
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("templateId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("templateId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string TemplateId { get; set; }
 
         /// <summary>
         /// End date in ISO 8601 format. Required for fixed timers.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("endDate", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("endDate")]
         public string EndDate { get; set; }
 
         /// <summary>
         /// Valid IANA timezone identifier
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("timezone", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("timezone")]
         public string Timezone { get; set; }
 
         /// <summary>
         /// Timer duration. Required for dynamic and recurring timers.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("timerDuration", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("timerDuration")]
         public DynamicTimerDurationApiDto TimerDuration { get; set; }
 
         /// <summary>
         /// Wait time between recurring loops
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("waitTime", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("waitTime")]
         public DynamicTimerDurationApiDto WaitTime { get; set; }
 
         /// <summary>
         /// Design metadata for timer appearance. Get defaults from the templates endpoint and customize as needed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("designMeta", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("designMeta")]
         [System.ComponentModel.DataAnnotations.Required]
         public DesignMetaApiDto DesignMeta { get; set; } = new DesignMetaApiDto();
 
         /// <summary>
         /// Hide timer for Apple Mail clients
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("hideTimerForAppleMail", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("hideTimerForAppleMail")]
         public bool HideTimerForAppleMail { get; set; } = false;
 
         /// <summary>
         /// Dynamic timer parameters. Required for dynamic timers.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("dynamicTimerParams", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("dynamicTimerParams")]
         public DynamicTimerParamsApiDto DynamicTimerParams { get; set; }
 
         /// <summary>
         /// Timer redirect links for active, expired, and non-user states
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("links", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("links")]
         public TimerLinkApiDto Links { get; set; }
 
         /// <summary>
         /// Image to show when timer expires
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("expiryImageLink", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("expiryImageLink")]
         public string ExpiryImageLink { get; set; }
 
         /// <summary>
         /// Background image for timer
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("bgImageLink", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("bgImageLink")]
         public string BgImageLink { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -1965,157 +1962,157 @@ namespace GHL.NET.V4.CountdownTimer
         /// <summary>
         /// Timer ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Id { get; set; }
 
         /// <summary>
         /// Timer name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Name { get; set; }
 
         /// <summary>
         /// Template ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("templateId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("templateId")]
         public string TemplateId { get; set; }
 
         /// <summary>
         /// Location ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string LocationId { get; set; }
 
         /// <summary>
         /// Timer status
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("status", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("status")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<CreateCountdownTimerPublicV1ResponseDtoStatus>))]
         public CreateCountdownTimerPublicV1ResponseDtoStatus Status { get; set; }
 
         /// <summary>
         /// Timer type
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("timerType", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("timerType")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<CreateCountdownTimerPublicV1ResponseDtoTimerType>))]
         public CreateCountdownTimerPublicV1ResponseDtoTimerType TimerType { get; set; }
 
         /// <summary>
         /// End date (ISO 8601)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("endDate", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("endDate")]
         public string EndDate { get; set; }
 
         /// <summary>
         /// Start date (ISO 8601)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("startDate", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("startDate")]
         public string StartDate { get; set; }
 
         /// <summary>
         /// Timezone
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("timezone", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("timezone")]
         public string Timezone { get; set; }
 
         /// <summary>
         /// Design metadata for timer appearance
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("designMeta", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("designMeta")]
         public DesignMetaApiDto DesignMeta { get; set; }
 
         /// <summary>
         /// Timer duration
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("timerDuration", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("timerDuration")]
         public object TimerDuration { get; set; }
 
         /// <summary>
         /// Timer links
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("links", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("links")]
         public object Links { get; set; }
 
         /// <summary>
         /// Tracking link URL
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("trackingLink", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("trackingLink")]
         public string TrackingLink { get; set; }
 
         /// <summary>
         /// Whether timer has an active link
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("hasLink", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("hasLink")]
         public bool HasLink { get; set; }
 
         /// <summary>
         /// Preview image URL
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("previewUrl", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("previewUrl")]
         public string PreviewUrl { get; set; }
 
         /// <summary>
         /// Thumbnail image URL
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("thumbnailUrl", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("thumbnailUrl")]
         public string ThumbnailUrl { get; set; }
 
         /// <summary>
         /// Expiry image link
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("expiryImageLink", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("expiryImageLink")]
         public string ExpiryImageLink { get; set; }
 
         /// <summary>
         /// Number of recurring loops
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("loopCount", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("loopCount")]
         public double LoopCount { get; set; }
 
         /// <summary>
         /// Wait time between loops
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("waitTime", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("waitTime")]
         public object WaitTime { get; set; }
 
         /// <summary>
         /// Hide timer for Apple Mail clients
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("hideTimerForAppleMail", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("hideTimerForAppleMail")]
         public bool HideTimerForAppleMail { get; set; }
 
         /// <summary>
         /// Hide recurring timer in funnels
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("hideRecurringTimerFunnels", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("hideRecurringTimerFunnels")]
         public bool HideRecurringTimerFunnels { get; set; }
 
         /// <summary>
         /// Dynamic timer parameters
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("dynamicTimerParams", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("dynamicTimerParams")]
         public object DynamicTimerParams { get; set; }
 
         /// <summary>
         /// Created timestamp
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("createdAt", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("createdAt")]
         public string CreatedAt { get; set; }
 
         /// <summary>
         /// Updated timestamp
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("updatedAt", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("updatedAt")]
         public string UpdatedAt { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -2131,27 +2128,27 @@ namespace GHL.NET.V4.CountdownTimer
         /// <summary>
         /// Template ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Id { get; set; }
 
         /// <summary>
         /// Template display name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("alias", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("alias")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Alias { get; set; }
 
         /// <summary>
         /// Default design configuration for the template
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("designConfig", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("designConfig")]
         [System.ComponentModel.DataAnnotations.Required]
         public DesignMetaApiDto DesignConfig { get; set; } = new DesignMetaApiDto();
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -2167,13 +2164,13 @@ namespace GHL.NET.V4.CountdownTimer
         /// <summary>
         /// List of available templates
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("templates", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("templates")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<CountdownTimerTemplateDto> Templates { get; set; } = new System.Collections.ObjectModel.Collection<CountdownTimerTemplateDto>();
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -2189,157 +2186,157 @@ namespace GHL.NET.V4.CountdownTimer
         /// <summary>
         /// Timer ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Id { get; set; }
 
         /// <summary>
         /// Timer name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Name { get; set; }
 
         /// <summary>
         /// Template ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("templateId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("templateId")]
         public string TemplateId { get; set; }
 
         /// <summary>
         /// Location ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string LocationId { get; set; }
 
         /// <summary>
         /// Timer status
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("status", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("status")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<GetCountdownTimerPublicV1ResponseDtoStatus>))]
         public GetCountdownTimerPublicV1ResponseDtoStatus Status { get; set; }
 
         /// <summary>
         /// Timer type
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("timerType", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("timerType")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<GetCountdownTimerPublicV1ResponseDtoTimerType>))]
         public GetCountdownTimerPublicV1ResponseDtoTimerType TimerType { get; set; }
 
         /// <summary>
         /// End date (ISO 8601)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("endDate", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("endDate")]
         public string EndDate { get; set; }
 
         /// <summary>
         /// Start date (ISO 8601)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("startDate", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("startDate")]
         public string StartDate { get; set; }
 
         /// <summary>
         /// Timezone
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("timezone", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("timezone")]
         public string Timezone { get; set; }
 
         /// <summary>
         /// Design metadata for timer appearance
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("designMeta", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("designMeta")]
         public DesignMetaApiDto DesignMeta { get; set; }
 
         /// <summary>
         /// Timer duration
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("timerDuration", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("timerDuration")]
         public object TimerDuration { get; set; }
 
         /// <summary>
         /// Timer links
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("links", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("links")]
         public object Links { get; set; }
 
         /// <summary>
         /// Tracking link URL
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("trackingLink", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("trackingLink")]
         public string TrackingLink { get; set; }
 
         /// <summary>
         /// Whether timer has an active link
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("hasLink", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("hasLink")]
         public bool HasLink { get; set; }
 
         /// <summary>
         /// Preview image URL
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("previewUrl", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("previewUrl")]
         public string PreviewUrl { get; set; }
 
         /// <summary>
         /// Thumbnail image URL
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("thumbnailUrl", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("thumbnailUrl")]
         public string ThumbnailUrl { get; set; }
 
         /// <summary>
         /// Expiry image link
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("expiryImageLink", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("expiryImageLink")]
         public string ExpiryImageLink { get; set; }
 
         /// <summary>
         /// Number of recurring loops
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("loopCount", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("loopCount")]
         public double LoopCount { get; set; }
 
         /// <summary>
         /// Wait time between loops
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("waitTime", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("waitTime")]
         public object WaitTime { get; set; }
 
         /// <summary>
         /// Hide timer for Apple Mail clients
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("hideTimerForAppleMail", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("hideTimerForAppleMail")]
         public bool HideTimerForAppleMail { get; set; }
 
         /// <summary>
         /// Hide recurring timer in funnels
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("hideRecurringTimerFunnels", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("hideRecurringTimerFunnels")]
         public bool HideRecurringTimerFunnels { get; set; }
 
         /// <summary>
         /// Dynamic timer parameters
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("dynamicTimerParams", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("dynamicTimerParams")]
         public object DynamicTimerParams { get; set; }
 
         /// <summary>
         /// Created timestamp
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("createdAt", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("createdAt")]
         public string CreatedAt { get; set; }
 
         /// <summary>
         /// Updated timestamp
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("updatedAt", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("updatedAt")]
         public string UpdatedAt { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -2355,24 +2352,24 @@ namespace GHL.NET.V4.CountdownTimer
         /// <summary>
         /// HTTP status code for not found
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("statusCode", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("statusCode")]
         public double StatusCode { get; set; }
 
         /// <summary>
         /// Error message describing the not found failure
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         public string Message { get; set; }
 
         /// <summary>
         /// Error type identifier
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         public string Error { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -2388,103 +2385,103 @@ namespace GHL.NET.V4.CountdownTimer
         /// <summary>
         /// Timer name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         public string Name { get; set; }
 
         /// <summary>
         /// Timer type
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("timerType", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("timerType")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<UpdateCountdownTimerPublicV1BodyDtoTimerType>))]
         public UpdateCountdownTimerPublicV1BodyDtoTimerType TimerType { get; set; }
 
         /// <summary>
         /// Template ID from the list-templates endpoint
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("templateId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("templateId")]
         public string TemplateId { get; set; }
 
         /// <summary>
         /// End date (ISO 8601)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("endDate", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("endDate")]
         public string EndDate { get; set; }
 
         /// <summary>
         /// Start date (ISO 8601)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("startDate", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("startDate")]
         public string StartDate { get; set; }
 
         /// <summary>
         /// Valid IANA timezone identifier
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("timezone", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("timezone")]
         public string Timezone { get; set; }
 
         /// <summary>
         /// Timer duration
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("timerDuration", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("timerDuration")]
         public DynamicTimerDurationApiDto TimerDuration { get; set; }
 
         /// <summary>
         /// Wait time between recurring loops
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("waitTime", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("waitTime")]
         public DynamicTimerDurationApiDto WaitTime { get; set; }
 
         /// <summary>
         /// Number of recurring loops
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("loopCount", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("loopCount")]
         public double LoopCount { get; set; }
 
         /// <summary>
         /// Design metadata for timer appearance. Get defaults from the templates endpoint and customize as needed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("designMeta", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("designMeta")]
         public DesignMetaApiDto DesignMeta { get; set; }
 
         /// <summary>
         /// Expiry image link
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("expiryImageLink", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("expiryImageLink")]
         public string ExpiryImageLink { get; set; }
 
         /// <summary>
         /// Background image link
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("bgImageLink", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("bgImageLink")]
         public string BgImageLink { get; set; }
 
         /// <summary>
         /// Timer redirect links for active, expired, and non-user states
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("links", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("links")]
         public TimerLinkApiDto Links { get; set; }
 
         /// <summary>
         /// Hide timer for Apple Mail clients
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("hideTimerForAppleMail", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("hideTimerForAppleMail")]
         public bool HideTimerForAppleMail { get; set; }
 
         /// <summary>
         /// Hide recurring timer in funnels preview
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("hideRecurringTimerFunnels", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("hideRecurringTimerFunnels")]
         public bool HideRecurringTimerFunnels { get; set; }
 
         /// <summary>
         /// Dynamic timer parameters
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("dynamicTimerParams", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("dynamicTimerParams")]
         public DynamicTimerParamsApiDto DynamicTimerParams { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -2500,157 +2497,157 @@ namespace GHL.NET.V4.CountdownTimer
         /// <summary>
         /// Timer ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Id { get; set; }
 
         /// <summary>
         /// Timer name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Name { get; set; }
 
         /// <summary>
         /// Template ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("templateId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("templateId")]
         public string TemplateId { get; set; }
 
         /// <summary>
         /// Location ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string LocationId { get; set; }
 
         /// <summary>
         /// Timer status
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("status", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("status")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<UpdateCountdownTimerPublicV1ResponseDtoStatus>))]
         public UpdateCountdownTimerPublicV1ResponseDtoStatus Status { get; set; }
 
         /// <summary>
         /// Timer type
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("timerType", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("timerType")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<UpdateCountdownTimerPublicV1ResponseDtoTimerType>))]
         public UpdateCountdownTimerPublicV1ResponseDtoTimerType TimerType { get; set; }
 
         /// <summary>
         /// End date (ISO 8601)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("endDate", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("endDate")]
         public string EndDate { get; set; }
 
         /// <summary>
         /// Start date (ISO 8601)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("startDate", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("startDate")]
         public string StartDate { get; set; }
 
         /// <summary>
         /// Timezone
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("timezone", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("timezone")]
         public string Timezone { get; set; }
 
         /// <summary>
         /// Design metadata for timer appearance
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("designMeta", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("designMeta")]
         public DesignMetaApiDto DesignMeta { get; set; }
 
         /// <summary>
         /// Timer duration
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("timerDuration", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("timerDuration")]
         public object TimerDuration { get; set; }
 
         /// <summary>
         /// Timer links
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("links", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("links")]
         public object Links { get; set; }
 
         /// <summary>
         /// Tracking link URL
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("trackingLink", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("trackingLink")]
         public string TrackingLink { get; set; }
 
         /// <summary>
         /// Whether timer has an active link
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("hasLink", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("hasLink")]
         public bool HasLink { get; set; }
 
         /// <summary>
         /// Preview image URL
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("previewUrl", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("previewUrl")]
         public string PreviewUrl { get; set; }
 
         /// <summary>
         /// Thumbnail image URL
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("thumbnailUrl", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("thumbnailUrl")]
         public string ThumbnailUrl { get; set; }
 
         /// <summary>
         /// Expiry image link
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("expiryImageLink", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("expiryImageLink")]
         public string ExpiryImageLink { get; set; }
 
         /// <summary>
         /// Number of recurring loops
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("loopCount", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("loopCount")]
         public double LoopCount { get; set; }
 
         /// <summary>
         /// Wait time between loops
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("waitTime", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("waitTime")]
         public object WaitTime { get; set; }
 
         /// <summary>
         /// Hide timer for Apple Mail clients
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("hideTimerForAppleMail", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("hideTimerForAppleMail")]
         public bool HideTimerForAppleMail { get; set; }
 
         /// <summary>
         /// Hide recurring timer in funnels
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("hideRecurringTimerFunnels", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("hideRecurringTimerFunnels")]
         public bool HideRecurringTimerFunnels { get; set; }
 
         /// <summary>
         /// Dynamic timer parameters
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("dynamicTimerParams", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("dynamicTimerParams")]
         public object DynamicTimerParams { get; set; }
 
         /// <summary>
         /// Created timestamp
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("createdAt", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("createdAt")]
         public string CreatedAt { get; set; }
 
         /// <summary>
         /// Updated timestamp
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("updatedAt", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("updatedAt")]
         public string UpdatedAt { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -2666,12 +2663,12 @@ namespace GHL.NET.V4.CountdownTimer
         /// <summary>
         /// Whether the deletion was successful
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("success", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("success")]
         public bool Success { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -2684,15 +2681,15 @@ namespace GHL.NET.V4.CountdownTimer
     public partial class BadRequestDTO
     {
 
-        [Newtonsoft.Json.JsonProperty("statusCode", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("statusCode")]
         public double StatusCode { get; set; }
 
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         public string Message { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -2705,18 +2702,18 @@ namespace GHL.NET.V4.CountdownTimer
     public partial class UnauthorizedDTO
     {
 
-        [Newtonsoft.Json.JsonProperty("statusCode", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("statusCode")]
         public double StatusCode { get; set; }
 
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         public string Message { get; set; }
 
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         public string Error { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -2729,18 +2726,18 @@ namespace GHL.NET.V4.CountdownTimer
     public partial class UnprocessableDTO
     {
 
-        [Newtonsoft.Json.JsonProperty("statusCode", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("statusCode")]
         public double StatusCode { get; set; }
 
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         public System.Collections.Generic.ICollection<string> Message { get; set; }
 
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         public string Error { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }

@@ -970,8 +970,8 @@ namespace GHL.NET.V4.Ticketing
         #pragma warning restore 8618
 
         private System.Net.Http.HttpClient _httpClient;
-        private static System.Lazy<Newtonsoft.Json.JsonSerializerSettings> _settings = new System.Lazy<Newtonsoft.Json.JsonSerializerSettings>(CreateSerializerSettings, true);
-        private Newtonsoft.Json.JsonSerializerSettings _instanceSettings;
+        private static System.Lazy<System.Text.Json.JsonSerializerOptions> _settings = new System.Lazy<System.Text.Json.JsonSerializerOptions>(CreateSerializerSettings, true);
+        private System.Text.Json.JsonSerializerOptions _instanceSettings;
 
     #pragma warning disable CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider declaring as nullable.
         public TicketingClient(System.Net.Http.HttpClient httpClient)
@@ -982,9 +982,9 @@ namespace GHL.NET.V4.Ticketing
             Initialize();
         }
 
-        private static Newtonsoft.Json.JsonSerializerSettings CreateSerializerSettings()
+        private static System.Text.Json.JsonSerializerOptions CreateSerializerSettings()
         {
-            var settings = new Newtonsoft.Json.JsonSerializerSettings();
+            var settings = new System.Text.Json.JsonSerializerOptions();
             UpdateJsonSerializerSettings(settings);
             return settings;
         }
@@ -1000,9 +1000,9 @@ namespace GHL.NET.V4.Ticketing
             }
         }
 
-        protected Newtonsoft.Json.JsonSerializerSettings JsonSerializerSettings { get { return _instanceSettings ?? _settings.Value; } }
+        protected System.Text.Json.JsonSerializerOptions JsonSerializerSettings { get { return _instanceSettings ?? _settings.Value; } }
 
-        static partial void UpdateJsonSerializerSettings(Newtonsoft.Json.JsonSerializerSettings settings);
+        static partial void UpdateJsonSerializerSettings(System.Text.Json.JsonSerializerOptions settings);
 
         partial void Initialize();
 
@@ -1243,8 +1243,8 @@ namespace GHL.NET.V4.Ticketing
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("POST");
@@ -1434,8 +1434,8 @@ namespace GHL.NET.V4.Ticketing
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("POST");
@@ -1624,8 +1624,8 @@ namespace GHL.NET.V4.Ticketing
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("PATCH");
@@ -2226,8 +2226,8 @@ namespace GHL.NET.V4.Ticketing
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("POST");
@@ -2427,8 +2427,8 @@ namespace GHL.NET.V4.Ticketing
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("POST");
@@ -2617,8 +2617,8 @@ namespace GHL.NET.V4.Ticketing
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("PATCH");
@@ -3229,8 +3229,8 @@ namespace GHL.NET.V4.Ticketing
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("POST");
@@ -3430,8 +3430,8 @@ namespace GHL.NET.V4.Ticketing
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("POST");
@@ -3616,8 +3616,8 @@ namespace GHL.NET.V4.Ticketing
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("PATCH");
@@ -4053,8 +4053,8 @@ namespace GHL.NET.V4.Ticketing
 
                     if (idempotency_Key != null)
                         request_.Headers.TryAddWithoutValidation("Idempotency-Key", ConvertToString(idempotency_Key, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("POST");
@@ -4735,8 +4735,8 @@ namespace GHL.NET.V4.Ticketing
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("PATCH");
@@ -5143,8 +5143,8 @@ namespace GHL.NET.V4.Ticketing
 
                     if (idempotency_Key != null)
                         request_.Headers.TryAddWithoutValidation("Idempotency-Key", ConvertToString(idempotency_Key, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("POST");
@@ -5365,8 +5365,8 @@ namespace GHL.NET.V4.Ticketing
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("POST");
@@ -6179,10 +6179,10 @@ namespace GHL.NET.V4.Ticketing
                 var responseText = await ReadAsStringAsync(response.Content, cancellationToken).ConfigureAwait(false);
                 try
                 {
-                    var typedBody = Newtonsoft.Json.JsonConvert.DeserializeObject<T>(responseText, JsonSerializerSettings);
+                    var typedBody = System.Text.Json.JsonSerializer.Deserialize<T>(responseText, JsonSerializerSettings);
                     return new ObjectResponseResult<T>(typedBody, responseText);
                 }
-                catch (Newtonsoft.Json.JsonException exception)
+                catch (System.Text.Json.JsonException exception)
                 {
                     var message = "Could not deserialize the response body string as " + typeof(T).FullName + ".";
                     throw new ApiException(message, (int)response.StatusCode, responseText, headers, exception);
@@ -6193,15 +6193,12 @@ namespace GHL.NET.V4.Ticketing
                 try
                 {
                     using (var responseStream = await ReadAsStreamAsync(response.Content, cancellationToken).ConfigureAwait(false))
-                    using (var streamReader = new System.IO.StreamReader(responseStream))
-                    using (var jsonTextReader = new Newtonsoft.Json.JsonTextReader(streamReader))
                     {
-                        var serializer = Newtonsoft.Json.JsonSerializer.Create(JsonSerializerSettings);
-                        var typedBody = serializer.Deserialize<T>(jsonTextReader);
+                        var typedBody = await System.Text.Json.JsonSerializer.DeserializeAsync<T>(responseStream, JsonSerializerSettings, cancellationToken).ConfigureAwait(false);
                         return new ObjectResponseResult<T>(typedBody, string.Empty);
                     }
                 }
-                catch (Newtonsoft.Json.JsonException exception)
+                catch (System.Text.Json.JsonException exception)
                 {
                     var message = "Could not deserialize the response body stream as " + typeof(T).FullName + ".";
                     throw new ApiException(message, (int)response.StatusCode, string.Empty, headers, exception);
@@ -6274,61 +6271,61 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Human-readable error message.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         public string Error { get; set; }
 
         /// <summary>
         /// Stable machine-readable error code (UPPER_SNAKE_CASE). See each operation for its values.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Cap that was reached. Present on `max_*_reached` refusals only.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("limit", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("limit")]
         public int Limit { get; set; }
 
         /// <summary>
         /// On a cap refusal, the number of active items. On an `*_IN_USE` refusal, the number of tickets still using the item.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("count", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("count")]
         public int Count { get; set; }
 
         /// <summary>
         /// SLA policies that still reference the item. Present on `*_IN_USE_BY_SLA` refusals only.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("policies", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("policies")]
         public System.Collections.Generic.ICollection<SlaPolicyRefDTO> Policies { get; set; }
 
         /// <summary>
         /// Every field-level validation message, when the request failed required-field or custom-field checks.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("errors", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("errors")]
         public System.Collections.Generic.ICollection<string> Errors { get; set; }
 
         /// <summary>
         /// HTTP status code of the response.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("statusCode", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("statusCode")]
         public int StatusCode { get; set; }
 
         /// <summary>
         /// Human-readable detail on authorization failures (401/403), in English.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         public string Message { get; set; }
 
         /// <summary>
         /// Name of the offending parameter or field, when one is at fault.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -6344,18 +6341,18 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// SLA policy id.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         public string Id { get; set; }
 
         /// <summary>
         /// SLA policy name.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         public string Name { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -6371,12 +6368,12 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Always `true` on success.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("ok", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("ok")]
         public bool Ok { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -6392,19 +6389,19 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Always `true` on success.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("ok", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("ok")]
         public bool Ok { get; set; }
 
         /// <summary>
         /// Id of the created item.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Id { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -6420,21 +6417,21 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Sub-account (location) id. Required on every write; it must be the location the access token belongs to. Write endpoints read it from the JSON body only, never from the query string.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string LocationId { get; set; }
 
         /// <summary>
         /// Every active (non-archived) item id for the location, in the new display order. It must contain each active id exactly once: no archived ids, no unknown ids, no duplicates and no omissions. Each item's `order` is rewritten to its index in this list.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("orderedIds", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("orderedIds")]
         [System.ComponentModel.DataAnnotations.Required]
         [System.ComponentModel.DataAnnotations.MinLength(1)]
         public System.Collections.Generic.ICollection<string> OrderedIds { get; set; } = new System.Collections.ObjectModel.Collection<string>();
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -6450,85 +6447,85 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Item id.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         public string Id { get; set; }
 
         /// <summary>
         /// Sub-account (location) id the item belongs to.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationId")]
         public string LocationId { get; set; }
 
         /// <summary>
         /// Status name, unique within the location (case- and whitespace-insensitive).
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         public string Name { get; set; }
 
         /// <summary>
         /// Hex color, `#` plus 3 or 6 hex digits.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("color", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("color")]
         public string Color { get; set; }
 
         /// <summary>
         /// What the status means for the ticket lifecycle. `pending`: the ticket is still open. `completed`: the ticket is resolved/closed; SLA clocks stop and a ticket moved into it is stamped as closed. At least one active `completed` status must always exist.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("behavior", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("behavior")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<TicketStatusDTOBehavior>))]
         public TicketStatusDTOBehavior Behavior { get; set; }
 
         /// <summary>
         /// Plain-text description.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("description", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("description")]
         public string Description { get; set; }
 
         /// <summary>
         /// True for the status new tickets get when no `statusId` is sent. At most one status is the default.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("isDefault", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("isDefault")]
         public bool IsDefault { get; set; }
 
         /// <summary>
         /// True for default items created when the location first used Ticketing. Omitted when false; older seeded rows may not carry it.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("isSystem", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("isSystem")]
         public bool IsSystem { get; set; }
 
         /// <summary>
         /// Display position, ascending. Lists are returned sorted by `order`, then `createdAt`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("order", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("order")]
         public int Order { get; set; }
 
         /// <summary>
         /// True when the item is archived. Omitted when false.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("archived", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("archived")]
         public bool Archived { get; set; }
 
         /// <summary>
         /// When the item was archived. Omitted while active.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("archivedAt", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("archivedAt")]
         public System.DateTimeOffset ArchivedAt { get; set; }
 
         /// <summary>
         /// Creation timestamp (RFC 3339).
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("createdAt", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("createdAt")]
         public System.DateTimeOffset CreatedAt { get; set; }
 
         /// <summary>
         /// Last-update timestamp (RFC 3339).
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("updatedAt", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("updatedAt")]
         public System.DateTimeOffset UpdatedAt { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -6544,14 +6541,14 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Sub-account (location) id. Required on every write; it must be the location the access token belongs to. Write endpoints read it from the JSON body only, never from the query string.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string LocationId { get; set; }
 
         /// <summary>
         /// Status name. HTML is stripped and whitespace collapsed. At most 50 characters after HTML is stripped. Must be unique within the location, ignoring case and spacing (409 `DUPLICATE_NAME`).
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         [System.ComponentModel.DataAnnotations.StringLength(50)]
         public string Name { get; set; }
@@ -6559,38 +6556,38 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Hex color, `#` plus 3 or 6 hex digits. Defaults to `#3B82F6`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("color", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("color")]
         public string Color { get; set; }
 
         /// <summary>
         /// What the status means for the ticket lifecycle. `pending`: the ticket is still open. `completed`: the ticket is resolved/closed; SLA clocks stop and a ticket moved into it is stamped as closed. At least one active `completed` status must always exist. Defaults to `pending`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("behavior", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("behavior")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<CreateTicketStatusDTOBehavior>))]
         public CreateTicketStatusDTOBehavior Behavior { get; set; }
 
         /// <summary>
         /// Plain-text description. HTML is stripped.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("description", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("description")]
         [System.ComponentModel.DataAnnotations.StringLength(500)]
         public string Description { get; set; }
 
         /// <summary>
         /// Make this the default status. The previous default is demoted in the same write. Defaults to `false`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("isDefault", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("isDefault")]
         public bool IsDefault { get; set; }
 
         /// <summary>
         /// Initial display position. Defaults to `0`. Use the reorder endpoint to rearrange the full list.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("order", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("order")]
         public int Order { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -6609,58 +6606,58 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Sub-account (location) id. Required on every write; it must be the location the access token belongs to. Write endpoints read it from the JSON body only, never from the query string.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string LocationId { get; set; }
 
         /// <summary>
         /// New name. Must not be blank. HTML is stripped and whitespace collapsed. At most 50 characters after HTML is stripped. Must be unique within the location, ignoring case and spacing (409 `DUPLICATE_NAME`).
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         [System.ComponentModel.DataAnnotations.StringLength(50)]
         public string Name { get; set; }
 
         /// <summary>
         /// Hex color, `#` plus 3 or 6 hex digits.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("color", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("color")]
         public string Color { get; set; }
 
         /// <summary>
         /// What the status means for the ticket lifecycle. `pending`: the ticket is still open. `completed`: the ticket is resolved/closed; SLA clocks stop and a ticket moved into it is stamped as closed. At least one active `completed` status must always exist. Changing the last active `completed` status to `pending` is refused with 409 `STATUS_LAST_RESOLVED`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("behavior", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("behavior")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<UpdateTicketStatusDTOBehavior>))]
         public UpdateTicketStatusDTOBehavior Behavior { get; set; }
 
         /// <summary>
         /// Plain-text description. HTML is stripped.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("description", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("description")]
         [System.ComponentModel.DataAnnotations.StringLength(500)]
         public string Description { get; set; }
 
         /// <summary>
         /// Set `true` to make this the default (the previous default is demoted). An archived status cannot be the default unless the same request also sends `archived: false`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("isDefault", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("isDefault")]
         public bool IsDefault { get; set; }
 
         /// <summary>
         /// Display position. Prefer the reorder endpoint, which keeps positions unique.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("order", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("order")]
         public int Order { get; set; }
 
         /// <summary>
         /// Archive (`true`) or unarchive (`false`) the item. Archiving is the soft delete: the item is hidden from pickers, keeps its id, is excluded from reorder, and its `isDefault` is cleared. The server sets `archivedAt`. Must be a JSON boolean. Unarchiving obeys the 10-active-status cap. Archiving the last active `completed` status is refused.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("archived", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("archived")]
         public bool Archived { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -6676,24 +6673,24 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Sub-category option id. Tickets store it in `subCategoryId`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         public string Id { get; set; }
 
         /// <summary>
         /// Option name, unique within the category (case-insensitive).
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         public string Name { get; set; }
 
         /// <summary>
         /// Position within the category, assigned by the server from list order.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("order", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("order")]
         public int Order { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -6709,20 +6706,20 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Id of an option this category already has, to keep it (and every ticket filed under it) while renaming or reordering. Omit for a new option; an unknown id is replaced by a new server-generated id.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         public string Id { get; set; }
 
         /// <summary>
         /// Option name, unique within the category (case-insensitive). HTML is stripped.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         [System.ComponentModel.DataAnnotations.StringLength(50)]
         public string Name { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -6738,102 +6735,102 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Item id.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         public string Id { get; set; }
 
         /// <summary>
         /// Sub-account (location) id the item belongs to.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationId")]
         public string LocationId { get; set; }
 
         /// <summary>
         /// Category name.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         public string Name { get; set; }
 
         /// <summary>
         /// Whether the category is offered on the contact-facing create-ticket form.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("visibleForContacts", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("visibleForContacts")]
         public bool VisibleForContacts { get; set; }
 
         /// <summary>
         /// User ids of the agents scoped to this category.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("agents", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("agents")]
         public System.Collections.Generic.ICollection<string> Agents { get; set; }
 
         /// <summary>
         /// Plain-text description.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("description", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("description")]
         public string Description { get; set; }
 
         /// <summary>
         /// Email address whose incoming mail is filed under this category. Empty when unset.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("emailChannel", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("emailChannel")]
         public string EmailChannel { get; set; }
 
         /// <summary>
         /// Whether the category's second level (sub-categories) is on. Omitted when false.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("subEnabled", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("subEnabled")]
         public bool SubEnabled { get; set; }
 
         /// <summary>
         /// Second-level options, in display order (at most 20). Omitted when empty.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("subCategories", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("subCategories")]
         public System.Collections.Generic.ICollection<SubCategoryDTO> SubCategories { get; set; }
 
         /// <summary>
         /// True for the location's default category. At most one category is the default.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("isDefault", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("isDefault")]
         public bool IsDefault { get; set; }
 
         /// <summary>
         /// True for default items created when the location first used Ticketing. Omitted when false; older seeded rows may not carry it.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("isSystem", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("isSystem")]
         public bool IsSystem { get; set; }
 
         /// <summary>
         /// Display position, ascending. Lists are returned sorted by `order`, then `createdAt`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("order", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("order")]
         public int Order { get; set; }
 
         /// <summary>
         /// True when the item is archived. Omitted when false.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("archived", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("archived")]
         public bool Archived { get; set; }
 
         /// <summary>
         /// When the item was archived. Omitted while active.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("archivedAt", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("archivedAt")]
         public System.DateTimeOffset ArchivedAt { get; set; }
 
         /// <summary>
         /// Creation timestamp (RFC 3339).
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("createdAt", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("createdAt")]
         public System.DateTimeOffset CreatedAt { get; set; }
 
         /// <summary>
         /// Last-update timestamp (RFC 3339).
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("updatedAt", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("updatedAt")]
         public System.DateTimeOffset UpdatedAt { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -6849,14 +6846,14 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Sub-account (location) id. Required on every write; it must be the location the access token belongs to. Write endpoints read it from the JSON body only, never from the query string.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string LocationId { get; set; }
 
         /// <summary>
         /// Category name. HTML is stripped and whitespace collapsed. At most 50 characters after HTML is stripped. Must be unique within the location, ignoring case and spacing (409 `DUPLICATE_NAME`).
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         [System.ComponentModel.DataAnnotations.StringLength(50)]
         public string Name { get; set; }
@@ -6864,56 +6861,56 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Plain-text description. HTML is stripped.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("description", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("description")]
         [System.ComponentModel.DataAnnotations.StringLength(500)]
         public string Description { get; set; }
 
         /// <summary>
         /// Whether the category is offered on the contact-facing create-ticket form. Must be a JSON boolean. Defaults to `true`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("visibleForContacts", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("visibleForContacts")]
         public bool VisibleForContacts { get; set; }
 
         /// <summary>
         /// User ids of the agents scoped to this category. Defaults to `[]`. Every id must be a user of the location (400 `INVALID_AGENT_ID`); duplicates are dropped.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("agents", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("agents")]
         public System.Collections.Generic.ICollection<string> Agents { get; set; }
 
         /// <summary>
         /// A plain email address whose incoming mail is filed under this category, or null. An empty string is stored as null. Stored lowercase. Anything else is 400 `INVALID_EMAIL_CHANNEL`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("emailChannel", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("emailChannel")]
         public string EmailChannel { get; set; }
 
         /// <summary>
         /// Whether the category's second level (sub-categories) is on. Must be a JSON boolean. When `true`, `subCategories` must have at least one option. Defaults to `false`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("subEnabled", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("subEnabled")]
         public bool SubEnabled { get; set; }
 
         /// <summary>
         /// Second-level options, in display order (at most 20). Every option gets a new server-generated id on create.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("subCategories", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("subCategories")]
         [System.ComponentModel.DataAnnotations.MaxLength(20)]
         public System.Collections.Generic.ICollection<SubCategoryInputDTO> SubCategories { get; set; }
 
         /// <summary>
         /// Make this the default category (the previous default is demoted). Must be a JSON boolean. Defaults to `false`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("isDefault", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("isDefault")]
         public bool IsDefault { get; set; }
 
         /// <summary>
         /// Initial display position. Defaults to `0`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("order", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("order")]
         public int Order { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -6932,76 +6929,76 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Sub-account (location) id. Required on every write; it must be the location the access token belongs to. Write endpoints read it from the JSON body only, never from the query string.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string LocationId { get; set; }
 
         /// <summary>
         /// New name. Must not be blank. HTML is stripped and whitespace collapsed. At most 50 characters after HTML is stripped. Must be unique within the location, ignoring case and spacing (409 `DUPLICATE_NAME`).
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         [System.ComponentModel.DataAnnotations.StringLength(50)]
         public string Name { get; set; }
 
         /// <summary>
         /// Plain-text description. HTML is stripped.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("description", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("description")]
         [System.ComponentModel.DataAnnotations.StringLength(500)]
         public string Description { get; set; }
 
         /// <summary>
         /// Whether the category is offered on the contact-facing create-ticket form. Must be a JSON boolean.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("visibleForContacts", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("visibleForContacts")]
         public bool VisibleForContacts { get; set; }
 
         /// <summary>
         /// User ids of the agents scoped to this category. Replaces the stored list. Every id must be a user of the location (400 `INVALID_AGENT_ID`); duplicates are dropped.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("agents", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("agents")]
         public System.Collections.Generic.ICollection<string> Agents { get; set; }
 
         /// <summary>
         /// A plain email address whose incoming mail is filed under this category, or null. An empty string is stored as null. Stored lowercase. Anything else is 400 `INVALID_EMAIL_CHANNEL`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("emailChannel", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("emailChannel")]
         public string EmailChannel { get; set; }
 
         /// <summary>
         /// Whether the category's second level (sub-categories) is on. Must be sent together with `subCategories`. Disabling keeps the stored options.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("subEnabled", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("subEnabled")]
         public bool SubEnabled { get; set; }
 
         /// <summary>
         /// Full replacement option list; must be sent together with `subEnabled`. Send an option's existing `id` to keep it. Dropping an option that tickets are still filed under is refused with 400 `CATEGORY_SUB_CATEGORY_IN_USE`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("subCategories", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("subCategories")]
         [System.ComponentModel.DataAnnotations.MaxLength(20)]
         public System.Collections.Generic.ICollection<SubCategoryInputDTO> SubCategories { get; set; }
 
         /// <summary>
         /// Set `true` to make this the default (the previous default is demoted). Must be a JSON boolean.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("isDefault", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("isDefault")]
         public bool IsDefault { get; set; }
 
         /// <summary>
         /// Display position. Prefer the reorder endpoint.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("order", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("order")]
         public int Order { get; set; }
 
         /// <summary>
         /// Archive (`true`) or unarchive (`false`) the item. Archiving is the soft delete: the item is hidden from pickers, keeps its id, is excluded from reorder, and its `isDefault` is cleared. The server sets `archivedAt`. Must be a JSON boolean.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("archived", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("archived")]
         public bool Archived { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -7017,84 +7014,84 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Item id.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         public string Id { get; set; }
 
         /// <summary>
         /// Sub-account (location) id the item belongs to.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationId")]
         public string LocationId { get; set; }
 
         /// <summary>
         /// Priority name.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         public string Name { get; set; }
 
         /// <summary>
         /// Plain-text description.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("description", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("description")]
         public string Description { get; set; }
 
         /// <summary>
         /// Display color.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("color", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("color")]
         public string Color { get; set; }
 
         /// <summary>
         /// Icon identifier shown in the app. Empty when unset.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("icon", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("icon")]
         public string Icon { get; set; }
 
         /// <summary>
         /// True for the priority new tickets get when no `priorityId` is sent. At most one priority is the default.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("isDefault", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("isDefault")]
         public bool IsDefault { get; set; }
 
         /// <summary>
         /// True for default items created when the location first used Ticketing. Omitted when false; older seeded rows may not carry it.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("isSystem", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("isSystem")]
         public bool IsSystem { get; set; }
 
         /// <summary>
         /// Display position, ascending. Lists are returned sorted by `order`, then `createdAt`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("order", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("order")]
         public int Order { get; set; }
 
         /// <summary>
         /// True when the item is archived. Omitted when false.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("archived", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("archived")]
         public bool Archived { get; set; }
 
         /// <summary>
         /// When the item was archived. Omitted while active.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("archivedAt", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("archivedAt")]
         public System.DateTimeOffset ArchivedAt { get; set; }
 
         /// <summary>
         /// Creation timestamp (RFC 3339).
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("createdAt", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("createdAt")]
         public System.DateTimeOffset CreatedAt { get; set; }
 
         /// <summary>
         /// Last-update timestamp (RFC 3339).
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("updatedAt", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("updatedAt")]
         public System.DateTimeOffset UpdatedAt { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -7110,14 +7107,14 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Sub-account (location) id. Required on every write; it must be the location the access token belongs to. Write endpoints read it from the JSON body only, never from the query string.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string LocationId { get; set; }
 
         /// <summary>
         /// Priority name. HTML is stripped and whitespace collapsed. At most 50 characters after HTML is stripped. Must be unique within the location, ignoring case and spacing (409 `DUPLICATE_NAME`).
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         [System.ComponentModel.DataAnnotations.StringLength(50)]
         public string Name { get; set; }
@@ -7125,37 +7122,37 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Plain-text description. HTML is stripped.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("description", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("description")]
         [System.ComponentModel.DataAnnotations.StringLength(500)]
         public string Description { get; set; }
 
         /// <summary>
         /// Display color, ideally a hex value such as `#ef4444`. HTML is stripped; the format is not validated.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("color", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("color")]
         public string Color { get; set; }
 
         /// <summary>
         /// Icon identifier shown in the app.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("icon", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("icon")]
         public string Icon { get; set; }
 
         /// <summary>
         /// Make this the default priority (the previous default is demoted). Defaults to `false`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("isDefault", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("isDefault")]
         public bool IsDefault { get; set; }
 
         /// <summary>
         /// Initial display position. Defaults to `0`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("order", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("order")]
         public int Order { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -7174,57 +7171,57 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Sub-account (location) id. Required on every write; it must be the location the access token belongs to. Write endpoints read it from the JSON body only, never from the query string.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string LocationId { get; set; }
 
         /// <summary>
         /// New name. Must not be blank. HTML is stripped and whitespace collapsed. At most 50 characters after HTML is stripped. Must be unique within the location, ignoring case and spacing (409 `DUPLICATE_NAME`).
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         [System.ComponentModel.DataAnnotations.StringLength(50)]
         public string Name { get; set; }
 
         /// <summary>
         /// Plain-text description. HTML is stripped.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("description", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("description")]
         [System.ComponentModel.DataAnnotations.StringLength(500)]
         public string Description { get; set; }
 
         /// <summary>
         /// Display color, ideally a hex value. The format is not validated.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("color", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("color")]
         public string Color { get; set; }
 
         /// <summary>
         /// Icon identifier shown in the app.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("icon", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("icon")]
         public string Icon { get; set; }
 
         /// <summary>
         /// Set `true` to make this the default (the previous default is demoted). An archived priority cannot be the default unless the same request also sends `archived: false`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("isDefault", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("isDefault")]
         public bool IsDefault { get; set; }
 
         /// <summary>
         /// Display position. Prefer the reorder endpoint.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("order", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("order")]
         public int Order { get; set; }
 
         /// <summary>
         /// Archive (`true`) or unarchive (`false`) the item. Archiving is the soft delete: the item is hidden from pickers, keeps its id, is excluded from reorder, and its `isDefault` is cleared. The server sets `archivedAt`. Must be a JSON boolean. Unarchiving obeys the 10-active-priority cap.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("archived", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("archived")]
         public bool Archived { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -7240,19 +7237,19 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Custom field id. The field must exist for the location on the Ticket object and must not be a FORMULA or ROLLUP field.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Id { get; set; }
 
         /// <summary>
         /// Value in the field's type: a string for text, email, phone, URL, date and single-option fields; a number for numeric fields; an array of strings for multi-option and checkbox fields; `{"value": number, "currency": string}` for monetary fields. Send `null` or an empty string to clear.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("value", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("value")]
         public object Value { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -7271,14 +7268,14 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Sub-account (location) id. Required on every write; it must be the location the access token belongs to. Write endpoints read it from the JSON body only, never from the query string.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string LocationId { get; set; }
 
         /// <summary>
         /// Ticket subject. Leading and trailing whitespace is trimmed; must not be blank.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("subject", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("subject")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         [System.ComponentModel.DataAnnotations.StringLength(250)]
         public string Subject { get; set; }
@@ -7286,63 +7283,63 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Ticket description. Leading and trailing whitespace is trimmed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("description", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("description")]
         [System.ComponentModel.DataAnnotations.StringLength(10000)]
         public string Description { get; set; }
 
         /// <summary>
         /// Contact id of the person who raised the ticket. Must be a contact of this location.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("raisedById", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("raisedById")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RaisedById { get; set; }
 
         /// <summary>
         /// Ticket status id from List ticket statuses. Must exist and not be archived. Defaults to the location's default status, else its first active `pending` status.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("statusId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("statusId")]
         public string StatusId { get; set; }
 
         /// <summary>
         /// Ticket priority id from List ticket priorities. Must exist and not be archived. Defaults to the location's default priority.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("priorityId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("priorityId")]
         public string PriorityId { get; set; }
 
         /// <summary>
         /// Ticket category id from List ticket categories. Must exist and not be archived.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("categoryId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("categoryId")]
         public string CategoryId { get; set; }
 
         /// <summary>
         /// Sub-category option id. Must be one of `categoryId`'s `subCategories`, and that category must have `subEnabled: true`. Requires `categoryId`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("subCategoryId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("subCategoryId")]
         public string SubCategoryId { get; set; }
 
         /// <summary>
         /// User id of the assignee. Must be a user of this location.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("assigneeId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("assigneeId")]
         public string AssigneeId { get; set; }
 
         /// <summary>
         /// Due date. Accepts RFC 3339, `YYYY-MM-DD`, `MM/DD/YYYY`, `DD-MM-YYYY`, `Jan 2, 2006`, `January 2, 2006`, or epoch seconds or milliseconds as a string. Stored as RFC 3339 UTC.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("dueDate", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("dueDate")]
         public string DueDate { get; set; }
 
         /// <summary>
         /// Ticket custom field values. Each `id` may appear once.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("customFields", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("customFields")]
         [System.ComponentModel.DataAnnotations.MaxLength(100)]
         public System.Collections.Generic.ICollection<TicketCustomFieldDTO> CustomFields { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -7361,76 +7358,76 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Sub-account (location) id. Required on every write; it must be the location the access token belongs to. Write endpoints read it from the JSON body only, never from the query string.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string LocationId { get; set; }
 
         /// <summary>
         /// Ticket subject. Leading and trailing whitespace is trimmed; must not be blank.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("subject", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("subject")]
         [System.ComponentModel.DataAnnotations.StringLength(250)]
         public string Subject { get; set; }
 
         /// <summary>
         /// Ticket description. Leading and trailing whitespace is trimmed. Send an empty string to clear.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("description", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("description")]
         [System.ComponentModel.DataAnnotations.StringLength(10000)]
         public string Description { get; set; }
 
         /// <summary>
         /// Ticket status id from List ticket statuses. Must exist and not be archived. Cannot be cleared. Moving into a `completed` status closes the ticket and moving out reopens it (SLA timers follow).
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("statusId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("statusId")]
         public string StatusId { get; set; }
 
         /// <summary>
         /// Ticket priority id from List ticket priorities. Must exist and not be archived. Send an empty string to clear.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("priorityId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("priorityId")]
         public string PriorityId { get; set; }
 
         /// <summary>
         /// Ticket category id from List ticket categories. Must exist and not be archived. Send an empty string to clear. Changing the category without sending `subCategoryId` clears the stored sub-category.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("categoryId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("categoryId")]
         public string CategoryId { get; set; }
 
         /// <summary>
         /// Sub-category option id. Must be one of `categoryId`'s `subCategories`, and that category must have `subEnabled: true`. Checked against `categoryId` from this request, or the ticket's current category. Send an empty string to clear.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("subCategoryId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("subCategoryId")]
         public string SubCategoryId { get; set; }
 
         /// <summary>
         /// User id of the assignee. Must be a user of this location. Send an empty string or null to unassign.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("assigneeId", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("assigneeId")]
         public string AssigneeId { get; set; }
 
         /// <summary>
         /// Contact id of the person who raised the ticket. Must be a contact of this location. Cannot be cleared.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("raisedById", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("raisedById")]
         public string RaisedById { get; set; }
 
         /// <summary>
         /// Due date. Accepts RFC 3339, `YYYY-MM-DD`, `MM/DD/YYYY`, `DD-MM-YYYY`, `Jan 2, 2006`, `January 2, 2006`, or epoch seconds or milliseconds as a string. Stored as RFC 3339 UTC. Send an empty string to clear.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("dueDate", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("dueDate")]
         public string DueDate { get; set; }
 
         /// <summary>
         /// Full replacement of the ticket's custom field values: fields left out are removed. A required custom field that already has a value cannot be cleared.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("customFields", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("customFields")]
         [System.ComponentModel.DataAnnotations.MaxLength(100)]
         public System.Collections.Generic.ICollection<TicketCustomFieldDTO> CustomFields { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -7449,150 +7446,150 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Ticket id. Use it as `ticketId` in Update ticket.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         public string Id { get; set; }
 
         /// <summary>
         /// Per-location sequential ticket number shown in the UI. Omitted if allocation failed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("displayId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("displayId")]
         public int DisplayId { get; set; }
 
         /// <summary>
         /// Sub-account (location) id.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationId")]
         public string LocationId { get; set; }
 
         /// <summary>
         /// Ticket subject.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("subject", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("subject")]
         public string Subject { get; set; }
 
         /// <summary>
         /// Ticket description.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("description", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("description")]
         public string Description { get; set; }
 
         /// <summary>
         /// Plain-text preview shown in ticket lists: `description` with markup removed and whitespace collapsed, at most 300 characters. Updated whenever `description` changes.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("snippet", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("snippet")]
         public string Snippet { get; set; }
 
         /// <summary>
         /// Resolved status id (the default status when none was sent).
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("statusId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("statusId")]
         public string StatusId { get; set; }
 
         /// <summary>
         /// Resolved priority id (the default priority when none was sent). Empty when the location has no default.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("priorityId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("priorityId")]
         public string PriorityId { get; set; }
 
         /// <summary>
         /// Category id, or empty.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("categoryId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("categoryId")]
         public string CategoryId { get; set; }
 
         /// <summary>
         /// Sub-category option id, or empty.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("subCategoryId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("subCategoryId")]
         public string SubCategoryId { get; set; }
 
         /// <summary>
         /// Assignee user id, or empty.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("assigneeId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("assigneeId")]
         public string AssigneeId { get; set; }
 
         /// <summary>
         /// Assignee name resolved by the server. Empty when unassigned or the lookup failed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("assigneeName", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("assigneeName")]
         public string AssigneeName { get; set; }
 
         /// <summary>
         /// Contact id of the requester. Use the Contacts API to get the requester's current name and details.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("raisedById", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("raisedById")]
         public string RaisedById { get; set; }
 
         /// <summary>
         /// Due date in RFC 3339 UTC, or empty.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("dueDate", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("dueDate")]
         public string DueDate { get; set; }
 
         /// <summary>
         /// How the ticket was created: `api` when created with an integration token (Marketplace OAuth or Private Integration Token), `manual` when created in the app.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("source", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("source")]
         public string Source { get; set; }
 
         /// <summary>
         /// Email channel id. Always empty for tickets created through this endpoint.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("channelId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("channelId")]
         public string ChannelId { get; set; }
 
         /// <summary>
         /// Custom field values. Omitted when none were sent.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("customFields", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("customFields")]
         public System.Collections.Generic.ICollection<TicketCustomFieldDTO> CustomFields { get; set; }
 
         /// <summary>
         /// User id of the authenticated caller, when the token carries a user. Empty for tokens without a user.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("createdByUserId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("createdByUserId")]
         public string CreatedByUserId { get; set; }
 
         /// <summary>
         /// User ids that can see the ticket under assigned-data-only permissions (assignee and creator).
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("visibleToUserIds", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("visibleToUserIds")]
         public System.Collections.Generic.ICollection<string> VisibleToUserIds { get; set; }
 
         /// <summary>
         /// Present only when the ticket was created directly in a `completed` status.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("closedAt", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("closedAt")]
         public System.DateTimeOffset ClosedAt { get; set; }
 
         /// <summary>
         /// Present (as 0) only when the ticket was created directly in a `completed` status.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("resolutionSeconds", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("resolutionSeconds")]
         public int ResolutionSeconds { get; set; }
 
         /// <summary>
         /// Last-activity timestamp; equals `createdAt` on create.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("lastMessageAt", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("lastMessageAt")]
         public System.DateTimeOffset LastMessageAt { get; set; }
 
         /// <summary>
         /// Creation timestamp (RFC 3339).
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("createdAt", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("createdAt")]
         public System.DateTimeOffset CreatedAt { get; set; }
 
         /// <summary>
         /// Last-update timestamp (RFC 3339).
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("updatedAt", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("updatedAt")]
         public System.DateTimeOffset UpdatedAt { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -7608,25 +7605,25 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Matching tickets.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("tickets", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("tickets")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<TicketDTO> Tickets { get; set; } = new System.Collections.ObjectModel.Collection<TicketDTO>();
 
         /// <summary>
         /// Number of matching tickets. Counted exactly up to 10,000; above that it is a lower bound.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("total", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("total")]
         public int Total { get; set; }
 
         /// <summary>
         /// Pass as `startAfter` to get the next page. Absent on the last page.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("nextCursor", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("nextCursor")]
         public string NextCursor { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -7642,21 +7639,21 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Sub-account (location) id. Must be the location the access token belongs to.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string LocationId { get; set; }
 
         /// <summary>
         /// Note text. HTML is allowed. At most 20,000 characters.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("body", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("body")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         [System.ComponentModel.DataAnnotations.StringLength(20000)]
         public string Body { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -7672,67 +7669,67 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Unique id.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Id { get; set; }
 
         /// <summary>
         /// Id of the ticket.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("ticketId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("ticketId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string TicketId { get; set; }
 
         /// <summary>
         /// Display name of the author. `Integration` for notes added through the API.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("author", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("author")]
         public string Author { get; set; }
 
         /// <summary>
         /// User who added the note. Empty for notes added through the API.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("userId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("userId")]
         public string UserId { get; set; }
 
         /// <summary>
         /// Author's display name at the time; `Integration` for API notes.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("userName", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("userName")]
         public string UserName { get; set; }
 
         /// <summary>
         /// `api` for notes added through the API, `manual` for notes added in the app.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("source", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("source")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<TicketNoteDTOSource>))]
         public TicketNoteDTOSource Source { get; set; }
 
         /// <summary>
         /// Note text (HTML).
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("body", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("body")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Body { get; set; }
 
         /// <summary>
         /// When it was created (ISO 8601, UTC).
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("createdAt", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("createdAt")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public System.DateTimeOffset CreatedAt { get; set; }
 
         /// <summary>
         /// Machine-readable result code. `NOTE_CREATED`: The internal note was added to the ticket.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<TicketNoteDTOCode>))]
         public TicketNoteDTOCode Code { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -7748,58 +7745,58 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Unique id.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Id { get; set; }
 
         /// <summary>
         /// Id of the ticket.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("ticketId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("ticketId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string TicketId { get; set; }
 
         /// <summary>
         /// Display name of the author. `Integration` for notes added through the API.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("author", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("author")]
         public string Author { get; set; }
 
         /// <summary>
         /// User who added the note. Empty for notes added through the API.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("userId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("userId")]
         public string UserId { get; set; }
 
         /// <summary>
         /// Author's display name at the time; `Integration` for API notes.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("userName", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("userName")]
         public string UserName { get; set; }
 
         /// <summary>
         /// `manual` (app), `api` (integration) or `automation` (workflow).
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("source", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("source")]
         public string Source { get; set; }
 
         /// <summary>
         /// Note text (HTML).
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("body", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("body")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Body { get; set; }
 
         /// <summary>
         /// When it was created (ISO 8601, UTC).
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("createdAt", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("createdAt")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public System.DateTimeOffset CreatedAt { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -7815,31 +7812,31 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Items on this page.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("items", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("items")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<TicketNoteListItemDTO> Items { get; set; } = new System.Collections.ObjectModel.Collection<TicketNoteListItemDTO>();
 
         /// <summary>
         /// Older items exist before this page.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("hasMore", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("hasMore")]
         public bool HasMore { get; set; }
 
         /// <summary>
         /// Id of the newest item on this page.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("nextCursor", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("nextCursor")]
         public string NextCursor { get; set; }
 
         /// <summary>
         /// Id of the oldest item on this page. Pass as `before` to get the next older page.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("prevCursor", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("prevCursor")]
         public string PrevCursor { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -7855,82 +7852,82 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Unique id.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Id { get; set; }
 
         /// <summary>
         /// Id of the ticket.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("ticketId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("ticketId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string TicketId { get; set; }
 
         /// <summary>
         /// What happened, e.g. `ticket_created`, `status_changed`, `assignee_changed`, `priority_changed`, `custom_field_changed`, `note_added`, `reply_sent`, `ticket_deleted`, `ticket_restored`. New actions may be added.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("action", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("action")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Action { get; set; }
 
         /// <summary>
         /// Changed field, for change actions.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// Value before the change, for change actions.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("oldValue", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("oldValue")]
         public string OldValue { get; set; }
 
         /// <summary>
         /// Value after the change, for change actions.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("newValue", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("newValue")]
         public string NewValue { get; set; }
 
         /// <summary>
         /// Where the change came from, e.g. `manual`, `api`, `automation`, `email`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("source", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("source")]
         public string Source { get; set; }
 
         /// <summary>
         /// User who made the change; empty for integrations and automation.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("userId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("userId")]
         public string UserId { get; set; }
 
         /// <summary>
         /// Display name at the time; `Integration` for API changes, `Workflow` for automation.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("userName", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("userName")]
         public string UserName { get; set; }
 
         /// <summary>
         /// Workflow that made the change, for automation.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("workflowId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("workflowId")]
         public string WorkflowId { get; set; }
 
         /// <summary>
         /// Action-specific extras: `oldName` / `newName` (assignee names), `reason` (reopen), `emailId` (reply), `actorType` / `clientId` (integration).
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("data", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("data")]
         public object Data { get; set; }
 
         /// <summary>
         /// When it was created (ISO 8601, UTC).
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("createdAt", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("createdAt")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public System.DateTimeOffset CreatedAt { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -7946,31 +7943,31 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Items on this page.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("items", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("items")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<TicketActivityDTO> Items { get; set; } = new System.Collections.ObjectModel.Collection<TicketActivityDTO>();
 
         /// <summary>
         /// Older items exist before this page.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("hasMore", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("hasMore")]
         public bool HasMore { get; set; }
 
         /// <summary>
         /// Id of the newest item on this page.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("nextCursor", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("nextCursor")]
         public string NextCursor { get; set; }
 
         /// <summary>
         /// Id of the oldest item on this page. Pass as `before` to get the next older page.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("prevCursor", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("prevCursor")]
         public string PrevCursor { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -7986,112 +7983,112 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Unique id.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Id { get; set; }
 
         /// <summary>
         /// Id of the SLA policy that set this target.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("policyId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("policyId")]
         public string PolicyId { get; set; }
 
         /// <summary>
         /// Name of the SLA policy.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("policyName", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("policyName")]
         public string PolicyName { get; set; }
 
         /// <summary>
         /// What is measured: `first_reply_time`, `next_reply_time`, `total_resolution_time`, `assignment_time`, `status_time` or `periodic_update_time`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("metric", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("metric")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Metric { get; set; }
 
         /// <summary>
         /// `active`, `paused`, `fulfilled` or `breached`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("status", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("status")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Status { get; set; }
 
         /// <summary>
         /// Live state for display: `on_track`, `due_soon`, `breached`, `met` or `paused`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("state", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("state")]
         public string State { get; set; }
 
         /// <summary>
         /// Target duration in seconds.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("targetSeconds", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("targetSeconds")]
         public int TargetSeconds { get; set; }
 
         /// <summary>
         /// Counted only during the schedule's business hours.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("businessHours", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("businessHours")]
         public bool BusinessHours { get; set; }
 
         /// <summary>
         /// Id of the business-hours schedule, when the target counts business hours.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("scheduleId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("scheduleId")]
         public string ScheduleId { get; set; }
 
         /// <summary>
         /// Name of the business-hours schedule.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("scheduleName", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("scheduleName")]
         public string ScheduleName { get; set; }
 
         /// <summary>
         /// Time counted so far, in the target's clock (business or calendar).
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("elapsedSeconds", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("elapsedSeconds")]
         public int ElapsedSeconds { get; set; }
 
         /// <summary>
         /// When the target started counting.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("activatedAt", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("activatedAt")]
         public System.DateTimeOffset ActivatedAt { get; set; }
 
         /// <summary>
         /// When the target breaches if it keeps running.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("breachAt", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("breachAt")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public System.DateTimeOffset BreachAt { get; set; }
 
         /// <summary>
         /// When the target becomes due soon.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("warnAt", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("warnAt")]
         public System.DateTimeOffset WarnAt { get; set; }
 
         /// <summary>
         /// When the target was paused, while the ticket sits in an excluded status.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("pausedAt", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("pausedAt")]
         public System.DateTimeOffset PausedAt { get; set; }
 
         /// <summary>
         /// When the target was met.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("fulfilledAt", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("fulfilledAt")]
         public System.DateTimeOffset FulfilledAt { get; set; }
 
         /// <summary>
         /// When the target breached.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("breachedAt", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("breachedAt")]
         public System.DateTimeOffset BreachedAt { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -8107,19 +8104,19 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// The ticket's SLA targets; empty when no policy applies.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("targets", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("targets")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<TicketSlaTargetDTO> Targets { get; set; } = new System.Collections.ObjectModel.Collection<TicketSlaTargetDTO>();
 
         /// <summary>
         /// Ticket metrics. Absent before the first one is recorded.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("metrics", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("metrics")]
         public Metrics Metrics { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -8135,14 +8132,14 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Location (sub-account) id.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string LocationId { get; set; }
 
         /// <summary>
         /// Reply text. HTML is allowed and sanitized. At most 100,000 characters.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("body", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("body")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         [System.ComponentModel.DataAnnotations.StringLength(100000)]
         public string Body { get; set; }
@@ -8150,24 +8147,24 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Comma-separated CC addresses. Omit to keep the ticket's CC list; send an empty string to clear it.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("cc", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("cc")]
         public string Cc { get; set; }
 
         /// <summary>
         /// Comma-separated BCC addresses for this reply only.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("bcc", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("bcc")]
         public string Bcc { get; set; }
 
         /// <summary>
         /// Optional status to set after the reply is sent.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("statusId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("statusId")]
         public string StatusId { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -8183,56 +8180,56 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Id of the ticket.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("ticketId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("ticketId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string TicketId { get; set; }
 
         /// <summary>
         /// RFC Message-ID of the email.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("messageId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("messageId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string MessageId { get; set; }
 
         /// <summary>
         /// The email's id on the ticket (support-address sends).
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("emailId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("emailId")]
         public string EmailId { get; set; }
 
         /// <summary>
         /// Delivery state. Gmail: `accepted`, or `existing` when this Idempotency-Key already sent it. Support address (LC Email): `accepted`, or `queued` / `processing` / `retry_wait` / `acceptance_unknown` while it is still being delivered.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("state", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("state")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string State { get; set; }
 
         /// <summary>
         /// Recipient: the contact's email, else the address the ticket came from.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("to", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("to")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string To { get; set; }
 
         /// <summary>
         /// Email provider that sent the reply: `gmail` (connected inbox) or `lc_email` (support address).
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("provider", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("provider")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<TicketReplyDTOProvider>))]
         public TicketReplyDTOProvider Provider { get; set; }
 
         /// <summary>
         /// Machine-readable result code. `REPLY_SENT`: The reply was accepted for sending to the ticket's contact.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<TicketReplyDTOCode>))]
         public TicketReplyDTOCode Code { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -8245,18 +8242,18 @@ namespace GHL.NET.V4.Ticketing
     public partial class UnauthorizedDTO
     {
 
-        [Newtonsoft.Json.JsonProperty("statusCode", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("statusCode")]
         public double StatusCode { get; set; }
 
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         public string Message { get; set; }
 
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         public string Error { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -8533,9 +8530,9 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable result code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `STATUS_CREATED`: The status was created.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<ResponseCode>))]
         public ResponseCode Code { get; set; }
 
     }
@@ -8547,9 +8544,9 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable result code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `STATUSES_REORDERED`: Statuses were reordered.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response2Code>))]
         public Response2Code Code { get; set; }
 
     }
@@ -8561,9 +8558,9 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable result code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `STATUS_UPDATED`: The status was updated.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response3Code>))]
         public Response3Code Code { get; set; }
 
     }
@@ -8575,9 +8572,9 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable result code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `STATUS_DELETED`: The status was deleted.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response4Code>))]
         public Response4Code Code { get; set; }
 
     }
@@ -8589,9 +8586,9 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable result code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `CATEGORY_CREATED`: The category was created.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response5Code>))]
         public Response5Code Code { get; set; }
 
     }
@@ -8603,9 +8600,9 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable result code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `CATEGORIES_REORDERED`: Categories were reordered.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response6Code>))]
         public Response6Code Code { get; set; }
 
     }
@@ -8617,9 +8614,9 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable result code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `CATEGORY_UPDATED`: The category was updated.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response7Code>))]
         public Response7Code Code { get; set; }
 
     }
@@ -8631,9 +8628,9 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable result code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `CATEGORY_DELETED`: The category was deleted.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response8Code>))]
         public Response8Code Code { get; set; }
 
     }
@@ -8645,9 +8642,9 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable result code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `PRIORITY_CREATED`: The priority was created.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response9Code>))]
         public Response9Code Code { get; set; }
 
     }
@@ -8659,9 +8656,9 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable result code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `PRIORITIES_REORDERED`: Priorities were reordered.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response10Code>))]
         public Response10Code Code { get; set; }
 
     }
@@ -8673,9 +8670,9 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable result code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `PRIORITY_UPDATED`: The priority was updated.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response11Code>))]
         public Response11Code Code { get; set; }
 
     }
@@ -8687,9 +8684,9 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable result code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `PRIORITY_DELETED`: The priority was deleted.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response12Code>))]
         public Response12Code Code { get; set; }
 
     }
@@ -8701,9 +8698,9 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable result code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `TICKET_CREATED`: The ticket was created.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response13Code>))]
         public Response13Code Code { get; set; }
 
     }
@@ -8715,9 +8712,9 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable result code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `TICKET_UPDATED`: The ticket was updated.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response14Code>))]
         public Response14Code Code { get; set; }
 
     }
@@ -8729,9 +8726,9 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable result code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `TICKET_DELETED`: The ticket was deleted. It can be restored from the deleted tickets view.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response15Code>))]
         public Response15Code Code { get; set; }
 
     }
@@ -8743,8 +8740,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `LOCATION_ID_REQUIRED`: locationId is missing: send it in the query for reads and in the JSON body for writes.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response16Code>))]
         public Response16Code Code { get; set; }
 
     }
@@ -8756,8 +8753,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `FORBIDDEN`: The caller's token lacks the scope this route requires; `TICKETS_FEATURE_RESTRICTED`: Ticketing is not enabled for this location.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response17Code>))]
         public Response17Code Code { get; set; }
 
     }
@@ -8769,8 +8766,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `PAYLOAD_TOO_LARGE`: The request body exceeds the 1 MB limit.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response18Code>))]
         public Response18Code Code { get; set; }
 
     }
@@ -8782,8 +8779,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `INTERNAL_ERROR`: Unexpected server error; retry later.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response19Code>))]
         public Response19Code Code { get; set; }
 
     }
@@ -8795,8 +8792,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `TICKETS_ACCESS_CHECK_FAILED`: Ticketing access could not be verified; retry.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response20Code>))]
         public Response20Code Code { get; set; }
 
     }
@@ -8808,8 +8805,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `DESCRIPTION_TOO_LONG`: description exceeds the character limit; `INVALID_BEHAVIOR`: behavior must be 'pending' or 'completed'; `INVALID_COLOR`: color must be a hex string like #3B82F6; `INVALID_FIELD_TYPE`: A field (named in `field`) has the wrong JSON type; `INVALID_JSON_BODY`: The request body is not valid JSON; `LOCATION_ID_REQUIRED`: locationId is missing: send it in the query for reads and in the JSON body for writes; `NAME_REQUIRED`: name is missing or blank; `NAME_TOO_LONG`: name exceeds the character limit; `STATUS_DEFAULT_ARCHIVED`: An archived status cannot be the default; `UNSUPPORTED_LOCATION_KEY`: The body carries a case variant of locationId; use exactly "locationId"; `max_ticket_statuses_reached`: The location already has the maximum number of active statuses (see `limit`, `count`).
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response21Code>))]
         public Response21Code Code { get; set; }
 
     }
@@ -8821,8 +8818,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `FORBIDDEN`: The caller's token lacks the scope this route requires; `TICKETS_FEATURE_RESTRICTED`: Ticketing is not enabled for this location.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response22Code>))]
         public Response22Code Code { get; set; }
 
     }
@@ -8834,8 +8831,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `DUPLICATE_NAME`: Another record at this location already has this name.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response23Code>))]
         public Response23Code Code { get; set; }
 
     }
@@ -8847,8 +8844,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `PAYLOAD_TOO_LARGE`: The request body exceeds the 1 MB limit.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response24Code>))]
         public Response24Code Code { get; set; }
 
     }
@@ -8860,8 +8857,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `INTERNAL_ERROR`: Unexpected server error; retry later.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response25Code>))]
         public Response25Code Code { get; set; }
 
     }
@@ -8873,8 +8870,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `TICKETS_ACCESS_CHECK_FAILED`: Ticketing access could not be verified; retry.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response26Code>))]
         public Response26Code Code { get; set; }
 
     }
@@ -8886,8 +8883,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `INVALID_JSON_BODY`: The request body is not valid JSON; `LOCATION_ID_REQUIRED`: locationId is missing: send it in the query for reads and in the JSON body for writes; `ORDERED_IDS_REQUIRED`: orderedIds is missing or empty; `REORDER_DUPLICATE_ID`: orderedIds contains the same id twice; `REORDER_IDS_INCOMPLETE`: orderedIds must list every active record exactly once; `REORDER_IDS_INVALID`: One or more ids in orderedIds no longer exist; `REORDER_UNKNOWN_ID`: orderedIds contains an id that is not an active record at this location; `UNSUPPORTED_LOCATION_KEY`: The body carries a case variant of locationId; use exactly "locationId".
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response27Code>))]
         public Response27Code Code { get; set; }
 
     }
@@ -8899,8 +8896,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `FORBIDDEN`: The caller's token lacks the scope this route requires; `TICKETS_FEATURE_RESTRICTED`: Ticketing is not enabled for this location.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response28Code>))]
         public Response28Code Code { get; set; }
 
     }
@@ -8912,8 +8909,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `PAYLOAD_TOO_LARGE`: The request body exceeds the 1 MB limit.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response29Code>))]
         public Response29Code Code { get; set; }
 
     }
@@ -8925,8 +8922,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `INTERNAL_ERROR`: Unexpected server error; retry later.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response30Code>))]
         public Response30Code Code { get; set; }
 
     }
@@ -8938,8 +8935,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `TICKETS_ACCESS_CHECK_FAILED`: Ticketing access could not be verified; retry.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response31Code>))]
         public Response31Code Code { get; set; }
 
     }
@@ -8951,8 +8948,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `DESCRIPTION_TOO_LONG`: description exceeds the character limit; `ID_REQUIRED`: The :id path parameter is empty; `INVALID_BEHAVIOR`: behavior must be 'pending' or 'completed'; `INVALID_BOOLEAN_FIELD`: A flag (named in `field`) is present but not true/false; `INVALID_COLOR`: color must be a hex string like #3B82F6; `INVALID_FIELD_TYPE`: A field (named in `field`) has the wrong JSON type; `INVALID_JSON_BODY`: The request body is not valid JSON; `LOCATION_ID_REQUIRED`: locationId is missing: send it in the query for reads and in the JSON body for writes; `NAME_REQUIRED`: name is missing or blank; `NAME_TOO_LONG`: name exceeds the character limit; `STATUS_DEFAULT_ARCHIVED`: An archived status cannot be the default; `UNSUPPORTED_LOCATION_KEY`: The body carries a case variant of locationId; use exactly "locationId"; `max_ticket_statuses_reached`: The location already has the maximum number of active statuses (see `limit`, `count`).
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response32Code>))]
         public Response32Code Code { get; set; }
 
     }
@@ -8964,8 +8961,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `FORBIDDEN`: The caller's token lacks the scope this route requires; `TICKETS_FEATURE_RESTRICTED`: Ticketing is not enabled for this location.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response33Code>))]
         public Response33Code Code { get; set; }
 
     }
@@ -8977,8 +8974,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `STATUS_NOT_FOUND`: The status does not exist at this location.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response34Code>))]
         public Response34Code Code { get; set; }
 
     }
@@ -8990,8 +8987,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `DUPLICATE_NAME`: Another record at this location already has this name; `STATUS_LAST_RESOLVED`: The change would leave no active status with completed behavior.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response35Code>))]
         public Response35Code Code { get; set; }
 
     }
@@ -9003,8 +9000,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `PAYLOAD_TOO_LARGE`: The request body exceeds the 1 MB limit.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response36Code>))]
         public Response36Code Code { get; set; }
 
     }
@@ -9016,8 +9013,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `INTERNAL_ERROR`: Unexpected server error; retry later.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response37Code>))]
         public Response37Code Code { get; set; }
 
     }
@@ -9029,8 +9026,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `TICKETS_ACCESS_CHECK_FAILED`: Ticketing access could not be verified; retry.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response38Code>))]
         public Response38Code Code { get; set; }
 
     }
@@ -9042,8 +9039,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `ID_REQUIRED`: The :id path parameter is empty; `INVALID_JSON_BODY`: The request body is not valid JSON; `LOCATION_ID_REQUIRED`: locationId is missing: send it in the query for reads and in the JSON body for writes; `UNSUPPORTED_LOCATION_KEY`: The body carries a case variant of locationId; use exactly "locationId".
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response39Code>))]
         public Response39Code Code { get; set; }
 
     }
@@ -9055,8 +9052,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `FORBIDDEN`: The caller's token lacks the scope this route requires; `TICKETS_FEATURE_RESTRICTED`: Ticketing is not enabled for this location.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response40Code>))]
         public Response40Code Code { get; set; }
 
     }
@@ -9068,8 +9065,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `STATUS_NOT_FOUND`: The status does not exist at this location.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response41Code>))]
         public Response41Code Code { get; set; }
 
     }
@@ -9081,8 +9078,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `STATUS_IN_USE`: Tickets still use this status (see `count`); `STATUS_IN_USE_BY_SLA`: SLA policies still reference this status (see `policies`); `STATUS_IS_DEFAULT`: The status is the default; set another default first; `STATUS_LAST_RESOLVED`: The change would leave no active status with completed behavior.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response42Code>))]
         public Response42Code Code { get; set; }
 
     }
@@ -9094,8 +9091,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `PAYLOAD_TOO_LARGE`: The request body exceeds the 1 MB limit.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response43Code>))]
         public Response43Code Code { get; set; }
 
     }
@@ -9107,8 +9104,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `INTERNAL_ERROR`: Unexpected server error; retry later.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response44Code>))]
         public Response44Code Code { get; set; }
 
     }
@@ -9120,8 +9117,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `GUARD_CHECK_UNAVAILABLE`: A safety check could not be completed; retry the request; `TICKETS_ACCESS_CHECK_FAILED`: Ticketing access could not be verified; retry.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response45Code>))]
         public Response45Code Code { get; set; }
 
     }
@@ -9133,8 +9130,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `LOCATION_ID_REQUIRED`: locationId is missing: send it in the query for reads and in the JSON body for writes.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response46Code>))]
         public Response46Code Code { get; set; }
 
     }
@@ -9146,8 +9143,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `FORBIDDEN`: The caller's token lacks the scope this route requires; `TICKETS_FEATURE_RESTRICTED`: Ticketing is not enabled for this location.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response47Code>))]
         public Response47Code Code { get; set; }
 
     }
@@ -9159,8 +9156,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `PAYLOAD_TOO_LARGE`: The request body exceeds the 1 MB limit.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response48Code>))]
         public Response48Code Code { get; set; }
 
     }
@@ -9172,8 +9169,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `INTERNAL_ERROR`: Unexpected server error; retry later.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response49Code>))]
         public Response49Code Code { get; set; }
 
     }
@@ -9185,8 +9182,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `TICKETS_ACCESS_CHECK_FAILED`: Ticketing access could not be verified; retry.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response50Code>))]
         public Response50Code Code { get; set; }
 
     }
@@ -9198,8 +9195,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `CATEGORY_DEFAULT_ARCHIVED`: An archived category cannot be the default; `DESCRIPTION_TOO_LONG`: description exceeds the character limit; `INVALID_AGENT_ID`: agents contains an id that is not a user at this location; `INVALID_BOOLEAN_FIELD`: A flag (named in `field`) is present but not true/false; `INVALID_EMAIL_CHANNEL`: emailChannel is not a plain email address; `INVALID_FIELD_TYPE`: A field (named in `field`) has the wrong JSON type; `INVALID_JSON_BODY`: The request body is not valid JSON; `LOCATION_ID_REQUIRED`: locationId is missing: send it in the query for reads and in the JSON body for writes; `NAME_REQUIRED`: name is missing or blank; `NAME_TOO_LONG`: name exceeds the character limit; `SUB_CATEGORIES_INVALID`: subCategories must be a list of options, each with a unique non-blank name; `SUB_CATEGORIES_REQUIRED`: subEnabled is true but subCategories is empty; `SUB_CATEGORY_DUPLICATE_ID`: subCategories repeats the same id; `SUB_CATEGORY_ID_INVALID`: A sub-category id is present but not a string; `SUB_CATEGORY_LIMIT_REACHED`: A category holds more sub-categories than allowed; `SUB_CATEGORY_NAME_TOO_LONG`: A sub-category name exceeds the character limit; `UNSUPPORTED_LOCATION_KEY`: The body carries a case variant of locationId; use exactly "locationId".
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response51Code>))]
         public Response51Code Code { get; set; }
 
     }
@@ -9211,8 +9208,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `FORBIDDEN`: The caller's token lacks the scope this route requires; `TICKETS_FEATURE_RESTRICTED`: Ticketing is not enabled for this location.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response52Code>))]
         public Response52Code Code { get; set; }
 
     }
@@ -9224,8 +9221,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `DUPLICATE_NAME`: Another record at this location already has this name.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response53Code>))]
         public Response53Code Code { get; set; }
 
     }
@@ -9237,8 +9234,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `PAYLOAD_TOO_LARGE`: The request body exceeds the 1 MB limit.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response54Code>))]
         public Response54Code Code { get; set; }
 
     }
@@ -9250,8 +9247,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `max_categories_reached`: The location already has the maximum number of active categories (see `limit`, `count`).
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response55Code>))]
         public Response55Code Code { get; set; }
 
     }
@@ -9263,8 +9260,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `INTERNAL_ERROR`: Unexpected server error; retry later.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response56Code>))]
         public Response56Code Code { get; set; }
 
     }
@@ -9276,8 +9273,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `TICKETS_ACCESS_CHECK_FAILED`: Ticketing access could not be verified; retry.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response57Code>))]
         public Response57Code Code { get; set; }
 
     }
@@ -9289,8 +9286,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `INVALID_JSON_BODY`: The request body is not valid JSON; `LOCATION_ID_REQUIRED`: locationId is missing: send it in the query for reads and in the JSON body for writes; `ORDERED_IDS_REQUIRED`: orderedIds is missing or empty; `REORDER_DUPLICATE_ID`: orderedIds contains the same id twice; `REORDER_IDS_INCOMPLETE`: orderedIds must list every active record exactly once; `REORDER_IDS_INVALID`: One or more ids in orderedIds no longer exist; `REORDER_UNKNOWN_ID`: orderedIds contains an id that is not an active record at this location; `UNSUPPORTED_LOCATION_KEY`: The body carries a case variant of locationId; use exactly "locationId".
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response58Code>))]
         public Response58Code Code { get; set; }
 
     }
@@ -9302,8 +9299,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `FORBIDDEN`: The caller's token lacks the scope this route requires; `TICKETS_FEATURE_RESTRICTED`: Ticketing is not enabled for this location.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response59Code>))]
         public Response59Code Code { get; set; }
 
     }
@@ -9315,8 +9312,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `PAYLOAD_TOO_LARGE`: The request body exceeds the 1 MB limit.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response60Code>))]
         public Response60Code Code { get; set; }
 
     }
@@ -9328,8 +9325,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `INTERNAL_ERROR`: Unexpected server error; retry later.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response61Code>))]
         public Response61Code Code { get; set; }
 
     }
@@ -9341,8 +9338,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `TICKETS_ACCESS_CHECK_FAILED`: Ticketing access could not be verified; retry.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response62Code>))]
         public Response62Code Code { get; set; }
 
     }
@@ -9354,8 +9351,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `CATEGORY_DEFAULT_ARCHIVED`: An archived category cannot be the default; `CATEGORY_SUB_CATEGORY_IN_USE`: A removed sub-category still has tickets filed under it (see `count`); `DESCRIPTION_TOO_LONG`: description exceeds the character limit; `ID_REQUIRED`: The :id path parameter is empty; `INVALID_AGENT_ID`: agents contains an id that is not a user at this location; `INVALID_BOOLEAN_FIELD`: A flag (named in `field`) is present but not true/false; `INVALID_EMAIL_CHANNEL`: emailChannel is not a plain email address; `INVALID_FIELD_TYPE`: A field (named in `field`) has the wrong JSON type; `INVALID_JSON_BODY`: The request body is not valid JSON; `LOCATION_ID_REQUIRED`: locationId is missing: send it in the query for reads and in the JSON body for writes; `NAME_REQUIRED`: name is missing or blank; `NAME_TOO_LONG`: name exceeds the character limit; `SUB_CATEGORIES_INVALID`: subCategories must be a list of options, each with a unique non-blank name; `SUB_CATEGORIES_MISSING`: subEnabled was sent without subCategories; `SUB_CATEGORIES_REQUIRED`: subEnabled is true but subCategories is empty; `SUB_CATEGORY_DUPLICATE_ID`: subCategories repeats the same id; `SUB_CATEGORY_ID_INVALID`: A sub-category id is present but not a string; `SUB_CATEGORY_LIMIT_REACHED`: A category holds more sub-categories than allowed; `SUB_CATEGORY_NAME_TOO_LONG`: A sub-category name exceeds the character limit; `SUB_ENABLED_MISSING`: subCategories was sent without subEnabled; `UNSUPPORTED_LOCATION_KEY`: The body carries a case variant of locationId; use exactly "locationId".
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response63Code>))]
         public Response63Code Code { get; set; }
 
     }
@@ -9367,8 +9364,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `FORBIDDEN`: The caller's token lacks the scope this route requires; `TICKETS_FEATURE_RESTRICTED`: Ticketing is not enabled for this location.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response64Code>))]
         public Response64Code Code { get; set; }
 
     }
@@ -9380,8 +9377,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `CATEGORY_NOT_FOUND`: The category does not exist at this location.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response65Code>))]
         public Response65Code Code { get; set; }
 
     }
@@ -9393,8 +9390,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `DUPLICATE_NAME`: Another record at this location already has this name.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response66Code>))]
         public Response66Code Code { get; set; }
 
     }
@@ -9406,8 +9403,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `PAYLOAD_TOO_LARGE`: The request body exceeds the 1 MB limit.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response67Code>))]
         public Response67Code Code { get; set; }
 
     }
@@ -9419,8 +9416,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `INTERNAL_ERROR`: Unexpected server error; retry later.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response68Code>))]
         public Response68Code Code { get; set; }
 
     }
@@ -9432,8 +9429,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `GUARD_CHECK_UNAVAILABLE`: A safety check could not be completed; retry the request; `TICKETS_ACCESS_CHECK_FAILED`: Ticketing access could not be verified; retry.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response69Code>))]
         public Response69Code Code { get; set; }
 
     }
@@ -9445,8 +9442,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `ID_REQUIRED`: The :id path parameter is empty; `INVALID_JSON_BODY`: The request body is not valid JSON; `LOCATION_ID_REQUIRED`: locationId is missing: send it in the query for reads and in the JSON body for writes; `UNSUPPORTED_LOCATION_KEY`: The body carries a case variant of locationId; use exactly "locationId".
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response70Code>))]
         public Response70Code Code { get; set; }
 
     }
@@ -9458,8 +9455,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `FORBIDDEN`: The caller's token lacks the scope this route requires; `TICKETS_FEATURE_RESTRICTED`: Ticketing is not enabled for this location.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response71Code>))]
         public Response71Code Code { get; set; }
 
     }
@@ -9471,8 +9468,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `CATEGORY_NOT_FOUND`: The category does not exist at this location.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response72Code>))]
         public Response72Code Code { get; set; }
 
     }
@@ -9484,8 +9481,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `CATEGORY_IN_USE`: Tickets still use this category (see `count`); `CATEGORY_IN_USE_BY_SLA`: SLA policies still reference this category (see `policies`); `CATEGORY_IS_DEFAULT`: The category is the default; set another default first.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response73Code>))]
         public Response73Code Code { get; set; }
 
     }
@@ -9497,8 +9494,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `PAYLOAD_TOO_LARGE`: The request body exceeds the 1 MB limit.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response74Code>))]
         public Response74Code Code { get; set; }
 
     }
@@ -9510,8 +9507,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `INTERNAL_ERROR`: Unexpected server error; retry later.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response75Code>))]
         public Response75Code Code { get; set; }
 
     }
@@ -9523,8 +9520,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `GUARD_CHECK_UNAVAILABLE`: A safety check could not be completed; retry the request; `TICKETS_ACCESS_CHECK_FAILED`: Ticketing access could not be verified; retry.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response76Code>))]
         public Response76Code Code { get; set; }
 
     }
@@ -9536,8 +9533,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `LOCATION_ID_REQUIRED`: locationId is missing: send it in the query for reads and in the JSON body for writes.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response77Code>))]
         public Response77Code Code { get; set; }
 
     }
@@ -9549,8 +9546,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `FORBIDDEN`: The caller's token lacks the scope this route requires; `TICKETS_FEATURE_RESTRICTED`: Ticketing is not enabled for this location.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response78Code>))]
         public Response78Code Code { get; set; }
 
     }
@@ -9562,8 +9559,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `PAYLOAD_TOO_LARGE`: The request body exceeds the 1 MB limit.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response79Code>))]
         public Response79Code Code { get; set; }
 
     }
@@ -9575,8 +9572,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `INTERNAL_ERROR`: Unexpected server error; retry later.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response80Code>))]
         public Response80Code Code { get; set; }
 
     }
@@ -9588,8 +9585,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `TICKETS_ACCESS_CHECK_FAILED`: Ticketing access could not be verified; retry.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response81Code>))]
         public Response81Code Code { get; set; }
 
     }
@@ -9601,8 +9598,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `DESCRIPTION_TOO_LONG`: description exceeds the character limit; `INVALID_FIELD_TYPE`: A field (named in `field`) has the wrong JSON type; `INVALID_JSON_BODY`: The request body is not valid JSON; `LOCATION_ID_REQUIRED`: locationId is missing: send it in the query for reads and in the JSON body for writes; `NAME_REQUIRED`: name is missing or blank; `NAME_TOO_LONG`: name exceeds the character limit; `PRIORITY_DEFAULT_ARCHIVED`: An archived priority cannot be the default; `UNSUPPORTED_LOCATION_KEY`: The body carries a case variant of locationId; use exactly "locationId".
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response82Code>))]
         public Response82Code Code { get; set; }
 
     }
@@ -9614,8 +9611,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `FORBIDDEN`: The caller's token lacks the scope this route requires; `TICKETS_FEATURE_RESTRICTED`: Ticketing is not enabled for this location.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response83Code>))]
         public Response83Code Code { get; set; }
 
     }
@@ -9627,8 +9624,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `DUPLICATE_NAME`: Another record at this location already has this name.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response84Code>))]
         public Response84Code Code { get; set; }
 
     }
@@ -9640,8 +9637,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `PAYLOAD_TOO_LARGE`: The request body exceeds the 1 MB limit.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response85Code>))]
         public Response85Code Code { get; set; }
 
     }
@@ -9653,8 +9650,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `max_priorities_reached`: The location already has the maximum number of active priorities (see `limit`, `count`).
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response86Code>))]
         public Response86Code Code { get; set; }
 
     }
@@ -9666,8 +9663,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `INTERNAL_ERROR`: Unexpected server error; retry later.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response87Code>))]
         public Response87Code Code { get; set; }
 
     }
@@ -9679,8 +9676,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `TICKETS_ACCESS_CHECK_FAILED`: Ticketing access could not be verified; retry.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response88Code>))]
         public Response88Code Code { get; set; }
 
     }
@@ -9692,8 +9689,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `INVALID_JSON_BODY`: The request body is not valid JSON; `LOCATION_ID_REQUIRED`: locationId is missing: send it in the query for reads and in the JSON body for writes; `ORDERED_IDS_REQUIRED`: orderedIds is missing or empty; `REORDER_DUPLICATE_ID`: orderedIds contains the same id twice; `REORDER_IDS_INCOMPLETE`: orderedIds must list every active record exactly once; `REORDER_IDS_INVALID`: One or more ids in orderedIds no longer exist; `REORDER_UNKNOWN_ID`: orderedIds contains an id that is not an active record at this location; `UNSUPPORTED_LOCATION_KEY`: The body carries a case variant of locationId; use exactly "locationId".
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response89Code>))]
         public Response89Code Code { get; set; }
 
     }
@@ -9705,8 +9702,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `FORBIDDEN`: The caller's token lacks the scope this route requires; `TICKETS_FEATURE_RESTRICTED`: Ticketing is not enabled for this location.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response90Code>))]
         public Response90Code Code { get; set; }
 
     }
@@ -9718,8 +9715,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `PAYLOAD_TOO_LARGE`: The request body exceeds the 1 MB limit.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response91Code>))]
         public Response91Code Code { get; set; }
 
     }
@@ -9731,8 +9728,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `INTERNAL_ERROR`: Unexpected server error; retry later.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response92Code>))]
         public Response92Code Code { get; set; }
 
     }
@@ -9744,8 +9741,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `TICKETS_ACCESS_CHECK_FAILED`: Ticketing access could not be verified; retry.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response93Code>))]
         public Response93Code Code { get; set; }
 
     }
@@ -9757,8 +9754,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `DESCRIPTION_TOO_LONG`: description exceeds the character limit; `ID_REQUIRED`: The :id path parameter is empty; `INVALID_BOOLEAN_FIELD`: A flag (named in `field`) is present but not true/false; `INVALID_FIELD_TYPE`: A field (named in `field`) has the wrong JSON type; `INVALID_JSON_BODY`: The request body is not valid JSON; `LOCATION_ID_REQUIRED`: locationId is missing: send it in the query for reads and in the JSON body for writes; `NAME_REQUIRED`: name is missing or blank; `NAME_TOO_LONG`: name exceeds the character limit; `PRIORITY_DEFAULT_ARCHIVED`: An archived priority cannot be the default; `UNSUPPORTED_LOCATION_KEY`: The body carries a case variant of locationId; use exactly "locationId".
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response94Code>))]
         public Response94Code Code { get; set; }
 
     }
@@ -9770,8 +9767,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `FORBIDDEN`: The caller's token lacks the scope this route requires; `TICKETS_FEATURE_RESTRICTED`: Ticketing is not enabled for this location.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response95Code>))]
         public Response95Code Code { get; set; }
 
     }
@@ -9783,8 +9780,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `PRIORITY_NOT_FOUND`: The priority does not exist at this location.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response96Code>))]
         public Response96Code Code { get; set; }
 
     }
@@ -9796,8 +9793,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `DUPLICATE_NAME`: Another record at this location already has this name.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response97Code>))]
         public Response97Code Code { get; set; }
 
     }
@@ -9809,8 +9806,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `PAYLOAD_TOO_LARGE`: The request body exceeds the 1 MB limit.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response98Code>))]
         public Response98Code Code { get; set; }
 
     }
@@ -9822,8 +9819,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `max_priorities_reached`: The location already has the maximum number of active priorities (see `limit`, `count`).
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response99Code>))]
         public Response99Code Code { get; set; }
 
     }
@@ -9835,8 +9832,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `INTERNAL_ERROR`: Unexpected server error; retry later.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response100Code>))]
         public Response100Code Code { get; set; }
 
     }
@@ -9848,8 +9845,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `TICKETS_ACCESS_CHECK_FAILED`: Ticketing access could not be verified; retry.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response101Code>))]
         public Response101Code Code { get; set; }
 
     }
@@ -9861,8 +9858,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `ID_REQUIRED`: The :id path parameter is empty; `INVALID_JSON_BODY`: The request body is not valid JSON; `LOCATION_ID_REQUIRED`: locationId is missing: send it in the query for reads and in the JSON body for writes; `UNSUPPORTED_LOCATION_KEY`: The body carries a case variant of locationId; use exactly "locationId".
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response102Code>))]
         public Response102Code Code { get; set; }
 
     }
@@ -9874,8 +9871,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `FORBIDDEN`: The caller's token lacks the scope this route requires; `TICKETS_FEATURE_RESTRICTED`: Ticketing is not enabled for this location.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response103Code>))]
         public Response103Code Code { get; set; }
 
     }
@@ -9887,8 +9884,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `PRIORITY_NOT_FOUND`: The priority does not exist at this location.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response104Code>))]
         public Response104Code Code { get; set; }
 
     }
@@ -9900,8 +9897,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `PRIORITY_IN_USE`: Tickets still use this priority (see `count`); `PRIORITY_IN_USE_BY_SLA`: SLA policies still reference this priority (see `policies`); `PRIORITY_IS_DEFAULT`: The priority is the default; set another default first; `PRIORITY_IS_SYSTEM`: Built-in priorities cannot be deleted; archive instead.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response105Code>))]
         public Response105Code Code { get; set; }
 
     }
@@ -9913,8 +9910,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `PAYLOAD_TOO_LARGE`: The request body exceeds the 1 MB limit.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response106Code>))]
         public Response106Code Code { get; set; }
 
     }
@@ -9926,8 +9923,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `INTERNAL_ERROR`: Unexpected server error; retry later.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response107Code>))]
         public Response107Code Code { get; set; }
 
     }
@@ -9939,8 +9936,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `GUARD_CHECK_UNAVAILABLE`: A safety check could not be completed; retry the request; `TICKETS_ACCESS_CHECK_FAILED`: Ticketing access could not be verified; retry.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response108Code>))]
         public Response108Code Code { get; set; }
 
     }
@@ -9952,8 +9949,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `CATEGORY_ARCHIVED`: categoryId refers to an archived category; `CATEGORY_ID_REQUIRED`: subCategoryId was sent without a categoryId; `CUSTOM_FIELDS_LIMIT_EXCEEDED`: customFields has more entries than allowed; `CUSTOM_FIELD_ID_REQUIRED`: A customFields entry has no id; `DESCRIPTION_TOO_LONG`: description exceeds the character limit; `IDEMPOTENCY_KEY_INVALID`: The Idempotency-Key header is longer than 255 characters; `INVALID_ASSIGNEE_ID`: assigneeId is not a user at this location; `INVALID_CATEGORY_ID`: categoryId is not configured for this location; `INVALID_DUE_DATE`: dueDate is not a recognized date/time format; `INVALID_JSON_BODY`: The request body is not valid JSON; `INVALID_PRIORITY_ID`: priorityId is not configured for this location; `INVALID_RAISED_BY_ID`: raisedById is not a contact at this location; `INVALID_STATUS_ID`: statusId is not configured for this location; `INVALID_SUB_CATEGORY_ID`: subCategoryId is not an option of the category; `LOCATION_ID_REQUIRED`: locationId is missing: send it in the query for reads and in the JSON body for writes; `PRIORITY_ARCHIVED`: priorityId refers to an archived priority; `RAISED_BY_ID_REQUIRED`: raisedById is missing or blank; `REFERENCE_LOOKUP_FAILED`: Status/category/priority (or the ticket) could not be loaded to validate the request; retry; `STATUS_ARCHIVED`: statusId refers to an archived status; `SUBJECT_REQUIRED`: subject is missing or blank; `SUBJECT_TOO_LONG`: subject exceeds the character limit; `SUB_CATEGORIES_NOT_ENABLED`: The category does not use sub-categories; `UNSUPPORTED_LOCATION_KEY`: The body carries a case variant of locationId; use exactly "locationId"; `VALIDATION_FAILED`: One or more fields failed validation; per-field messages are in `errors`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response109Code>))]
         public Response109Code Code { get; set; }
 
     }
@@ -9965,8 +9962,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `FORBIDDEN`: The caller's token lacks the scope this route requires; `TICKETS_FEATURE_RESTRICTED`: Ticketing is not enabled for this location.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response110Code>))]
         public Response110Code Code { get; set; }
 
     }
@@ -9978,8 +9975,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `IDEMPOTENCY_KEY_IN_PROGRESS`: A request with the same Idempotency-Key is still in progress; retry shortly.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response111Code>))]
         public Response111Code Code { get; set; }
 
     }
@@ -9991,8 +9988,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `PAYLOAD_TOO_LARGE`: The request body exceeds the 1 MB limit.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response112Code>))]
         public Response112Code Code { get; set; }
 
     }
@@ -10004,8 +10001,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `IDEMPOTENCY_KEY_REUSED`: The Idempotency-Key was already used with a different request body.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response113Code>))]
         public Response113Code Code { get; set; }
 
     }
@@ -10017,8 +10014,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `INTERNAL_ERROR`: Unexpected server error; retry later.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response114Code>))]
         public Response114Code Code { get; set; }
 
     }
@@ -10030,8 +10027,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `TICKETS_ACCESS_CHECK_FAILED`: Ticketing access could not be verified; retry.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response115Code>))]
         public Response115Code Code { get; set; }
 
     }
@@ -10043,8 +10040,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `INVALID_SEARCH_PARAM`: A search query parameter is invalid; `field` names it; `LOCATION_ID_REQUIRED`: locationId is missing: send it in the query for reads and in the JSON body for writes.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response116Code>))]
         public Response116Code Code { get; set; }
 
     }
@@ -10056,8 +10053,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `FORBIDDEN`: The caller's token lacks the scope this route requires; `TICKETS_FEATURE_RESTRICTED`: Ticketing is not enabled for this location.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response117Code>))]
         public Response117Code Code { get; set; }
 
     }
@@ -10069,8 +10066,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `PAYLOAD_TOO_LARGE`: The request body exceeds the 1 MB limit.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response118Code>))]
         public Response118Code Code { get; set; }
 
     }
@@ -10082,8 +10079,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `INTERNAL_ERROR`: Unexpected server error; retry later.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response119Code>))]
         public Response119Code Code { get; set; }
 
     }
@@ -10095,8 +10092,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `SEARCH_UNAVAILABLE`: Ticket search is temporarily unavailable; retry; `TICKETS_ACCESS_CHECK_FAILED`: Ticketing access could not be verified; retry.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response120Code>))]
         public Response120Code Code { get; set; }
 
     }
@@ -10108,8 +10105,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `LOCATION_ID_REQUIRED`: locationId is missing: send it in the query for reads and in the JSON body for writes; `TICKET_ID_REQUIRED`: The :ticketId path parameter is empty.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response121Code>))]
         public Response121Code Code { get; set; }
 
     }
@@ -10121,8 +10118,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `FORBIDDEN`: The caller's token lacks the scope this route requires; `TICKETS_FEATURE_RESTRICTED`: Ticketing is not enabled for this location.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response122Code>))]
         public Response122Code Code { get; set; }
 
     }
@@ -10134,8 +10131,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `TICKET_NOT_FOUND`: The ticket does not exist or is not visible to the caller.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response123Code>))]
         public Response123Code Code { get; set; }
 
     }
@@ -10147,8 +10144,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `PAYLOAD_TOO_LARGE`: The request body exceeds the 1 MB limit.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response124Code>))]
         public Response124Code Code { get; set; }
 
     }
@@ -10160,8 +10157,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `INTERNAL_ERROR`: Unexpected server error; retry later.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response125Code>))]
         public Response125Code Code { get; set; }
 
     }
@@ -10173,8 +10170,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `TICKETS_ACCESS_CHECK_FAILED`: Ticketing access could not be verified; retry.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response126Code>))]
         public Response126Code Code { get; set; }
 
     }
@@ -10186,8 +10183,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `CATEGORY_ARCHIVED`: categoryId refers to an archived category; `CATEGORY_ID_REQUIRED`: subCategoryId was sent without a categoryId; `CUSTOM_FIELDS_LIMIT_EXCEEDED`: customFields has more entries than allowed; `CUSTOM_FIELD_ID_REQUIRED`: A customFields entry has no id; `DESCRIPTION_TOO_LONG`: description exceeds the character limit; `INVALID_ASSIGNEE_ID`: assigneeId is not a user at this location; `INVALID_CATEGORY_ID`: categoryId is not configured for this location; `INVALID_CUSTOM_FIELDS`: customFields must be an array of {id, value}; `INVALID_DUE_DATE`: dueDate is not a recognized date/time format; `INVALID_FIELD_TYPE`: A field (named in `field`) has the wrong JSON type; `INVALID_JSON_BODY`: The request body is not valid JSON; `INVALID_PRIORITY_ID`: priorityId is not configured for this location; `INVALID_RAISED_BY_ID`: raisedById is not a contact at this location; `INVALID_STATUS_ID`: statusId is not configured for this location; `INVALID_SUB_CATEGORY_ID`: subCategoryId is not an option of the category; `LOCATION_ID_REQUIRED`: locationId is missing: send it in the query for reads and in the JSON body for writes; `NO_UPDATABLE_FIELDS`: The PATCH body contains no updatable field; `PRIORITY_ARCHIVED`: priorityId refers to an archived priority; `RAISED_BY_ID_REQUIRED`: raisedById is missing or blank; `REFERENCE_LOOKUP_FAILED`: Status/category/priority (or the ticket) could not be loaded to validate the request; retry; `STATUS_ARCHIVED`: statusId refers to an archived status; `STATUS_ID_REQUIRED`: statusId cannot be cleared; `SUBJECT_REQUIRED`: subject is missing or blank; `SUBJECT_TOO_LONG`: subject exceeds the character limit; `SUB_CATEGORIES_NOT_ENABLED`: The category does not use sub-categories; `TICKET_ID_REQUIRED`: The :ticketId path parameter is empty; `UNSUPPORTED_LOCATION_KEY`: The body carries a case variant of locationId; use exactly "locationId"; `VALIDATION_FAILED`: One or more fields failed validation; per-field messages are in `errors`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response127Code>))]
         public Response127Code Code { get; set; }
 
     }
@@ -10199,8 +10196,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `FORBIDDEN`: The caller's token lacks the scope this route requires; `TICKETS_FEATURE_RESTRICTED`: Ticketing is not enabled for this location.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response128Code>))]
         public Response128Code Code { get; set; }
 
     }
@@ -10212,8 +10209,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `TICKET_NOT_FOUND`: The ticket does not exist or is not visible to the caller.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response129Code>))]
         public Response129Code Code { get; set; }
 
     }
@@ -10225,8 +10222,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `PAYLOAD_TOO_LARGE`: The request body exceeds the 1 MB limit.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response130Code>))]
         public Response130Code Code { get; set; }
 
     }
@@ -10238,8 +10235,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `INTERNAL_ERROR`: Unexpected server error; retry later.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response131Code>))]
         public Response131Code Code { get; set; }
 
     }
@@ -10251,8 +10248,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `TICKETS_ACCESS_CHECK_FAILED`: Ticketing access could not be verified; retry.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response132Code>))]
         public Response132Code Code { get; set; }
 
     }
@@ -10264,8 +10261,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `INVALID_JSON_BODY`: The request body is not valid JSON; `LOCATION_ID_REQUIRED`: locationId is missing: send it in the query for reads and in the JSON body for writes; `TICKET_ID_REQUIRED`: The :ticketId path parameter is empty; `UNSUPPORTED_LOCATION_KEY`: The body carries a case variant of locationId; use exactly "locationId".
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response133Code>))]
         public Response133Code Code { get; set; }
 
     }
@@ -10277,8 +10274,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `FORBIDDEN`: The caller's token lacks the scope this route requires; `TICKETS_FEATURE_RESTRICTED`: Ticketing is not enabled for this location.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response134Code>))]
         public Response134Code Code { get; set; }
 
     }
@@ -10290,8 +10287,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `TICKET_NOT_FOUND`: The ticket does not exist or is not visible to the caller.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response135Code>))]
         public Response135Code Code { get; set; }
 
     }
@@ -10303,8 +10300,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `PAYLOAD_TOO_LARGE`: The request body exceeds the 1 MB limit.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response136Code>))]
         public Response136Code Code { get; set; }
 
     }
@@ -10316,8 +10313,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `INTERNAL_ERROR`: Unexpected server error; retry later.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response137Code>))]
         public Response137Code Code { get; set; }
 
     }
@@ -10329,8 +10326,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `TICKETS_ACCESS_CHECK_FAILED`: Ticketing access could not be verified; retry.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response138Code>))]
         public Response138Code Code { get; set; }
 
     }
@@ -10342,8 +10339,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `IDEMPOTENCY_KEY_INVALID`: The Idempotency-Key header is longer than 255 characters; `INVALID_JSON_BODY`: The request body is not valid JSON; `INVALID_RECIPIENTS`: `bcc` (or `cc`) is not a valid list of email addresses; `INVALID_STATUS_ID`: statusId is not configured for this location; `LOCATION_ID_REQUIRED`: locationId is missing: send it in the query for reads and in the JSON body for writes; `REFERENCE_LOOKUP_FAILED`: Status/category/priority (or the ticket) could not be loaded to validate the request; retry; `REPLY_BODY_REQUIRED`: The reply `body` is missing or has no visible text; `REPLY_BODY_TOO_LONG`: The reply `body` exceeds 100,000 characters; `STATUS_ARCHIVED`: statusId refers to an archived status; `TICKET_ID_REQUIRED`: The :ticketId path parameter is empty; `UNSUPPORTED_LOCATION_KEY`: The body carries a case variant of locationId; use exactly "locationId".
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response139Code>))]
         public Response139Code Code { get; set; }
 
     }
@@ -10355,8 +10352,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `FORBIDDEN`: The caller's token lacks the scope this route requires; `TICKETS_FEATURE_RESTRICTED`: Ticketing is not enabled for this location.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response140Code>))]
         public Response140Code Code { get; set; }
 
     }
@@ -10368,8 +10365,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `TICKET_NOT_FOUND`: The ticket does not exist or is not visible to the caller.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response141Code>))]
         public Response141Code Code { get; set; }
 
     }
@@ -10381,8 +10378,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `IDEMPOTENCY_KEY_IN_PROGRESS`: A request with the same Idempotency-Key is still in progress; retry shortly; `REPLY_IN_FLIGHT`: Another reply on this ticket is still being sent; retry shortly; `REPLY_NOT_SENDABLE`: The ticket can't be replied to by email (no sender, contact deleted or without email, archived address, LC Email not enabled or out of balance); the message says which.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response142Code>))]
         public Response142Code Code { get; set; }
 
     }
@@ -10394,8 +10391,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `PAYLOAD_TOO_LARGE`: The request body exceeds the 1 MB limit.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response143Code>))]
         public Response143Code Code { get; set; }
 
     }
@@ -10407,8 +10404,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `IDEMPOTENCY_KEY_REUSED`: The Idempotency-Key was already used with a different request body.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response144Code>))]
         public Response144Code Code { get; set; }
 
     }
@@ -10420,8 +10417,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `INTERNAL_ERROR`: Unexpected server error; retry later.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response145Code>))]
         public Response145Code Code { get; set; }
 
     }
@@ -10433,8 +10430,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `REPLY_SEND_FAILED`: The email provider failed temporarily; retry with the same Idempotency-Key; `REPLY_UNAVAILABLE`: Replies are temporarily unavailable; retry; `TICKETS_ACCESS_CHECK_FAILED`: Ticketing access could not be verified; retry.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response146Code>))]
         public Response146Code Code { get; set; }
 
     }
@@ -10446,8 +10443,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `INVALID_JSON_BODY`: The request body is not valid JSON; `LOCATION_ID_REQUIRED`: locationId is missing: send it in the query for reads and in the JSON body for writes; `NOTE_BODY_REQUIRED`: The note `body` is missing or has no visible text; `NOTE_BODY_TOO_LONG`: The note `body` exceeds 20,000 characters; `TICKET_ID_REQUIRED`: The :ticketId path parameter is empty; `UNSUPPORTED_LOCATION_KEY`: The body carries a case variant of locationId; use exactly "locationId".
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response147Code>))]
         public Response147Code Code { get; set; }
 
     }
@@ -10459,8 +10456,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `FORBIDDEN`: The caller's token lacks the scope this route requires; `TICKETS_FEATURE_RESTRICTED`: Ticketing is not enabled for this location.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response148Code>))]
         public Response148Code Code { get; set; }
 
     }
@@ -10472,8 +10469,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `TICKET_NOT_FOUND`: The ticket does not exist or is not visible to the caller.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response149Code>))]
         public Response149Code Code { get; set; }
 
     }
@@ -10485,8 +10482,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `PAYLOAD_TOO_LARGE`: The request body exceeds the 1 MB limit.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response150Code>))]
         public Response150Code Code { get; set; }
 
     }
@@ -10498,8 +10495,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `INTERNAL_ERROR`: Unexpected server error; retry later.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response151Code>))]
         public Response151Code Code { get; set; }
 
     }
@@ -10511,8 +10508,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `TICKETS_ACCESS_CHECK_FAILED`: Ticketing access could not be verified; retry.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response152Code>))]
         public Response152Code Code { get; set; }
 
     }
@@ -10524,8 +10521,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `LOCATION_ID_REQUIRED`: locationId is missing: send it in the query for reads and in the JSON body for writes; `TICKET_ID_REQUIRED`: The :ticketId path parameter is empty.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response153Code>))]
         public Response153Code Code { get; set; }
 
     }
@@ -10537,8 +10534,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `FORBIDDEN`: The caller's token lacks the scope this route requires; `TICKETS_FEATURE_RESTRICTED`: Ticketing is not enabled for this location.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response154Code>))]
         public Response154Code Code { get; set; }
 
     }
@@ -10550,8 +10547,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `TICKET_NOT_FOUND`: The ticket does not exist or is not visible to the caller.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response155Code>))]
         public Response155Code Code { get; set; }
 
     }
@@ -10563,8 +10560,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `PAYLOAD_TOO_LARGE`: The request body exceeds the 1 MB limit.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response156Code>))]
         public Response156Code Code { get; set; }
 
     }
@@ -10576,8 +10573,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `INTERNAL_ERROR`: Unexpected server error; retry later.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response157Code>))]
         public Response157Code Code { get; set; }
 
     }
@@ -10589,8 +10586,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `TICKETS_ACCESS_CHECK_FAILED`: Ticketing access could not be verified; retry.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response158Code>))]
         public Response158Code Code { get; set; }
 
     }
@@ -10602,8 +10599,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `LOCATION_ID_REQUIRED`: locationId is missing: send it in the query for reads and in the JSON body for writes; `TICKET_ID_REQUIRED`: The :ticketId path parameter is empty.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response159Code>))]
         public Response159Code Code { get; set; }
 
     }
@@ -10615,8 +10612,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `FORBIDDEN`: The caller's token lacks the scope this route requires; `TICKETS_FEATURE_RESTRICTED`: Ticketing is not enabled for this location.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response160Code>))]
         public Response160Code Code { get; set; }
 
     }
@@ -10628,8 +10625,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `TICKET_NOT_FOUND`: The ticket does not exist or is not visible to the caller.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response161Code>))]
         public Response161Code Code { get; set; }
 
     }
@@ -10641,8 +10638,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `PAYLOAD_TOO_LARGE`: The request body exceeds the 1 MB limit.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response162Code>))]
         public Response162Code Code { get; set; }
 
     }
@@ -10654,8 +10651,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `INTERNAL_ERROR`: Unexpected server error; retry later.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response163Code>))]
         public Response163Code Code { get; set; }
 
     }
@@ -10667,8 +10664,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `TICKETS_ACCESS_CHECK_FAILED`: Ticketing access could not be verified; retry.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response164Code>))]
         public Response164Code Code { get; set; }
 
     }
@@ -10680,8 +10677,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `LOCATION_ID_REQUIRED`: locationId is missing: send it in the query for reads and in the JSON body for writes; `TICKET_ID_REQUIRED`: The :ticketId path parameter is empty.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response165Code>))]
         public Response165Code Code { get; set; }
 
     }
@@ -10693,8 +10690,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `FORBIDDEN`: The caller's token lacks the scope this route requires; `TICKETS_FEATURE_RESTRICTED`: Ticketing is not enabled for this location.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response166Code>))]
         public Response166Code Code { get; set; }
 
     }
@@ -10706,8 +10703,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `TICKET_NOT_FOUND`: The ticket does not exist or is not visible to the caller.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response167Code>))]
         public Response167Code Code { get; set; }
 
     }
@@ -10719,8 +10716,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `PAYLOAD_TOO_LARGE`: The request body exceeds the 1 MB limit.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response168Code>))]
         public Response168Code Code { get; set; }
 
     }
@@ -10732,8 +10729,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `INTERNAL_ERROR`: Unexpected server error; retry later.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response169Code>))]
         public Response169Code Code { get; set; }
 
     }
@@ -10745,8 +10742,8 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Machine-readable error code. Branch on this value, not on the text, and show your own (translated) message. Possible values: `TICKETS_ACCESS_CHECK_FAILED`: Ticketing access could not be verified; retry.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Response170Code>))]
         public Response170Code Code { get; set; }
 
     }
@@ -10815,60 +10812,60 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Time from creation to the first public agent reply.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("replyTime", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("replyTime")]
         public ReplyTime ReplyTime { get; set; }
 
         /// <summary>
         /// Time from creation to the first time the ticket was solved.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("firstResolutionTime", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("firstResolutionTime")]
         public FirstResolutionTime FirstResolutionTime { get; set; }
 
         /// <summary>
         /// Time from creation to the latest time the ticket was solved.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("fullResolutionTime", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("fullResolutionTime")]
         public FullResolutionTime FullResolutionTime { get; set; }
 
         /// <summary>
         /// Time spent in the SLA policy's excluded statuses.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("onHoldTime", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("onHoldTime")]
         public OnHoldTime OnHoldTime { get; set; }
 
         /// <summary>
         /// How many times the ticket was reopened.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("reopens", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("reopens")]
         public int Reopens { get; set; }
 
         /// <summary>
         /// Number of public agent replies.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("replies", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("replies")]
         public int Replies { get; set; }
 
         /// <summary>
         /// How many assignees the ticket has had.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("assigneeStations", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("assigneeStations")]
         public int AssigneeStations { get; set; }
 
         /// <summary>
         /// When the ticket was last assigned.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("assignedAt", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("assignedAt")]
         public System.DateTimeOffset AssignedAt { get; set; }
 
         /// <summary>
         /// When the ticket was last solved.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("solvedAt", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("solvedAt")]
         public System.DateTimeOffset SolvedAt { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -13095,18 +13092,18 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Duration in calendar time, in seconds.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("calendarSeconds", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("calendarSeconds")]
         public int CalendarSeconds { get; set; }
 
         /// <summary>
         /// Duration within business hours, in seconds.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("businessSeconds", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("businessSeconds")]
         public int BusinessSeconds { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -13122,18 +13119,18 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Duration in calendar time, in seconds.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("calendarSeconds", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("calendarSeconds")]
         public int CalendarSeconds { get; set; }
 
         /// <summary>
         /// Duration within business hours, in seconds.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("businessSeconds", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("businessSeconds")]
         public int BusinessSeconds { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -13149,18 +13146,18 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Duration in calendar time, in seconds.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("calendarSeconds", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("calendarSeconds")]
         public int CalendarSeconds { get; set; }
 
         /// <summary>
         /// Duration within business hours, in seconds.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("businessSeconds", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("businessSeconds")]
         public int BusinessSeconds { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -13176,18 +13173,18 @@ namespace GHL.NET.V4.Ticketing
         /// <summary>
         /// Duration in calendar time, in seconds.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("calendarSeconds", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("calendarSeconds")]
         public int CalendarSeconds { get; set; }
 
         /// <summary>
         /// Duration within business hours, in seconds.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("businessSeconds", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("businessSeconds")]
         public int BusinessSeconds { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }

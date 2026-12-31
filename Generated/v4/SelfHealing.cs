@@ -508,8 +508,8 @@ namespace GHL.NET.V4.SelfHealing
         #pragma warning restore 8618
 
         private System.Net.Http.HttpClient _httpClient;
-        private static System.Lazy<Newtonsoft.Json.JsonSerializerSettings> _settings = new System.Lazy<Newtonsoft.Json.JsonSerializerSettings>(CreateSerializerSettings, true);
-        private Newtonsoft.Json.JsonSerializerSettings _instanceSettings;
+        private static System.Lazy<System.Text.Json.JsonSerializerOptions> _settings = new System.Lazy<System.Text.Json.JsonSerializerOptions>(CreateSerializerSettings, true);
+        private System.Text.Json.JsonSerializerOptions _instanceSettings;
 
     #pragma warning disable CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider declaring as nullable.
         public SelfHealingClient(System.Net.Http.HttpClient httpClient)
@@ -520,9 +520,9 @@ namespace GHL.NET.V4.SelfHealing
             Initialize();
         }
 
-        private static Newtonsoft.Json.JsonSerializerSettings CreateSerializerSettings()
+        private static System.Text.Json.JsonSerializerOptions CreateSerializerSettings()
         {
-            var settings = new Newtonsoft.Json.JsonSerializerSettings();
+            var settings = new System.Text.Json.JsonSerializerOptions();
             UpdateJsonSerializerSettings(settings);
             return settings;
         }
@@ -538,9 +538,9 @@ namespace GHL.NET.V4.SelfHealing
             }
         }
 
-        protected Newtonsoft.Json.JsonSerializerSettings JsonSerializerSettings { get { return _instanceSettings ?? _settings.Value; } }
+        protected System.Text.Json.JsonSerializerOptions JsonSerializerSettings { get { return _instanceSettings ?? _settings.Value; } }
 
-        static partial void UpdateJsonSerializerSettings(Newtonsoft.Json.JsonSerializerSettings settings);
+        static partial void UpdateJsonSerializerSettings(System.Text.Json.JsonSerializerOptions settings);
 
         partial void Initialize();
 
@@ -1014,8 +1014,8 @@ namespace GHL.NET.V4.SelfHealing
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("PATCH");
@@ -1397,8 +1397,8 @@ namespace GHL.NET.V4.SelfHealing
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("PUT");
@@ -1598,8 +1598,8 @@ namespace GHL.NET.V4.SelfHealing
                     if (idempotency_Key == null)
                         throw new System.ArgumentNullException("idempotency_Key");
                     request_.Headers.TryAddWithoutValidation("Idempotency-Key", ConvertToString(idempotency_Key, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("POST");
@@ -1993,8 +1993,8 @@ namespace GHL.NET.V4.SelfHealing
                     if (idempotency_Key == null)
                         throw new System.ArgumentNullException("idempotency_Key");
                     request_.Headers.TryAddWithoutValidation("Idempotency-Key", ConvertToString(idempotency_Key, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("POST");
@@ -3012,8 +3012,8 @@ namespace GHL.NET.V4.SelfHealing
                     if (idempotency_Key == null)
                         throw new System.ArgumentNullException("idempotency_Key");
                     request_.Headers.TryAddWithoutValidation("Idempotency-Key", ConvertToString(idempotency_Key, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("POST");
@@ -3373,8 +3373,8 @@ namespace GHL.NET.V4.SelfHealing
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("PATCH");
@@ -3560,10 +3560,10 @@ namespace GHL.NET.V4.SelfHealing
                 var responseText = await ReadAsStringAsync(response.Content, cancellationToken).ConfigureAwait(false);
                 try
                 {
-                    var typedBody = Newtonsoft.Json.JsonConvert.DeserializeObject<T>(responseText, JsonSerializerSettings);
+                    var typedBody = System.Text.Json.JsonSerializer.Deserialize<T>(responseText, JsonSerializerSettings);
                     return new ObjectResponseResult<T>(typedBody, responseText);
                 }
-                catch (Newtonsoft.Json.JsonException exception)
+                catch (System.Text.Json.JsonException exception)
                 {
                     var message = "Could not deserialize the response body string as " + typeof(T).FullName + ".";
                     throw new ApiException(message, (int)response.StatusCode, responseText, headers, exception);
@@ -3574,15 +3574,12 @@ namespace GHL.NET.V4.SelfHealing
                 try
                 {
                     using (var responseStream = await ReadAsStreamAsync(response.Content, cancellationToken).ConfigureAwait(false))
-                    using (var streamReader = new System.IO.StreamReader(responseStream))
-                    using (var jsonTextReader = new Newtonsoft.Json.JsonTextReader(streamReader))
                     {
-                        var serializer = Newtonsoft.Json.JsonSerializer.Create(JsonSerializerSettings);
-                        var typedBody = serializer.Deserialize<T>(jsonTextReader);
+                        var typedBody = await System.Text.Json.JsonSerializer.DeserializeAsync<T>(responseStream, JsonSerializerSettings, cancellationToken).ConfigureAwait(false);
                         return new ObjectResponseResult<T>(typedBody, string.Empty);
                     }
                 }
-                catch (Newtonsoft.Json.JsonException exception)
+                catch (System.Text.Json.JsonException exception)
                 {
                     var message = "Could not deserialize the response body stream as " + typeof(T).FullName + ".";
                     throw new ApiException(message, (int)response.StatusCode, string.Empty, headers, exception);
@@ -3817,9 +3814,9 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Choose OFF, monitoring only, or monitoring with recommendations. No prompt is applied automatically.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("mode", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("mode")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<BodyMode>))]
         public BodyMode Mode { get; set; }
 
     }
@@ -3873,13 +3870,13 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Send the current revision when saving checks, or null for the first save.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("revision", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("revision")]
         public System.Guid? Revision { get; set; }
 
         /// <summary>
         /// Checks to use for future assessments.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("outcomes", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("outcomes")]
         [System.ComponentModel.DataAnnotations.Required]
         [System.ComponentModel.DataAnnotations.MinLength(1)]
         [System.ComponentModel.DataAnnotations.MaxLength(50)]
@@ -3915,7 +3912,7 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Set to true after the user accepts possible AI usage charges.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("acknowledgeUsage", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("acknowledgeUsage")]
         public bool AcknowledgeUsage { get; set; }
 
     }
@@ -3969,21 +3966,21 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Set to true after the user accepts possible AI usage charges.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("acknowledgeUsage", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("acknowledgeUsage")]
         public bool AcknowledgeUsage { get; set; }
 
         /// <summary>
         /// Choose Monitoring to assess conversations or Self Healing to also test prompt improvements.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("type", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("type")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Body4Type>))]
         public Body4Type Type { get; set; }
 
         /// <summary>
         /// Allow a run on previously assessed conversations even if there are no new exchanges.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("reuseConversations", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("reuseConversations")]
         public bool ReuseConversations { get; set; } = false;
 
     }
@@ -4148,7 +4145,7 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Set to true only after the user confirms replacing the live prompt, including later edits.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("confirmReplaceLivePrompt", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("confirmReplaceLivePrompt")]
         public bool ConfirmReplaceLivePrompt { get; set; }
 
     }
@@ -4178,27 +4175,27 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Days between scheduled checks.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("monitoringIntervalDays", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("monitoringIntervalDays")]
         [System.ComponentModel.DataAnnotations.Range(1, 30)]
         public int MonitoringIntervalDays { get; set; }
 
         /// <summary>
         /// Preferred start hour in UTC, from 0 to 23.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("preferredRunHourUtc", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("preferredRunHourUtc")]
         [System.ComponentModel.DataAnnotations.Range(0, 23)]
         public int PreferredRunHourUtc { get; set; }
 
         /// <summary>
         /// How conversations are selected for assessment.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("transcriptSelection", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("transcriptSelection")]
         public TranscriptSelection TranscriptSelection { get; set; }
 
         /// <summary>
         /// Monthly Agent Health usage budget in cents. Zero disables spending.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("monthlyBudgetMinorUnits", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("monthlyBudgetMinorUnits")]
         [System.ComponentModel.DataAnnotations.Range(0, 1000000)]
         public int MonthlyBudgetMinorUnits { get; set; }
 
@@ -4211,27 +4208,27 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Result of the requested operation.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("data", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("data")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<Data> Data { get; set; } = new System.Collections.ObjectModel.Collection<Data>();
 
         /// <summary>
         /// Page information for this result set.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("pagination", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("pagination")]
         [System.ComponentModel.DataAnnotations.Required]
         public Pagination Pagination { get; set; } = new Pagination();
 
         /// <summary>
         /// True when only part of the requested data or assessment is available.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("partial", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("partial")]
         public bool Partial { get; set; }
 
         /// <summary>
         /// Products available for filtering.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("availableProducts", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("availableProducts")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<AvailableProducts> AvailableProducts { get; set; } = new System.Collections.ObjectModel.Collection<AvailableProducts>();
 
@@ -4244,7 +4241,7 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Result of the requested operation.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("data", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("data")]
         [System.ComponentModel.DataAnnotations.Required]
         public Data2 Data { get; set; } = new Data2();
 
@@ -4257,7 +4254,7 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Result of the requested operation.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("data", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("data")]
         [System.ComponentModel.DataAnnotations.Required]
         public Data3 Data { get; set; } = new Data3();
 
@@ -4270,7 +4267,7 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Result of the requested operation.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("data", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("data")]
         [System.ComponentModel.DataAnnotations.Required]
         public Data4 Data { get; set; } = new Data4();
 
@@ -4283,7 +4280,7 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Result of the requested operation.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("data", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("data")]
         [System.ComponentModel.DataAnnotations.Required]
         public Data5 Data { get; set; } = new Data5();
 
@@ -4296,7 +4293,7 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Result of the requested operation.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("data", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("data")]
         [System.ComponentModel.DataAnnotations.Required]
         public Data6 Data { get; set; } = new Data6();
 
@@ -4309,7 +4306,7 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Result of the requested operation.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("data", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("data")]
         [System.ComponentModel.DataAnnotations.Required]
         public Data7 Data { get; set; } = new Data7();
 
@@ -4322,7 +4319,7 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Result of the requested operation.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("data", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("data")]
         [System.ComponentModel.DataAnnotations.Required]
         public Data8 Data { get; set; } = new Data8();
 
@@ -4335,14 +4332,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Result of the requested operation.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("data", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("data")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<Data9> Data { get; set; } = new System.Collections.ObjectModel.Collection<Data9>();
 
         /// <summary>
         /// Page information for this result set.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("pagination", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("pagination")]
         [System.ComponentModel.DataAnnotations.Required]
         public Pagination2 Pagination { get; set; } = new Pagination2();
 
@@ -4355,7 +4352,7 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Result of the requested operation.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("data", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("data")]
         [System.ComponentModel.DataAnnotations.Required]
         public Data10 Data { get; set; } = new Data10();
 
@@ -4368,14 +4365,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Result of the requested operation.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("data", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("data")]
         [System.ComponentModel.DataAnnotations.Required]
         public Data11 Data { get; set; } = new Data11();
 
         /// <summary>
         /// Page information for this result set.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("pagination", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("pagination")]
         [System.ComponentModel.DataAnnotations.Required]
         public Pagination3 Pagination { get; set; } = new Pagination3();
 
@@ -4388,7 +4385,7 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Result of the requested operation.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("data", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("data")]
         [System.ComponentModel.DataAnnotations.Required]
         public Data12 Data { get; set; } = new Data12();
 
@@ -4401,7 +4398,7 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Result of the requested operation.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("data", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("data")]
         [System.ComponentModel.DataAnnotations.Required]
         public Data13 Data { get; set; } = new Data13();
 
@@ -4414,7 +4411,7 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Result of the requested operation.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("data", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("data")]
         [System.ComponentModel.DataAnnotations.Required]
         public Data14 Data { get; set; } = new Data14();
 
@@ -4427,7 +4424,7 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Result of the requested operation.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("data", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("data")]
         [System.ComponentModel.DataAnnotations.Required]
         public Data15 Data { get; set; } = new Data15();
 
@@ -4440,14 +4437,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error Error { get; set; } = new Error();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -4460,14 +4457,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error2 Error { get; set; } = new Error2();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -4480,14 +4477,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error3 Error { get; set; } = new Error3();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -4500,14 +4497,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error4 Error { get; set; } = new Error4();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -4520,14 +4517,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error5 Error { get; set; } = new Error5();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -4540,14 +4537,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error6 Error { get; set; } = new Error6();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -4560,14 +4557,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error7 Error { get; set; } = new Error7();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -4580,14 +4577,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error8 Error { get; set; } = new Error8();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -4600,14 +4597,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error9 Error { get; set; } = new Error9();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -4620,14 +4617,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error10 Error { get; set; } = new Error10();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -4640,14 +4637,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error11 Error { get; set; } = new Error11();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -4660,14 +4657,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error12 Error { get; set; } = new Error12();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -4680,14 +4677,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error13 Error { get; set; } = new Error13();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -4700,14 +4697,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error14 Error { get; set; } = new Error14();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -4720,14 +4717,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error15 Error { get; set; } = new Error15();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -4740,14 +4737,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error16 Error { get; set; } = new Error16();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -4760,14 +4757,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error17 Error { get; set; } = new Error17();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -4780,14 +4777,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error18 Error { get; set; } = new Error18();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -4800,14 +4797,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error19 Error { get; set; } = new Error19();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -4820,14 +4817,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error20 Error { get; set; } = new Error20();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -4840,14 +4837,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error21 Error { get; set; } = new Error21();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -4860,14 +4857,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error22 Error { get; set; } = new Error22();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -4880,14 +4877,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error23 Error { get; set; } = new Error23();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -4900,14 +4897,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error24 Error { get; set; } = new Error24();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -4920,14 +4917,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error25 Error { get; set; } = new Error25();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -4940,14 +4937,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error26 Error { get; set; } = new Error26();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -4960,14 +4957,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error27 Error { get; set; } = new Error27();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -4980,14 +4977,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error28 Error { get; set; } = new Error28();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -5000,14 +4997,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error29 Error { get; set; } = new Error29();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -5020,14 +5017,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error30 Error { get; set; } = new Error30();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -5040,14 +5037,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error31 Error { get; set; } = new Error31();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -5060,14 +5057,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error32 Error { get; set; } = new Error32();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -5080,14 +5077,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error33 Error { get; set; } = new Error33();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -5100,14 +5097,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error34 Error { get; set; } = new Error34();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -5120,14 +5117,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error35 Error { get; set; } = new Error35();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -5140,14 +5137,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error36 Error { get; set; } = new Error36();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -5160,14 +5157,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error37 Error { get; set; } = new Error37();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -5180,14 +5177,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error38 Error { get; set; } = new Error38();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -5200,14 +5197,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error39 Error { get; set; } = new Error39();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -5220,14 +5217,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error40 Error { get; set; } = new Error40();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -5240,14 +5237,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error41 Error { get; set; } = new Error41();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -5260,14 +5257,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error42 Error { get; set; } = new Error42();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -5280,14 +5277,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error43 Error { get; set; } = new Error43();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -5300,14 +5297,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error44 Error { get; set; } = new Error44();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -5320,14 +5317,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error45 Error { get; set; } = new Error45();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -5340,14 +5337,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error46 Error { get; set; } = new Error46();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -5360,14 +5357,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error47 Error { get; set; } = new Error47();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -5380,14 +5377,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error48 Error { get; set; } = new Error48();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -5400,14 +5397,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error49 Error { get; set; } = new Error49();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -5420,14 +5417,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error50 Error { get; set; } = new Error50();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -5440,14 +5437,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error51 Error { get; set; } = new Error51();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -5460,14 +5457,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error52 Error { get; set; } = new Error52();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -5480,14 +5477,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error53 Error { get; set; } = new Error53();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -5500,14 +5497,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error54 Error { get; set; } = new Error54();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -5520,14 +5517,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error55 Error { get; set; } = new Error55();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -5540,14 +5537,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error56 Error { get; set; } = new Error56();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -5560,14 +5557,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error57 Error { get; set; } = new Error57();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -5580,14 +5577,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error58 Error { get; set; } = new Error58();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -5600,14 +5597,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error59 Error { get; set; } = new Error59();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -5620,14 +5617,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error60 Error { get; set; } = new Error60();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -5640,14 +5637,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error61 Error { get; set; } = new Error61();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -5660,14 +5657,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error62 Error { get; set; } = new Error62();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -5680,14 +5677,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error63 Error { get; set; } = new Error63();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -5700,14 +5697,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error64 Error { get; set; } = new Error64();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -5720,14 +5717,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error65 Error { get; set; } = new Error65();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -5740,14 +5737,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error66 Error { get; set; } = new Error66();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -5760,14 +5757,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error67 Error { get; set; } = new Error67();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -5780,14 +5777,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error68 Error { get; set; } = new Error68();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -5800,14 +5797,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error69 Error { get; set; } = new Error69();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -5820,14 +5817,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error70 Error { get; set; } = new Error70();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -5840,14 +5837,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error71 Error { get; set; } = new Error71();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -5860,14 +5857,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error72 Error { get; set; } = new Error72();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -5880,14 +5877,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error73 Error { get; set; } = new Error73();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -5900,14 +5897,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error74 Error { get; set; } = new Error74();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -5920,14 +5917,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error75 Error { get; set; } = new Error75();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -5940,14 +5937,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error76 Error { get; set; } = new Error76();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -5960,14 +5957,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error77 Error { get; set; } = new Error77();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -5980,14 +5977,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error78 Error { get; set; } = new Error78();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -6000,14 +5997,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error79 Error { get; set; } = new Error79();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -6020,14 +6017,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error80 Error { get; set; } = new Error80();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -6040,14 +6037,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error81 Error { get; set; } = new Error81();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -6060,14 +6057,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error82 Error { get; set; } = new Error82();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -6080,14 +6077,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error83 Error { get; set; } = new Error83();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -6100,14 +6097,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error84 Error { get; set; } = new Error84();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -6120,14 +6117,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error85 Error { get; set; } = new Error85();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -6140,14 +6137,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error86 Error { get; set; } = new Error86();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -6160,14 +6157,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error87 Error { get; set; } = new Error87();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -6180,14 +6177,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error88 Error { get; set; } = new Error88();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -6200,14 +6197,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error89 Error { get; set; } = new Error89();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -6220,14 +6217,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error90 Error { get; set; } = new Error90();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -6240,14 +6237,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error91 Error { get; set; } = new Error91();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -6260,14 +6257,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error92 Error { get; set; } = new Error92();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -6280,14 +6277,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error93 Error { get; set; } = new Error93();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -6300,14 +6297,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error94 Error { get; set; } = new Error94();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -6320,14 +6317,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error95 Error { get; set; } = new Error95();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -6340,14 +6337,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error96 Error { get; set; } = new Error96();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -6360,14 +6357,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error97 Error { get; set; } = new Error97();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -6380,14 +6377,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error98 Error { get; set; } = new Error98();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -6400,14 +6397,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error99 Error { get; set; } = new Error99();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -6420,14 +6417,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error100 Error { get; set; } = new Error100();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -6440,14 +6437,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error101 Error { get; set; } = new Error101();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -6460,14 +6457,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error102 Error { get; set; } = new Error102();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -6480,14 +6477,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error103 Error { get; set; } = new Error103();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -6500,14 +6497,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error104 Error { get; set; } = new Error104();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -6520,14 +6517,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Request failure and retry guidance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public Error105 Error { get; set; } = new Error105();
 
         /// <summary>
         /// Reference to include when contacting support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
@@ -6567,14 +6564,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Select the top conversations or a random sample.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("strategy", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("strategy")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<TranscriptSelectionStrategy>))]
         public TranscriptSelectionStrategy Strategy { get; set; }
 
         /// <summary>
         /// Number of conversations to select per assessment.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("sampleSize", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("sampleSize")]
         [System.ComponentModel.DataAnnotations.Range(2, 10)]
         public int SampleSize { get; set; }
 
@@ -6587,80 +6584,80 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Production agent ID returned by the agent list.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("agentId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("agentId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string AgentId { get; set; }
 
         /// <summary>
         /// Agent product returned with the agent ID.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("product", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("product")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<DataProduct>))]
         public DataProduct Product { get; set; }
 
         /// <summary>
         /// Display name of the agent.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Name { get; set; }
 
         /// <summary>
         /// Whether this product and agent configuration can be assessed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("supported", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("supported")]
         public bool Supported { get; set; }
 
         /// <summary>
         /// Why the agent cannot be assessed, if applicable.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("unsupportedReason", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("unsupportedReason")]
         public string UnsupportedReason { get; set; }
 
         /// <summary>
         /// Latest health verdict for this agent.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("health", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("health")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<DataHealth>))]
         public DataHealth Health { get; set; }
 
         /// <summary>
         /// Scheduled checks and their current state.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("automation", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("automation")]
         [System.ComponentModel.DataAnnotations.Required]
         public Automation Automation { get; set; } = new Automation();
 
         /// <summary>
         /// Most recent run, if one exists.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("latestRun", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("latestRun")]
         public LatestRun LatestRun { get; set; }
 
         /// <summary>
         /// Next scheduled check, if scheduled.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("nextCheckAt", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("nextCheckAt")]
         public System.DateTimeOffset? NextCheckAt { get; set; }
 
         /// <summary>
         /// Reason for the next check time or a delay.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("nextCheckReason", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("nextCheckReason")]
         public string NextCheckReason { get; set; }
 
         /// <summary>
         /// Recommendation ID returned with the agent or run.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("recommendationId", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("recommendationId")]
         public string RecommendationId { get; set; }
 
         /// <summary>
         /// Number of conversations recorded for the agent.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("conversationCount", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("conversationCount")]
         [System.ComponentModel.DataAnnotations.Range(0, int.MaxValue)]
         public int? ConversationCount { get; set; }
 
@@ -6673,19 +6670,19 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Page number, starting at one.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("page", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("page")]
         public int Page { get; set; }
 
         /// <summary>
         /// Maximum number of records per page.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("pageSize", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("pageSize")]
         public int PageSize { get; set; }
 
         /// <summary>
         /// Total number of matching records.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("total", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("total")]
         public int Total { get; set; }
 
     }
@@ -6697,14 +6694,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Product identifier for the products filter.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("value", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("value")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Value { get; set; }
 
         /// <summary>
         /// Product display name.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("label", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("label")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Label { get; set; }
 
@@ -6717,132 +6714,132 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Production agent ID returned by the agent list.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("agentId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("agentId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string AgentId { get; set; }
 
         /// <summary>
         /// Agent product returned with the agent ID.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("product", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("product")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Data2Product>))]
         public Data2Product Product { get; set; }
 
         /// <summary>
         /// Display name of the agent.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Name { get; set; }
 
         /// <summary>
         /// Whether this product and agent configuration can be assessed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("supported", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("supported")]
         public bool Supported { get; set; }
 
         /// <summary>
         /// Why the agent cannot be assessed, if applicable.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("unsupportedReason", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("unsupportedReason")]
         public string UnsupportedReason { get; set; }
 
         /// <summary>
         /// Latest health verdict for this agent.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("health", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("health")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Data2Health>))]
         public Data2Health Health { get; set; }
 
         /// <summary>
         /// Scheduled checks and their current state.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("automation", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("automation")]
         [System.ComponentModel.DataAnnotations.Required]
         public Automation2 Automation { get; set; } = new Automation2();
 
         /// <summary>
         /// Most recent run, if one exists.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("latestRun", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("latestRun")]
         public LatestRun2 LatestRun { get; set; }
 
         /// <summary>
         /// Next scheduled check, if scheduled.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("nextCheckAt", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("nextCheckAt")]
         public System.DateTimeOffset? NextCheckAt { get; set; }
 
         /// <summary>
         /// Reason for the next check time or a delay.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("nextCheckReason", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("nextCheckReason")]
         public string NextCheckReason { get; set; }
 
         /// <summary>
         /// Recommendation ID returned with the agent or run.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("recommendationId", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("recommendationId")]
         public string RecommendationId { get; set; }
 
         /// <summary>
         /// Number of conversations recorded for the agent.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("conversationCount", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("conversationCount")]
         [System.ComponentModel.DataAnnotations.Range(0, int.MaxValue)]
         public int? ConversationCount { get; set; }
 
         /// <summary>
         /// Whether the agent has enough suitable conversations for a run.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("runEligibility", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("runEligibility")]
         public RunEligibility RunEligibility { get; set; }
 
         /// <summary>
         /// Whether the current plan and usage settings permit this work.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("usagePolicy", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("usagePolicy")]
         [System.ComponentModel.DataAnnotations.Required]
         public UsagePolicy UsagePolicy { get; set; } = new UsagePolicy();
 
         /// <summary>
         /// Shared monthly Agent Health budget and per-run limits.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("budget", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("budget")]
         [System.ComponentModel.DataAnnotations.Required]
         public Budget Budget { get; set; } = new Budget();
 
         /// <summary>
         /// Current run holding the execution slot for this agent.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("activeRun", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("activeRun")]
         public ActiveRun ActiveRun { get; set; }
 
         /// <summary>
         /// Measurements for the latest assessment.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("metrics", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("metrics")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<Metrics> Metrics { get; set; } = new System.Collections.ObjectModel.Collection<Metrics>();
 
         /// <summary>
         /// Time of the latest assessment.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("evaluatedAt", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("evaluatedAt")]
         public System.DateTimeOffset? EvaluatedAt { get; set; }
 
         /// <summary>
         /// How much of the selected evidence could be checked.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("assessmentCoverage", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("assessmentCoverage")]
         public AssessmentCoverage AssessmentCoverage { get; set; }
 
         /// <summary>
         /// True when only part of the requested data or assessment is available.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("partial", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("partial")]
         public bool Partial { get; set; }
 
     }
@@ -6854,41 +6851,41 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Choose OFF, monitoring only, or monitoring with recommendations. No prompt is applied automatically.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("mode", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("mode")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Data3Mode>))]
         public Data3Mode Mode { get; set; }
 
         /// <summary>
         /// Whether scheduled monitoring is enabled.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("monitoringEnabled", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("monitoringEnabled")]
         public bool MonitoringEnabled { get; set; }
 
         /// <summary>
         /// Whether scheduled prompt testing is enabled.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("selfHealingEnabled", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("selfHealingEnabled")]
         public bool SelfHealingEnabled { get; set; }
 
         /// <summary>
         /// Current state of this feature.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("state", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("state")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Data3State>))]
         public Data3State State { get; set; }
 
         /// <summary>
         /// Explanation of the reported state or result.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("reason", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("reason")]
         public Reason Reason { get; set; }
 
         /// <summary>
         /// Next scheduled check, if scheduled.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("nextCheckAt", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("nextCheckAt")]
         public System.DateTimeOffset? NextCheckAt { get; set; }
 
     }
@@ -6900,13 +6897,13 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Active checks and their revision.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("current", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("current")]
         public Current Current { get; set; }
 
         /// <summary>
         /// Suggested checks awaiting review.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("suggestions", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("suggestions")]
         [System.ComponentModel.DataAnnotations.Required]
         [System.ComponentModel.DataAnnotations.MaxLength(50)]
         public System.Collections.Generic.ICollection<string> Suggestions { get; set; } = new System.Collections.ObjectModel.Collection<string>();
@@ -6920,13 +6917,13 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Active checks and their revision.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("current", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("current")]
         public Current2 Current { get; set; }
 
         /// <summary>
         /// Suggested checks awaiting review.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("suggestions", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("suggestions")]
         [System.ComponentModel.DataAnnotations.Required]
         [System.ComponentModel.DataAnnotations.MaxLength(50)]
         public System.Collections.Generic.ICollection<string> Suggestions { get; set; } = new System.Collections.ObjectModel.Collection<string>();
@@ -6940,69 +6937,69 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Check generation job identifier.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Id { get; set; }
 
         /// <summary>
         /// Production agent ID returned by the agent list.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("agentId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("agentId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string AgentId { get; set; }
 
         /// <summary>
         /// Agent product returned with the agent ID.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("product", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("product")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Data6Product>))]
         public Data6Product Product { get; set; }
 
         /// <summary>
         /// Evaluation method used for this work.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("optimizer", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("optimizer")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Data6Optimizer>))]
         public Data6Optimizer Optimizer { get; set; }
 
         /// <summary>
         /// Current execution status.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("status", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("status")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Data6Status>))]
         public Data6Status Status { get; set; }
 
         /// <summary>
         /// Time the request was recorded.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("createdAt", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("createdAt")]
         public System.DateTimeOffset? CreatedAt { get; set; }
 
         /// <summary>
         /// Time work started, if known.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("startedAt", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("startedAt")]
         public System.DateTimeOffset? StartedAt { get; set; }
 
         /// <summary>
         /// Time the work finished, if known.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("completedAt", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("completedAt")]
         public System.DateTimeOffset? CompletedAt { get; set; }
 
         /// <summary>
         /// Explanation of the reported state or result.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("reason", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("reason")]
         public Reason2 Reason { get; set; }
 
         /// <summary>
         /// Recorded usage and billing status. Unknown amounts are null.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("usage", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("usage")]
         [System.ComponentModel.DataAnnotations.Required]
         public Usage Usage { get; set; } = new Usage();
 
@@ -7015,69 +7012,69 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Check generation job identifier.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Id { get; set; }
 
         /// <summary>
         /// Production agent ID returned by the agent list.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("agentId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("agentId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string AgentId { get; set; }
 
         /// <summary>
         /// Agent product returned with the agent ID.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("product", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("product")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Data7Product>))]
         public Data7Product Product { get; set; }
 
         /// <summary>
         /// Evaluation method used for this work.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("optimizer", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("optimizer")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Data7Optimizer>))]
         public Data7Optimizer Optimizer { get; set; }
 
         /// <summary>
         /// Current execution status.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("status", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("status")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Data7Status>))]
         public Data7Status Status { get; set; }
 
         /// <summary>
         /// Time the request was recorded.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("createdAt", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("createdAt")]
         public System.DateTimeOffset? CreatedAt { get; set; }
 
         /// <summary>
         /// Time work started, if known.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("startedAt", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("startedAt")]
         public System.DateTimeOffset? StartedAt { get; set; }
 
         /// <summary>
         /// Time the work finished, if known.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("completedAt", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("completedAt")]
         public System.DateTimeOffset? CompletedAt { get; set; }
 
         /// <summary>
         /// Explanation of the reported state or result.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("reason", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("reason")]
         public Reason3 Reason { get; set; }
 
         /// <summary>
         /// Recorded usage and billing status. Unknown amounts are null.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("usage", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("usage")]
         [System.ComponentModel.DataAnnotations.Required]
         public Usage2 Usage { get; set; } = new Usage2();
 
@@ -7090,110 +7087,110 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Run identifier.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Id { get; set; }
 
         /// <summary>
         /// Production agent ID returned by the agent list.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("agentId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("agentId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string AgentId { get; set; }
 
         /// <summary>
         /// Agent product returned with the agent ID.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("product", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("product")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Data8Product>))]
         public Data8Product Product { get; set; }
 
         /// <summary>
         /// Evaluation method used for this work.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("optimizer", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("optimizer")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Data8Optimizer>))]
         public Data8Optimizer Optimizer { get; set; }
 
         /// <summary>
         /// Choose Monitoring to assess conversations or Self Healing to also test prompt improvements.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("type", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("type")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Data8Type>))]
         public Data8Type Type { get; set; }
 
         /// <summary>
         /// How the run was started.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("trigger", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("trigger")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Data8Trigger>))]
         public Data8Trigger Trigger { get; set; }
 
         /// <summary>
         /// Current execution status.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("status", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("status")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Data8Status>))]
         public Data8Status Status { get; set; }
 
         /// <summary>
         /// Execution or billing stage while the run is being processed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("phase", Required = Newtonsoft.Json.Required.AllowNull)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("phase")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Data8Phase>))]
         public Data8Phase? Phase { get; set; }
 
         /// <summary>
         /// Time the request was recorded.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("createdAt", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("createdAt")]
         public System.DateTimeOffset? CreatedAt { get; set; }
 
         /// <summary>
         /// Time work started, if known.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("startedAt", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("startedAt")]
         public System.DateTimeOffset? StartedAt { get; set; }
 
         /// <summary>
         /// Time the work finished, if known.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("completedAt", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("completedAt")]
         public System.DateTimeOffset? CompletedAt { get; set; }
 
         /// <summary>
         /// Explanation of the reported state or result.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("reason", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("reason")]
         public Reason4 Reason { get; set; }
 
         /// <summary>
         /// Whether detailed results can be retrieved.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("resultsAvailable", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("resultsAvailable")]
         public bool? ResultsAvailable { get; set; }
 
         /// <summary>
         /// Recorded scores and coverage for this run.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("summary", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("summary")]
         public Summary Summary { get; set; }
 
         /// <summary>
         /// Recommendation ID returned with the agent or run.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("recommendationId", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("recommendationId")]
         public string RecommendationId { get; set; }
 
         /// <summary>
         /// Recorded usage and billing status. Unknown amounts are null.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("usage", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("usage")]
         [System.ComponentModel.DataAnnotations.Required]
         public Usage3 Usage { get; set; } = new Usage3();
 
@@ -7206,110 +7203,110 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Run identifier.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Id { get; set; }
 
         /// <summary>
         /// Production agent ID returned by the agent list.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("agentId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("agentId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string AgentId { get; set; }
 
         /// <summary>
         /// Agent product returned with the agent ID.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("product", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("product")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Data9Product>))]
         public Data9Product Product { get; set; }
 
         /// <summary>
         /// Evaluation method used for this work.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("optimizer", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("optimizer")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Data9Optimizer>))]
         public Data9Optimizer Optimizer { get; set; }
 
         /// <summary>
         /// Choose Monitoring to assess conversations or Self Healing to also test prompt improvements.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("type", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("type")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Data9Type>))]
         public Data9Type Type { get; set; }
 
         /// <summary>
         /// How the run was started.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("trigger", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("trigger")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Data9Trigger>))]
         public Data9Trigger Trigger { get; set; }
 
         /// <summary>
         /// Current execution status.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("status", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("status")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Data9Status>))]
         public Data9Status Status { get; set; }
 
         /// <summary>
         /// Execution or billing stage while the run is being processed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("phase", Required = Newtonsoft.Json.Required.AllowNull)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("phase")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Data9Phase>))]
         public Data9Phase? Phase { get; set; }
 
         /// <summary>
         /// Time the request was recorded.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("createdAt", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("createdAt")]
         public System.DateTimeOffset? CreatedAt { get; set; }
 
         /// <summary>
         /// Time work started, if known.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("startedAt", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("startedAt")]
         public System.DateTimeOffset? StartedAt { get; set; }
 
         /// <summary>
         /// Time the work finished, if known.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("completedAt", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("completedAt")]
         public System.DateTimeOffset? CompletedAt { get; set; }
 
         /// <summary>
         /// Explanation of the reported state or result.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("reason", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("reason")]
         public Reason5 Reason { get; set; }
 
         /// <summary>
         /// Whether detailed results can be retrieved.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("resultsAvailable", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("resultsAvailable")]
         public bool? ResultsAvailable { get; set; }
 
         /// <summary>
         /// Recorded scores and coverage for this run.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("summary", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("summary")]
         public Summary2 Summary { get; set; }
 
         /// <summary>
         /// Recommendation ID returned with the agent or run.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("recommendationId", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("recommendationId")]
         public string RecommendationId { get; set; }
 
         /// <summary>
         /// Recorded usage and billing status. Unknown amounts are null.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("usage", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("usage")]
         [System.ComponentModel.DataAnnotations.Required]
         public Usage4 Usage { get; set; } = new Usage4();
 
@@ -7322,13 +7319,13 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Pass this value as cursor to fetch the next page.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("nextCursor", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("nextCursor")]
         public string NextCursor { get; set; }
 
         /// <summary>
         /// Whether another page is available.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("hasMore", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("hasMore")]
         public bool HasMore { get; set; }
 
     }
@@ -7340,110 +7337,110 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Run identifier.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Id { get; set; }
 
         /// <summary>
         /// Production agent ID returned by the agent list.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("agentId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("agentId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string AgentId { get; set; }
 
         /// <summary>
         /// Agent product returned with the agent ID.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("product", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("product")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Data10Product>))]
         public Data10Product Product { get; set; }
 
         /// <summary>
         /// Evaluation method used for this work.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("optimizer", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("optimizer")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Data10Optimizer>))]
         public Data10Optimizer Optimizer { get; set; }
 
         /// <summary>
         /// Choose Monitoring to assess conversations or Self Healing to also test prompt improvements.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("type", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("type")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Data10Type>))]
         public Data10Type Type { get; set; }
 
         /// <summary>
         /// How the run was started.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("trigger", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("trigger")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Data10Trigger>))]
         public Data10Trigger Trigger { get; set; }
 
         /// <summary>
         /// Current execution status.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("status", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("status")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Data10Status>))]
         public Data10Status Status { get; set; }
 
         /// <summary>
         /// Execution or billing stage while the run is being processed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("phase", Required = Newtonsoft.Json.Required.AllowNull)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("phase")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Data10Phase>))]
         public Data10Phase? Phase { get; set; }
 
         /// <summary>
         /// Time the request was recorded.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("createdAt", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("createdAt")]
         public System.DateTimeOffset? CreatedAt { get; set; }
 
         /// <summary>
         /// Time work started, if known.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("startedAt", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("startedAt")]
         public System.DateTimeOffset? StartedAt { get; set; }
 
         /// <summary>
         /// Time the work finished, if known.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("completedAt", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("completedAt")]
         public System.DateTimeOffset? CompletedAt { get; set; }
 
         /// <summary>
         /// Explanation of the reported state or result.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("reason", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("reason")]
         public Reason6 Reason { get; set; }
 
         /// <summary>
         /// Whether detailed results can be retrieved.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("resultsAvailable", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("resultsAvailable")]
         public bool? ResultsAvailable { get; set; }
 
         /// <summary>
         /// Recorded scores and coverage for this run.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("summary", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("summary")]
         public Summary3 Summary { get; set; }
 
         /// <summary>
         /// Recommendation ID returned with the agent or run.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("recommendationId", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("recommendationId")]
         public string RecommendationId { get; set; }
 
         /// <summary>
         /// Recorded usage and billing status. Unknown amounts are null.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("usage", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("usage")]
         [System.ComponentModel.DataAnnotations.Required]
         public Usage5 Usage { get; set; } = new Usage5();
 
@@ -7456,33 +7453,33 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Run ID returned by the start operation or run history.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("runId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("runId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RunId { get; set; }
 
         /// <summary>
         /// Whether results exist for this run.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("available", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("available")]
         public bool Available { get; set; }
 
         /// <summary>
         /// True when only part of the requested data or assessment is available.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("partial", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("partial")]
         public bool Partial { get; set; }
 
         /// <summary>
         /// Summaries of production assessment and candidate tests.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("stages", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("stages")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<Stages> Stages { get; set; } = new System.Collections.ObjectModel.Collection<Stages>();
 
         /// <summary>
         /// Page of assessed conversations and their checks.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("conversations", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("conversations")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<Conversations> Conversations { get; set; } = new System.Collections.ObjectModel.Collection<Conversations>();
 
@@ -7495,13 +7492,13 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Pass this value as cursor to fetch the next page.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("nextCursor", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("nextCursor")]
         public string NextCursor { get; set; }
 
         /// <summary>
         /// Whether another page is available.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("hasMore", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("hasMore")]
         public bool HasMore { get; set; }
 
     }
@@ -7513,92 +7510,92 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Recommendation identifier.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Id { get; set; }
 
         /// <summary>
         /// Run ID returned by the start operation or run history.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("runId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("runId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RunId { get; set; }
 
         /// <summary>
         /// Production agent ID returned by the agent list.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("agentId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("agentId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string AgentId { get; set; }
 
         /// <summary>
         /// Agent product returned with the agent ID.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("product", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("product")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Data12Product>))]
         public Data12Product Product { get; set; }
 
         /// <summary>
         /// Evaluation method used for this work.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("optimizer", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("optimizer")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Data12Optimizer>))]
         public Data12Optimizer Optimizer { get; set; }
 
         /// <summary>
         /// Revision of the checks used in this assessment.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("expectationsRevision", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("expectationsRevision")]
         public string ExpectationsRevision { get; set; }
 
         /// <summary>
         /// Previous and recommended prompts.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("change", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("change")]
         [System.ComponentModel.DataAnnotations.Required]
         public Change Change { get; set; } = new Change();
 
         /// <summary>
         /// Reference score used for the comparison.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("baselineScore", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("baselineScore")]
         [System.ComponentModel.DataAnnotations.Required]
         public BaselineScore BaselineScore { get; set; } = new BaselineScore();
 
         /// <summary>
         /// Score for the recommended prompt.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("candidateScore", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("candidateScore")]
         [System.ComponentModel.DataAnnotations.Required]
         public CandidateScore CandidateScore { get; set; } = new CandidateScore();
 
         /// <summary>
         /// Test results for the recommended prompt.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("tests", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("tests")]
         [System.ComponentModel.DataAnnotations.Required]
         public Tests Tests { get; set; } = new Tests();
 
         /// <summary>
         /// Additional observations about the recommendation, when available.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("insights", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("insights")]
         public System.Collections.Generic.IDictionary<string, object> Insights { get; set; }
 
         /// <summary>
         /// Whether the proposed change was applied and verified.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("applyStatus", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("applyStatus")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Data12ApplyStatus>))]
         public Data12ApplyStatus ApplyStatus { get; set; }
 
         /// <summary>
         /// Time the live prompt was updated, if applied.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("appliedAt", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("appliedAt")]
         public System.DateTimeOffset? AppliedAt { get; set; }
 
     }
@@ -7610,31 +7607,31 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Recommendation identifier.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Id { get; set; }
 
         /// <summary>
         /// Production agent ID returned by the agent list.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("agentId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("agentId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string AgentId { get; set; }
 
         /// <summary>
         /// Agent product returned with the agent ID.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("product", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("product")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Data13Product>))]
         public Data13Product Product { get; set; }
 
         /// <summary>
         /// Whether the proposed change was applied and verified.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("applyStatus", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("applyStatus")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Data13ApplyStatus>))]
         public Data13ApplyStatus ApplyStatus { get; set; }
 
     }
@@ -7646,92 +7643,92 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Whether this sub-account has saved Agent Health settings.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("configured", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("configured")]
         public bool Configured { get; set; }
 
         /// <summary>
         /// Days between scheduled checks.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("monitoringIntervalDays", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("monitoringIntervalDays")]
         public int MonitoringIntervalDays { get; set; }
 
         /// <summary>
         /// Preferred start hour in UTC, from 0 to 23.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("preferredRunHourUtc", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("preferredRunHourUtc")]
         public int PreferredRunHourUtc { get; set; }
 
         /// <summary>
         /// How conversations are selected for assessment.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("transcriptSelection", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("transcriptSelection")]
         [System.ComponentModel.DataAnnotations.Required]
         public TranscriptSelection2 TranscriptSelection { get; set; } = new TranscriptSelection2();
 
         /// <summary>
         /// Currency for monetary amounts.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("currency", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("currency")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Data14Currency>))]
         public Data14Currency Currency { get; set; }
 
         /// <summary>
         /// Monthly Agent Health usage budget in cents. Zero disables spending.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("monthlyBudgetMinorUnits", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("monthlyBudgetMinorUnits")]
         public int MonthlyBudgetMinorUnits { get; set; }
 
         /// <summary>
         /// Gross usage counted against the budget this month in cents.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("spentMinorUnits", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("spentMinorUnits")]
         public int SpentMinorUnits { get; set; }
 
         /// <summary>
         /// Amount held for work in progress in cents.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("reservedMinorUnits", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("reservedMinorUnits")]
         public int ReservedMinorUnits { get; set; }
 
         /// <summary>
         /// Amount still available under this limit in cents.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("remainingMinorUnits", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("remainingMinorUnits")]
         public int RemainingMinorUnits { get; set; }
 
         /// <summary>
         /// When the monthly usage budget resets.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("budgetResetAt", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("budgetResetAt")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string BudgetResetAt { get; set; }
 
         /// <summary>
         /// Agents with scheduled checks enabled.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("enabledAgentCount", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("enabledAgentCount")]
         [System.ComponentModel.DataAnnotations.Range(0, int.MaxValue)]
         public int? EnabledAgentCount { get; set; }
 
         /// <summary>
         /// Estimated reservation for the next scheduled round in cents.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("nextRoundReservationMinorUnits", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("nextRoundReservationMinorUnits")]
         [System.ComponentModel.DataAnnotations.Range(0, int.MaxValue)]
         public int? NextRoundReservationMinorUnits { get; set; }
 
         /// <summary>
         /// Plan coverage and paid usage limits for this sub-account.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("aiUsageAllowance", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("aiUsageAllowance")]
         [System.ComponentModel.DataAnnotations.Required]
         public AiUsageAllowance AiUsageAllowance { get; set; } = new AiUsageAllowance();
 
         /// <summary>
         /// Reason the current budget or plan limits work.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("constraint", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("constraint")]
         public Constraint Constraint { get; set; }
 
     }
@@ -7743,100 +7740,100 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Whether this sub-account has saved Agent Health settings.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("configured", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("configured")]
         public bool Configured { get; set; }
 
         /// <summary>
         /// Days between scheduled checks.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("monitoringIntervalDays", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("monitoringIntervalDays")]
         public int MonitoringIntervalDays { get; set; }
 
         /// <summary>
         /// Preferred start hour in UTC, from 0 to 23.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("preferredRunHourUtc", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("preferredRunHourUtc")]
         public int PreferredRunHourUtc { get; set; }
 
         /// <summary>
         /// How conversations are selected for assessment.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("transcriptSelection", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("transcriptSelection")]
         [System.ComponentModel.DataAnnotations.Required]
         public TranscriptSelection3 TranscriptSelection { get; set; } = new TranscriptSelection3();
 
         /// <summary>
         /// Currency for monetary amounts.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("currency", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("currency")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Data15Currency>))]
         public Data15Currency Currency { get; set; }
 
         /// <summary>
         /// Monthly Agent Health usage budget in cents. Zero disables spending.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("monthlyBudgetMinorUnits", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("monthlyBudgetMinorUnits")]
         public int MonthlyBudgetMinorUnits { get; set; }
 
         /// <summary>
         /// Gross usage counted against the budget this month in cents.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("spentMinorUnits", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("spentMinorUnits")]
         public int SpentMinorUnits { get; set; }
 
         /// <summary>
         /// Amount held for work in progress in cents.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("reservedMinorUnits", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("reservedMinorUnits")]
         public int ReservedMinorUnits { get; set; }
 
         /// <summary>
         /// Amount still available under this limit in cents.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("remainingMinorUnits", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("remainingMinorUnits")]
         public int RemainingMinorUnits { get; set; }
 
         /// <summary>
         /// When the monthly usage budget resets.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("budgetResetAt", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("budgetResetAt")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string BudgetResetAt { get; set; }
 
         /// <summary>
         /// Agents with scheduled checks enabled.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("enabledAgentCount", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("enabledAgentCount")]
         [System.ComponentModel.DataAnnotations.Range(0, int.MaxValue)]
         public int? EnabledAgentCount { get; set; }
 
         /// <summary>
         /// Estimated reservation for the next scheduled round in cents.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("nextRoundReservationMinorUnits", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("nextRoundReservationMinorUnits")]
         [System.ComponentModel.DataAnnotations.Range(0, int.MaxValue)]
         public int? NextRoundReservationMinorUnits { get; set; }
 
         /// <summary>
         /// Plan coverage and paid usage limits for this sub-account.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("aiUsageAllowance", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("aiUsageAllowance")]
         [System.ComponentModel.DataAnnotations.Required]
         public AiUsageAllowance2 AiUsageAllowance { get; set; } = new AiUsageAllowance2();
 
         /// <summary>
         /// Reason the current budget or plan limits work.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("constraint", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("constraint")]
         public Constraint2 Constraint { get; set; }
 
         /// <summary>
         /// Whether the new schedule has reached all affected agents.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("scheduleSync", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("scheduleSync")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Data15ScheduleSync>))]
         public Data15ScheduleSync ScheduleSync { get; set; }
 
     }
@@ -7848,39 +7845,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -7892,39 +7889,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -7936,39 +7933,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -7980,39 +7977,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -8024,39 +8021,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -8068,39 +8065,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -8112,39 +8109,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -8156,39 +8153,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -8200,39 +8197,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -8244,39 +8241,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -8288,39 +8285,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -8332,39 +8329,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -8376,39 +8373,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -8420,39 +8417,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -8464,39 +8461,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -8508,39 +8505,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -8552,39 +8549,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -8596,39 +8593,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -8640,39 +8637,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -8684,39 +8681,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -8728,39 +8725,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -8772,39 +8769,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -8816,39 +8813,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -8860,39 +8857,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -8904,39 +8901,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -8948,39 +8945,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -8992,39 +8989,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -9036,39 +9033,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -9080,39 +9077,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -9124,39 +9121,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -9168,39 +9165,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -9212,39 +9209,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -9256,39 +9253,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -9300,39 +9297,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -9344,39 +9341,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -9388,39 +9385,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -9432,39 +9429,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -9476,39 +9473,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -9520,39 +9517,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -9564,39 +9561,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -9608,39 +9605,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -9652,39 +9649,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -9696,39 +9693,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -9740,39 +9737,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -9784,39 +9781,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -9828,39 +9825,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -9872,39 +9869,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -9916,39 +9913,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -9960,39 +9957,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -10004,39 +10001,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -10048,39 +10045,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -10092,39 +10089,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -10136,39 +10133,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -10180,39 +10177,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -10224,39 +10221,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -10268,39 +10265,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -10312,39 +10309,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -10356,39 +10353,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -10400,39 +10397,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -10444,39 +10441,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -10488,39 +10485,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -10532,39 +10529,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -10576,39 +10573,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -10620,39 +10617,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -10664,39 +10661,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -10708,39 +10705,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -10752,39 +10749,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -10796,39 +10793,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -10840,39 +10837,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -10884,39 +10881,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -10928,39 +10925,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -10972,39 +10969,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -11016,39 +11013,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -11060,39 +11057,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -11104,39 +11101,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -11148,39 +11145,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -11192,39 +11189,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -11236,39 +11233,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -11280,39 +11277,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -11324,39 +11321,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -11368,39 +11365,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -11412,39 +11409,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -11456,39 +11453,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -11500,39 +11497,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -11544,39 +11541,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -11588,39 +11585,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -11632,39 +11629,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -11676,39 +11673,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -11720,39 +11717,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -11764,39 +11761,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -11808,39 +11805,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -11852,39 +11849,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -11896,39 +11893,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -11940,39 +11937,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -11984,39 +11981,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -12028,39 +12025,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -12072,39 +12069,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -12116,39 +12113,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -12160,39 +12157,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -12204,39 +12201,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -12248,39 +12245,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -12292,39 +12289,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -12336,39 +12333,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -12380,39 +12377,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -12424,39 +12421,39 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Whether retrying this request may succeed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryable", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryable")]
         public bool Retryable { get; set; }
 
         /// <summary>
         /// Request field that needs correction.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// ID of the run already in progress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingRunId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingRunId")]
         public string ExistingRunId { get; set; }
 
         /// <summary>
         /// Whether to reuse the original request key when retrying.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryWithSameIdempotencyKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryWithSameIdempotencyKey")]
         public bool RetryWithSameIdempotencyKey { get; set; }
 
     }
@@ -12516,35 +12513,35 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Choose OFF, monitoring only, or monitoring with recommendations. No prompt is applied automatically.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("mode", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("mode")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<AutomationMode>))]
         public AutomationMode Mode { get; set; }
 
         /// <summary>
         /// Whether scheduled monitoring is enabled.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("monitoringEnabled", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("monitoringEnabled")]
         public bool MonitoringEnabled { get; set; }
 
         /// <summary>
         /// Whether scheduled prompt testing is enabled.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("selfHealingEnabled", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("selfHealingEnabled")]
         public bool SelfHealingEnabled { get; set; }
 
         /// <summary>
         /// Current state of this feature.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("state", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("state")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<AutomationState>))]
         public AutomationState State { get; set; }
 
         /// <summary>
         /// Explanation of the reported state or result.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("reason", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("reason")]
         public Reason7 Reason { get; set; }
 
     }
@@ -12556,28 +12553,28 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Run identifier.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Id { get; set; }
 
         /// <summary>
         /// Current execution status.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("status", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("status")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<LatestRunStatus>))]
         public LatestRunStatus Status { get; set; }
 
         /// <summary>
         /// Time the work finished, if known.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("completedAt", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("completedAt")]
         public System.DateTimeOffset? CompletedAt { get; set; }
 
         /// <summary>
         /// Explanation of the reported state or result.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("reason", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("reason")]
         public string Reason { get; set; }
 
     }
@@ -12625,35 +12622,35 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Choose OFF, monitoring only, or monitoring with recommendations. No prompt is applied automatically.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("mode", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("mode")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Automation2Mode>))]
         public Automation2Mode Mode { get; set; }
 
         /// <summary>
         /// Whether scheduled monitoring is enabled.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("monitoringEnabled", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("monitoringEnabled")]
         public bool MonitoringEnabled { get; set; }
 
         /// <summary>
         /// Whether scheduled prompt testing is enabled.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("selfHealingEnabled", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("selfHealingEnabled")]
         public bool SelfHealingEnabled { get; set; }
 
         /// <summary>
         /// Current state of this feature.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("state", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("state")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Automation2State>))]
         public Automation2State State { get; set; }
 
         /// <summary>
         /// Explanation of the reported state or result.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("reason", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("reason")]
         public Reason8 Reason { get; set; }
 
     }
@@ -12665,28 +12662,28 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Run identifier.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Id { get; set; }
 
         /// <summary>
         /// Current execution status.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("status", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("status")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<LatestRun2Status>))]
         public LatestRun2Status Status { get; set; }
 
         /// <summary>
         /// Time the work finished, if known.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("completedAt", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("completedAt")]
         public System.DateTimeOffset? CompletedAt { get; set; }
 
         /// <summary>
         /// Explanation of the reported state or result.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("reason", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("reason")]
         public string Reason { get; set; }
 
     }
@@ -12698,33 +12695,33 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Current state of this feature.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("state", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("state")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<RunEligibilityState>))]
         public RunEligibilityState State { get; set; }
 
         /// <summary>
         /// Explanation of the reported state or result.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("reason", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("reason")]
         public string Reason { get; set; }
 
         /// <summary>
         /// Machine-readable reason for the decision.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("reasonCode", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("reasonCode")]
         public string ReasonCode { get; set; }
 
         /// <summary>
         /// Minimum usable conversations needed to start.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("minimumTranscriptCount", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("minimumTranscriptCount")]
         public int MinimumTranscriptCount { get; set; }
 
         /// <summary>
         /// Usable conversations found during the readiness check.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("availableTranscriptCount", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("availableTranscriptCount")]
         [System.ComponentModel.DataAnnotations.Range(0, int.MaxValue)]
         public int? AvailableTranscriptCount { get; set; }
 
@@ -12737,59 +12734,59 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Current state of this feature.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("state", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("state")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<UsagePolicyState>))]
         public UsagePolicyState State { get; set; }
 
         /// <summary>
         /// Whether AI usage is currently permitted.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("allowed", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("allowed")]
         public bool Allowed { get; set; }
 
         /// <summary>
         /// Machine-readable reason for the decision.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("reasonCode", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("reasonCode")]
         public string ReasonCode { get; set; }
 
         /// <summary>
         /// Identifier of the applicable AI plan.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("planCode", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("planCode")]
         public string PlanCode { get; set; }
 
         /// <summary>
         /// How additional AI usage is billed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("billingMode", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("billingMode")]
         public string BillingMode { get; set; }
 
         /// <summary>
         /// Whether additional paid usage is allowed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("paidUsageEnabled", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("paidUsageEnabled")]
         public bool PaidUsageEnabled { get; set; }
 
         /// <summary>
         /// Monthly paid AI usage limit in cents.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("monthlyLimitMinorUnits", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("monthlyLimitMinorUnits")]
         [System.ComponentModel.DataAnnotations.Range(0, int.MaxValue)]
         public int? MonthlyLimitMinorUnits { get; set; }
 
         /// <summary>
         /// Paid AI usage this month in cents.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("monthlyUsageMinorUnits", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("monthlyUsageMinorUnits")]
         [System.ComponentModel.DataAnnotations.Range(0, int.MaxValue)]
         public int MonthlyUsageMinorUnits { get; set; }
 
         /// <summary>
         /// Unused monthly paid allowance in cents.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("remainingMinorUnits", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("remainingMinorUnits")]
         [System.ComponentModel.DataAnnotations.Range(0, int.MaxValue)]
         public int? RemainingMinorUnits { get; set; }
 
@@ -12802,43 +12799,43 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Monthly Agent Health usage budget in cents. Zero disables spending.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("monthlyBudgetMinorUnits", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("monthlyBudgetMinorUnits")]
         public int MonthlyBudgetMinorUnits { get; set; }
 
         /// <summary>
         /// Gross usage counted against the budget this month in cents.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("spentMinorUnits", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("spentMinorUnits")]
         public int SpentMinorUnits { get; set; }
 
         /// <summary>
         /// Amount held for work in progress in cents.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("reservedMinorUnits", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("reservedMinorUnits")]
         public int ReservedMinorUnits { get; set; }
 
         /// <summary>
         /// Amount still available under this limit in cents.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("remainingMinorUnits", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("remainingMinorUnits")]
         public int RemainingMinorUnits { get; set; }
 
         /// <summary>
         /// Maximum planned usage per monitoring run in cents.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("monitoringRunCostLimitMinorUnits", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("monitoringRunCostLimitMinorUnits")]
         public int MonitoringRunCostLimitMinorUnits { get; set; }
 
         /// <summary>
         /// Maximum planned usage per Self Healing run in cents.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("selfHealingRunCostLimitMinorUnits", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("selfHealingRunCostLimitMinorUnits")]
         public int SelfHealingRunCostLimitMinorUnits { get; set; }
 
         /// <summary>
         /// Time this allowance or budget resets.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("resetAt", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("resetAt")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string ResetAt { get; set; }
 
@@ -12851,110 +12848,110 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Run identifier.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Id { get; set; }
 
         /// <summary>
         /// Production agent ID returned by the agent list.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("agentId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("agentId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string AgentId { get; set; }
 
         /// <summary>
         /// Agent product returned with the agent ID.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("product", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("product")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<ActiveRunProduct>))]
         public ActiveRunProduct Product { get; set; }
 
         /// <summary>
         /// Evaluation method used for this work.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("optimizer", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("optimizer")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<ActiveRunOptimizer>))]
         public ActiveRunOptimizer Optimizer { get; set; }
 
         /// <summary>
         /// Choose Monitoring to assess conversations or Self Healing to also test prompt improvements.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("type", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("type")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<ActiveRunType>))]
         public ActiveRunType Type { get; set; }
 
         /// <summary>
         /// How the run was started.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("trigger", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("trigger")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<ActiveRunTrigger>))]
         public ActiveRunTrigger Trigger { get; set; }
 
         /// <summary>
         /// Current execution status.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("status", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("status")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<ActiveRunStatus>))]
         public ActiveRunStatus Status { get; set; }
 
         /// <summary>
         /// Execution or billing stage while the run is being processed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("phase", Required = Newtonsoft.Json.Required.AllowNull)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("phase")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<ActiveRunPhase>))]
         public ActiveRunPhase? Phase { get; set; }
 
         /// <summary>
         /// Time the request was recorded.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("createdAt", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("createdAt")]
         public System.DateTimeOffset? CreatedAt { get; set; }
 
         /// <summary>
         /// Time work started, if known.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("startedAt", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("startedAt")]
         public System.DateTimeOffset? StartedAt { get; set; }
 
         /// <summary>
         /// Time the work finished, if known.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("completedAt", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("completedAt")]
         public System.DateTimeOffset? CompletedAt { get; set; }
 
         /// <summary>
         /// Explanation of the reported state or result.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("reason", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("reason")]
         public Reason9 Reason { get; set; }
 
         /// <summary>
         /// Whether detailed results can be retrieved.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("resultsAvailable", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("resultsAvailable")]
         public bool? ResultsAvailable { get; set; }
 
         /// <summary>
         /// Recorded scores and coverage for this run.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("summary", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("summary")]
         public Summary4 Summary { get; set; }
 
         /// <summary>
         /// Recommendation ID returned with the agent or run.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("recommendationId", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("recommendationId")]
         public string RecommendationId { get; set; }
 
         /// <summary>
         /// Recorded usage and billing status. Unknown amounts are null.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("usage", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("usage")]
         [System.ComponentModel.DataAnnotations.Required]
         public Usage6 Usage { get; set; } = new Usage6();
 
@@ -12967,57 +12964,57 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Metric identifier.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("key", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("key")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Key { get; set; }
 
         /// <summary>
         /// Display label for the metric.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("label", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("label")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Label { get; set; }
 
         /// <summary>
         /// Recorded metric value.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("value", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("value")]
         public Value Value { get; set; }
 
         /// <summary>
         /// Unit used for the metric.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("unit", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("unit")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<MetricsUnit>))]
         public MetricsUnit Unit { get; set; }
 
         /// <summary>
         /// Target value for this metric.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("target", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("target")]
         public Target Target { get; set; }
 
         /// <summary>
         /// How the metric compares with its target.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("verdict", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("verdict")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<MetricsVerdict>))]
         public MetricsVerdict Verdict { get; set; }
 
         /// <summary>
         /// Suggested presentation of the metric.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("visualization", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("visualization")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<MetricsVisualization>))]
         public MetricsVisualization Visualization { get; set; }
 
         /// <summary>
         /// Values over time.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("points", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("points")]
         public System.Collections.Generic.ICollection<Points> Points { get; set; }
 
     }
@@ -13029,21 +13026,21 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Checks with a recorded assessment.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("assessed", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("assessed")]
         [System.ComponentModel.DataAnnotations.Range(0, int.MaxValue)]
         public int? Assessed { get; set; }
 
         /// <summary>
         /// Total checks available for assessment.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("possible", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("possible")]
         [System.ComponentModel.DataAnnotations.Range(0, int.MaxValue)]
         public int? Possible { get; set; }
 
         /// <summary>
         /// Checks that could not be assessed and why.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("unchecked", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("unchecked")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<Unchecked> Unchecked { get; set; } = new System.Collections.ObjectModel.Collection<Unchecked>();
 
@@ -13086,14 +13083,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
@@ -13106,14 +13103,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Send the current revision when saving checks, or null for the first save.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("revision", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("revision")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public System.Guid Revision { get; set; }
 
         /// <summary>
         /// Checks to use for future assessments.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("outcomes", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("outcomes")]
         [System.ComponentModel.DataAnnotations.Required]
         [System.ComponentModel.DataAnnotations.MinLength(1)]
         [System.ComponentModel.DataAnnotations.MaxLength(50)]
@@ -13122,7 +13119,7 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Whether the active checks were customized.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("customized", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("customized")]
         public bool Customized { get; set; }
 
     }
@@ -13134,14 +13131,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Send the current revision when saving checks, or null for the first save.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("revision", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("revision")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public System.Guid Revision { get; set; }
 
         /// <summary>
         /// Checks to use for future assessments.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("outcomes", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("outcomes")]
         [System.ComponentModel.DataAnnotations.Required]
         [System.ComponentModel.DataAnnotations.MinLength(1)]
         [System.ComponentModel.DataAnnotations.MaxLength(50)]
@@ -13150,7 +13147,7 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Whether the active checks were customized.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("customized", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("customized")]
         public bool Customized { get; set; }
 
     }
@@ -13207,14 +13204,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
@@ -13227,31 +13224,31 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Currency for monetary amounts.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("currency", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("currency")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<UsageCurrency>))]
         public UsageCurrency Currency { get; set; }
 
         /// <summary>
         /// Gross usage before allowance coverage in cents.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("grossCostMinorUnits", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("grossCostMinorUnits")]
         [System.ComponentModel.DataAnnotations.Range(0D, double.MaxValue)]
         public double? GrossCostMinorUnits { get; set; }
 
         /// <summary>
         /// Recorded charge after coverage in cents.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("chargedCostMinorUnits", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("chargedCostMinorUnits")]
         [System.ComponentModel.DataAnnotations.Range(0D, double.MaxValue)]
         public double? ChargedCostMinorUnits { get; set; }
 
         /// <summary>
         /// Settlement status, independent of execution status.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("billingStatus", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("billingStatus")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<UsageBillingStatus>))]
         public UsageBillingStatus BillingStatus { get; set; }
 
     }
@@ -13308,14 +13305,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
@@ -13328,31 +13325,31 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Currency for monetary amounts.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("currency", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("currency")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Usage2Currency>))]
         public Usage2Currency Currency { get; set; }
 
         /// <summary>
         /// Gross usage before allowance coverage in cents.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("grossCostMinorUnits", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("grossCostMinorUnits")]
         [System.ComponentModel.DataAnnotations.Range(0D, double.MaxValue)]
         public double? GrossCostMinorUnits { get; set; }
 
         /// <summary>
         /// Recorded charge after coverage in cents.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("chargedCostMinorUnits", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("chargedCostMinorUnits")]
         [System.ComponentModel.DataAnnotations.Range(0D, double.MaxValue)]
         public double? ChargedCostMinorUnits { get; set; }
 
         /// <summary>
         /// Settlement status, independent of execution status.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("billingStatus", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("billingStatus")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Usage2BillingStatus>))]
         public Usage2BillingStatus BillingStatus { get; set; }
 
     }
@@ -13448,14 +13445,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
@@ -13468,41 +13465,41 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Score for real customer conversations.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("productionAssessment", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("productionAssessment")]
         [System.ComponentModel.DataAnnotations.Required]
         public ProductionAssessment ProductionAssessment { get; set; } = new ProductionAssessment();
 
         /// <summary>
         /// Best recorded score for a tested prompt.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("bestCandidate", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("bestCandidate")]
         public BestCandidate BestCandidate { get; set; }
 
         /// <summary>
         /// Number of checks assessed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("assessedChecks", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("assessedChecks")]
         [System.ComponentModel.DataAnnotations.Range(0, int.MaxValue)]
         public int? AssessedChecks { get; set; }
 
         /// <summary>
         /// Number of checks planned.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("plannedChecks", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("plannedChecks")]
         [System.ComponentModel.DataAnnotations.Range(0, int.MaxValue)]
         public int? PlannedChecks { get; set; }
 
         /// <summary>
         /// Conversations already assessed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("completedConversations", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("completedConversations")]
         [System.ComponentModel.DataAnnotations.Range(0, int.MaxValue)]
         public int? CompletedConversations { get; set; }
 
         /// <summary>
         /// Conversations selected for assessment.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("plannedConversations", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("plannedConversations")]
         [System.ComponentModel.DataAnnotations.Range(0, int.MaxValue)]
         public int? PlannedConversations { get; set; }
 
@@ -13515,31 +13512,31 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Currency for monetary amounts.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("currency", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("currency")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Usage3Currency>))]
         public Usage3Currency Currency { get; set; }
 
         /// <summary>
         /// Gross usage before allowance coverage in cents.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("grossCostMinorUnits", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("grossCostMinorUnits")]
         [System.ComponentModel.DataAnnotations.Range(0D, double.MaxValue)]
         public double? GrossCostMinorUnits { get; set; }
 
         /// <summary>
         /// Recorded charge after coverage in cents.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("chargedCostMinorUnits", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("chargedCostMinorUnits")]
         [System.ComponentModel.DataAnnotations.Range(0D, double.MaxValue)]
         public double? ChargedCostMinorUnits { get; set; }
 
         /// <summary>
         /// Settlement status, independent of execution status.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("billingStatus", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("billingStatus")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Usage3BillingStatus>))]
         public Usage3BillingStatus BillingStatus { get; set; }
 
     }
@@ -13626,14 +13623,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
@@ -13646,41 +13643,41 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Score for real customer conversations.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("productionAssessment", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("productionAssessment")]
         [System.ComponentModel.DataAnnotations.Required]
         public ProductionAssessment2 ProductionAssessment { get; set; } = new ProductionAssessment2();
 
         /// <summary>
         /// Best recorded score for a tested prompt.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("bestCandidate", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("bestCandidate")]
         public BestCandidate2 BestCandidate { get; set; }
 
         /// <summary>
         /// Number of checks assessed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("assessedChecks", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("assessedChecks")]
         [System.ComponentModel.DataAnnotations.Range(0, int.MaxValue)]
         public int? AssessedChecks { get; set; }
 
         /// <summary>
         /// Number of checks planned.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("plannedChecks", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("plannedChecks")]
         [System.ComponentModel.DataAnnotations.Range(0, int.MaxValue)]
         public int? PlannedChecks { get; set; }
 
         /// <summary>
         /// Conversations already assessed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("completedConversations", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("completedConversations")]
         [System.ComponentModel.DataAnnotations.Range(0, int.MaxValue)]
         public int? CompletedConversations { get; set; }
 
         /// <summary>
         /// Conversations selected for assessment.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("plannedConversations", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("plannedConversations")]
         [System.ComponentModel.DataAnnotations.Range(0, int.MaxValue)]
         public int? PlannedConversations { get; set; }
 
@@ -13693,31 +13690,31 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Currency for monetary amounts.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("currency", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("currency")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Usage4Currency>))]
         public Usage4Currency Currency { get; set; }
 
         /// <summary>
         /// Gross usage before allowance coverage in cents.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("grossCostMinorUnits", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("grossCostMinorUnits")]
         [System.ComponentModel.DataAnnotations.Range(0D, double.MaxValue)]
         public double? GrossCostMinorUnits { get; set; }
 
         /// <summary>
         /// Recorded charge after coverage in cents.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("chargedCostMinorUnits", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("chargedCostMinorUnits")]
         [System.ComponentModel.DataAnnotations.Range(0D, double.MaxValue)]
         public double? ChargedCostMinorUnits { get; set; }
 
         /// <summary>
         /// Settlement status, independent of execution status.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("billingStatus", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("billingStatus")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Usage4BillingStatus>))]
         public Usage4BillingStatus BillingStatus { get; set; }
 
     }
@@ -13813,14 +13810,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
@@ -13833,41 +13830,41 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Score for real customer conversations.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("productionAssessment", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("productionAssessment")]
         [System.ComponentModel.DataAnnotations.Required]
         public ProductionAssessment3 ProductionAssessment { get; set; } = new ProductionAssessment3();
 
         /// <summary>
         /// Best recorded score for a tested prompt.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("bestCandidate", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("bestCandidate")]
         public BestCandidate3 BestCandidate { get; set; }
 
         /// <summary>
         /// Number of checks assessed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("assessedChecks", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("assessedChecks")]
         [System.ComponentModel.DataAnnotations.Range(0, int.MaxValue)]
         public int? AssessedChecks { get; set; }
 
         /// <summary>
         /// Number of checks planned.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("plannedChecks", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("plannedChecks")]
         [System.ComponentModel.DataAnnotations.Range(0, int.MaxValue)]
         public int? PlannedChecks { get; set; }
 
         /// <summary>
         /// Conversations already assessed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("completedConversations", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("completedConversations")]
         [System.ComponentModel.DataAnnotations.Range(0, int.MaxValue)]
         public int? CompletedConversations { get; set; }
 
         /// <summary>
         /// Conversations selected for assessment.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("plannedConversations", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("plannedConversations")]
         [System.ComponentModel.DataAnnotations.Range(0, int.MaxValue)]
         public int? PlannedConversations { get; set; }
 
@@ -13880,31 +13877,31 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Currency for monetary amounts.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("currency", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("currency")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Usage5Currency>))]
         public Usage5Currency Currency { get; set; }
 
         /// <summary>
         /// Gross usage before allowance coverage in cents.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("grossCostMinorUnits", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("grossCostMinorUnits")]
         [System.ComponentModel.DataAnnotations.Range(0D, double.MaxValue)]
         public double? GrossCostMinorUnits { get; set; }
 
         /// <summary>
         /// Recorded charge after coverage in cents.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("chargedCostMinorUnits", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("chargedCostMinorUnits")]
         [System.ComponentModel.DataAnnotations.Range(0D, double.MaxValue)]
         public double? ChargedCostMinorUnits { get; set; }
 
         /// <summary>
         /// Settlement status, independent of execution status.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("billingStatus", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("billingStatus")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Usage5BillingStatus>))]
         public Usage5BillingStatus BillingStatus { get; set; }
 
     }
@@ -13916,75 +13913,75 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stage identifier referenced by conversation.stageId.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Id { get; set; }
 
         /// <summary>
         /// Whether this stage assessed real conversations or tested a prompt.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("type", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("type")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<StagesType>))]
         public StagesType Type { get; set; }
 
         /// <summary>
         /// Prompt used for this assessment stage.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("promptSnapshot", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("promptSnapshot")]
         public string PromptSnapshot { get; set; }
 
         /// <summary>
         /// Revision of the checks used in this assessment.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("expectationsRevision", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("expectationsRevision")]
         public string ExpectationsRevision { get; set; }
 
         /// <summary>
         /// Checks passed out of those applicable to this stage.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("score", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("score")]
         [System.ComponentModel.DataAnnotations.Required]
         public Score Score { get; set; } = new Score();
 
         /// <summary>
         /// Number of checks assessed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("assessedChecks", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("assessedChecks")]
         [System.ComponentModel.DataAnnotations.Range(0, int.MaxValue)]
         public int? AssessedChecks { get; set; }
 
         /// <summary>
         /// Number of checks planned.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("plannedChecks", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("plannedChecks")]
         [System.ComponentModel.DataAnnotations.Range(0, int.MaxValue)]
         public int? PlannedChecks { get; set; }
 
         /// <summary>
         /// Conversations already assessed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("completedConversations", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("completedConversations")]
         [System.ComponentModel.DataAnnotations.Range(0, int.MaxValue)]
         public int? CompletedConversations { get; set; }
 
         /// <summary>
         /// Conversations selected for assessment.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("plannedConversations", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("plannedConversations")]
         [System.ComponentModel.DataAnnotations.Range(0, int.MaxValue)]
         public int? PlannedConversations { get; set; }
 
         /// <summary>
         /// True when only part of the requested data or assessment is available.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("partial", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("partial")]
         public bool Partial { get; set; }
 
         /// <summary>
         /// Why the assessment ended with incomplete results.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("partialReason", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("partialReason")]
         public string PartialReason { get; set; }
 
     }
@@ -13996,50 +13993,50 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Conversation identifier.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Id { get; set; }
 
         /// <summary>
         /// ID of the stage containing this conversation.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("stageId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("stageId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string StageId { get; set; }
 
         /// <summary>
         /// Conversation display name.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Name { get; set; }
 
         /// <summary>
         /// Whether this conversation was recorded or simulated.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("source", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("source")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<ConversationsSource>))]
         public ConversationsSource Source { get; set; }
 
         /// <summary>
         /// Conversation messages in order.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("transcript", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("transcript")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<Transcript> Transcript { get; set; } = new System.Collections.ObjectModel.Collection<Transcript>();
 
         /// <summary>
         /// Results of the expected behavior checks.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("checks", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("checks")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<Checks> Checks { get; set; } = new System.Collections.ObjectModel.Collection<Checks>();
 
         /// <summary>
         /// Feedback about the conversation.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("feedback", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("feedback")]
         public string Feedback { get; set; }
 
     }
@@ -14072,22 +14069,22 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Kind of change being recommended.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("type", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("type")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<ChangeType>))]
         public ChangeType Type { get; set; }
 
         /// <summary>
         /// Prompt used before the proposed change.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("previousPrompt", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("previousPrompt")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string PreviousPrompt { get; set; }
 
         /// <summary>
         /// Proposed replacement for the live prompt.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("recommendedPrompt", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("recommendedPrompt")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RecommendedPrompt { get; set; }
 
@@ -14100,21 +14097,21 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Percentage of applicable checks that passed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("percent", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("percent")]
         [System.ComponentModel.DataAnnotations.Range(0D, 100D)]
         public double? Percent { get; set; }
 
         /// <summary>
         /// Number of checks that passed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("passed", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("passed")]
         [System.ComponentModel.DataAnnotations.Range(0, int.MaxValue)]
         public int? Passed { get; set; }
 
         /// <summary>
         /// Checks included in the score denominator.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("applicable", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("applicable")]
         [System.ComponentModel.DataAnnotations.Range(0, int.MaxValue)]
         public int? Applicable { get; set; }
 
@@ -14127,21 +14124,21 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Percentage of applicable checks that passed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("percent", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("percent")]
         [System.ComponentModel.DataAnnotations.Range(0D, 100D)]
         public double? Percent { get; set; }
 
         /// <summary>
         /// Number of checks that passed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("passed", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("passed")]
         [System.ComponentModel.DataAnnotations.Range(0, int.MaxValue)]
         public int? Passed { get; set; }
 
         /// <summary>
         /// Checks included in the score denominator.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("applicable", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("applicable")]
         [System.ComponentModel.DataAnnotations.Range(0, int.MaxValue)]
         public int? Applicable { get; set; }
 
@@ -14154,19 +14151,19 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Total tests performed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("total", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("total")]
         public int Total { get; set; }
 
         /// <summary>
         /// Number of successful tests.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("passed", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("passed")]
         public int Passed { get; set; }
 
         /// <summary>
         /// Number of unsuccessful tests.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("failed", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("failed")]
         public int Failed { get; set; }
 
     }
@@ -14214,15 +14211,15 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Select the top conversations or a random sample.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("strategy", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("strategy")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<TranscriptSelection2Strategy>))]
         public TranscriptSelection2Strategy Strategy { get; set; }
 
         /// <summary>
         /// Number of conversations to select per assessment.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("sampleSize", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("sampleSize")]
         public int SampleSize { get; set; }
 
     }
@@ -14243,57 +14240,57 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Current state of this feature.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("state", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("state")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<AiUsageAllowanceState>))]
         public AiUsageAllowanceState State { get; set; }
 
         /// <summary>
         /// Maximum budget allowed in cents.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("maximumBudgetMinorUnits", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("maximumBudgetMinorUnits")]
         public double? MaximumBudgetMinorUnits { get; set; }
 
         /// <summary>
         /// Configured paid usage limit in cents.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("paidLimitMinorUnits", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("paidLimitMinorUnits")]
         public double? PaidLimitMinorUnits { get; set; }
 
         /// <summary>
         /// Paid usage consumed in cents.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("paidUsedMinorUnits", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("paidUsedMinorUnits")]
         public double? PaidUsedMinorUnits { get; set; }
 
         /// <summary>
         /// Unused paid allowance in cents.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("paidRemainingMinorUnits", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("paidRemainingMinorUnits")]
         public double? PaidRemainingMinorUnits { get; set; }
 
         /// <summary>
         /// Amount remaining under the usage ceiling in cents.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("ceilingRemainingMinorUnits", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("ceilingRemainingMinorUnits")]
         public double? CeilingRemainingMinorUnits { get; set; }
 
         /// <summary>
         /// Explanation of a limit on the available budget.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("constraintMessage", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("constraintMessage")]
         public string ConstraintMessage { get; set; }
 
         /// <summary>
         /// Included usage by product and unit.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("allowances", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("allowances")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<Allowances> Allowances { get; set; } = new System.Collections.ObjectModel.Collection<Allowances>();
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -14309,14 +14306,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
@@ -14329,15 +14326,15 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Select the top conversations or a random sample.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("strategy", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("strategy")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<TranscriptSelection3Strategy>))]
         public TranscriptSelection3Strategy Strategy { get; set; }
 
         /// <summary>
         /// Number of conversations to select per assessment.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("sampleSize", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("sampleSize")]
         public int SampleSize { get; set; }
 
     }
@@ -14358,57 +14355,57 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Current state of this feature.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("state", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("state")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<AiUsageAllowance2State>))]
         public AiUsageAllowance2State State { get; set; }
 
         /// <summary>
         /// Maximum budget allowed in cents.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("maximumBudgetMinorUnits", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("maximumBudgetMinorUnits")]
         public double? MaximumBudgetMinorUnits { get; set; }
 
         /// <summary>
         /// Configured paid usage limit in cents.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("paidLimitMinorUnits", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("paidLimitMinorUnits")]
         public double? PaidLimitMinorUnits { get; set; }
 
         /// <summary>
         /// Paid usage consumed in cents.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("paidUsedMinorUnits", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("paidUsedMinorUnits")]
         public double? PaidUsedMinorUnits { get; set; }
 
         /// <summary>
         /// Unused paid allowance in cents.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("paidRemainingMinorUnits", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("paidRemainingMinorUnits")]
         public double? PaidRemainingMinorUnits { get; set; }
 
         /// <summary>
         /// Amount remaining under the usage ceiling in cents.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("ceilingRemainingMinorUnits", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("ceilingRemainingMinorUnits")]
         public double? CeilingRemainingMinorUnits { get; set; }
 
         /// <summary>
         /// Explanation of a limit on the available budget.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("constraintMessage", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("constraintMessage")]
         public string ConstraintMessage { get; set; }
 
         /// <summary>
         /// Included usage by product and unit.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("allowances", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("allowances")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<Allowances2> Allowances { get; set; } = new System.Collections.ObjectModel.Collection<Allowances2>();
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -14424,14 +14421,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
@@ -14486,14 +14483,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
@@ -14560,14 +14557,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
@@ -14727,14 +14724,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Stable identifier for the reported condition.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the condition and how to proceed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
@@ -14747,41 +14744,41 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Score for real customer conversations.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("productionAssessment", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("productionAssessment")]
         [System.ComponentModel.DataAnnotations.Required]
         public ProductionAssessment4 ProductionAssessment { get; set; } = new ProductionAssessment4();
 
         /// <summary>
         /// Best recorded score for a tested prompt.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("bestCandidate", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("bestCandidate")]
         public BestCandidate4 BestCandidate { get; set; }
 
         /// <summary>
         /// Number of checks assessed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("assessedChecks", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("assessedChecks")]
         [System.ComponentModel.DataAnnotations.Range(0, int.MaxValue)]
         public int? AssessedChecks { get; set; }
 
         /// <summary>
         /// Number of checks planned.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("plannedChecks", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("plannedChecks")]
         [System.ComponentModel.DataAnnotations.Range(0, int.MaxValue)]
         public int? PlannedChecks { get; set; }
 
         /// <summary>
         /// Conversations already assessed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("completedConversations", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("completedConversations")]
         [System.ComponentModel.DataAnnotations.Range(0, int.MaxValue)]
         public int? CompletedConversations { get; set; }
 
         /// <summary>
         /// Conversations selected for assessment.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("plannedConversations", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("plannedConversations")]
         [System.ComponentModel.DataAnnotations.Range(0, int.MaxValue)]
         public int? PlannedConversations { get; set; }
 
@@ -14794,31 +14791,31 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Currency for monetary amounts.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("currency", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("currency")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Usage6Currency>))]
         public Usage6Currency Currency { get; set; }
 
         /// <summary>
         /// Gross usage before allowance coverage in cents.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("grossCostMinorUnits", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("grossCostMinorUnits")]
         [System.ComponentModel.DataAnnotations.Range(0D, double.MaxValue)]
         public double? GrossCostMinorUnits { get; set; }
 
         /// <summary>
         /// Recorded charge after coverage in cents.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("chargedCostMinorUnits", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("chargedCostMinorUnits")]
         [System.ComponentModel.DataAnnotations.Range(0D, double.MaxValue)]
         public double? ChargedCostMinorUnits { get; set; }
 
         /// <summary>
         /// Settlement status, independent of execution status.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("billingStatus", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("billingStatus")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Usage6BillingStatus>))]
         public Usage6BillingStatus BillingStatus { get; set; }
 
     }
@@ -14829,7 +14826,7 @@ namespace GHL.NET.V4.SelfHealing
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -14862,7 +14859,7 @@ namespace GHL.NET.V4.SelfHealing
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -14911,14 +14908,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// When the measurement was taken.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("at", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("at")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string At { get; set; }
 
         /// <summary>
         /// Recorded metric value.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("value", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("value")]
         public double Value { get; set; }
 
     }
@@ -14930,21 +14927,21 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Conversation associated with the unchecked outcome.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("conversation", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("conversation")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Conversation { get; set; }
 
         /// <summary>
         /// Expected agent behavior.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("outcome", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("outcome")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Outcome { get; set; }
 
         /// <summary>
         /// Explanation of the reported state or result.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("reason", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("reason")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Reason { get; set; }
 
@@ -15005,21 +15002,21 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Percentage of applicable checks that passed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("percent", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("percent")]
         [System.ComponentModel.DataAnnotations.Range(0D, 100D)]
         public double? Percent { get; set; }
 
         /// <summary>
         /// Number of checks that passed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("passed", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("passed")]
         [System.ComponentModel.DataAnnotations.Range(0, int.MaxValue)]
         public int? Passed { get; set; }
 
         /// <summary>
         /// Checks included in the score denominator.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("applicable", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("applicable")]
         [System.ComponentModel.DataAnnotations.Range(0, int.MaxValue)]
         public int? Applicable { get; set; }
 
@@ -15032,21 +15029,21 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Percentage of applicable checks that passed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("percent", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("percent")]
         [System.ComponentModel.DataAnnotations.Range(0D, 100D)]
         public double? Percent { get; set; }
 
         /// <summary>
         /// Number of checks that passed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("passed", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("passed")]
         [System.ComponentModel.DataAnnotations.Range(0, int.MaxValue)]
         public int? Passed { get; set; }
 
         /// <summary>
         /// Checks included in the score denominator.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("applicable", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("applicable")]
         [System.ComponentModel.DataAnnotations.Range(0, int.MaxValue)]
         public int? Applicable { get; set; }
 
@@ -15083,21 +15080,21 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Percentage of applicable checks that passed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("percent", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("percent")]
         [System.ComponentModel.DataAnnotations.Range(0D, 100D)]
         public double? Percent { get; set; }
 
         /// <summary>
         /// Number of checks that passed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("passed", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("passed")]
         [System.ComponentModel.DataAnnotations.Range(0, int.MaxValue)]
         public int? Passed { get; set; }
 
         /// <summary>
         /// Checks included in the score denominator.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("applicable", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("applicable")]
         [System.ComponentModel.DataAnnotations.Range(0, int.MaxValue)]
         public int? Applicable { get; set; }
 
@@ -15110,21 +15107,21 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Percentage of applicable checks that passed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("percent", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("percent")]
         [System.ComponentModel.DataAnnotations.Range(0D, 100D)]
         public double? Percent { get; set; }
 
         /// <summary>
         /// Number of checks that passed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("passed", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("passed")]
         [System.ComponentModel.DataAnnotations.Range(0, int.MaxValue)]
         public int? Passed { get; set; }
 
         /// <summary>
         /// Checks included in the score denominator.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("applicable", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("applicable")]
         [System.ComponentModel.DataAnnotations.Range(0, int.MaxValue)]
         public int? Applicable { get; set; }
 
@@ -15161,21 +15158,21 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Percentage of applicable checks that passed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("percent", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("percent")]
         [System.ComponentModel.DataAnnotations.Range(0D, 100D)]
         public double? Percent { get; set; }
 
         /// <summary>
         /// Number of checks that passed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("passed", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("passed")]
         [System.ComponentModel.DataAnnotations.Range(0, int.MaxValue)]
         public int? Passed { get; set; }
 
         /// <summary>
         /// Checks included in the score denominator.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("applicable", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("applicable")]
         [System.ComponentModel.DataAnnotations.Range(0, int.MaxValue)]
         public int? Applicable { get; set; }
 
@@ -15188,21 +15185,21 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Percentage of applicable checks that passed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("percent", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("percent")]
         [System.ComponentModel.DataAnnotations.Range(0D, 100D)]
         public double? Percent { get; set; }
 
         /// <summary>
         /// Number of checks that passed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("passed", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("passed")]
         [System.ComponentModel.DataAnnotations.Range(0, int.MaxValue)]
         public int? Passed { get; set; }
 
         /// <summary>
         /// Checks included in the score denominator.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("applicable", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("applicable")]
         [System.ComponentModel.DataAnnotations.Range(0, int.MaxValue)]
         public int? Applicable { get; set; }
 
@@ -15251,21 +15248,21 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Percentage of applicable checks that passed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("percent", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("percent")]
         [System.ComponentModel.DataAnnotations.Range(0D, 100D)]
         public double? Percent { get; set; }
 
         /// <summary>
         /// Number of checks that passed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("passed", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("passed")]
         [System.ComponentModel.DataAnnotations.Range(0, int.MaxValue)]
         public int? Passed { get; set; }
 
         /// <summary>
         /// Checks included in the score denominator.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("applicable", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("applicable")]
         [System.ComponentModel.DataAnnotations.Range(0, int.MaxValue)]
         public int? Applicable { get; set; }
 
@@ -15290,14 +15287,14 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Speaker for this message.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("role", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("role")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Role { get; set; }
 
         /// <summary>
         /// Text spoken or sent by this participant.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
@@ -15310,28 +15307,28 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Expected agent behavior.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("outcome", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("outcome")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Outcome { get; set; }
 
         /// <summary>
         /// Result of this individual check.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("status", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("status")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<ChecksStatus>))]
         public ChecksStatus Status { get; set; }
 
         /// <summary>
         /// One for pass, zero for fail, or null if unscored.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("value", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("value")]
         public Value2 Value { get; set; }
 
         /// <summary>
         /// Explanation of this check result.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("reason", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("reason")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Reason { get; set; }
 
@@ -15377,50 +15374,50 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Product covered by this plan allowance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("product", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("product")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Product { get; set; }
 
         /// <summary>
         /// Unit in which the plan allowance is measured.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("unit", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("unit")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Unit { get; set; }
 
         /// <summary>
         /// Units included in the plan.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("included", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("included")]
         public double? Included { get; set; }
 
         /// <summary>
         /// Included units already consumed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("used", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("used")]
         public double? Used { get; set; }
 
         /// <summary>
         /// Included units still available.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("remaining", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("remaining")]
         public double? Remaining { get; set; }
 
         /// <summary>
         /// Whether the plan allows unlimited units.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("unlimited", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("unlimited")]
         public bool Unlimited { get; set; }
 
         /// <summary>
         /// Time this allowance or budget resets.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("resetAt", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("resetAt")]
         public System.DateTimeOffset? ResetAt { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -15460,50 +15457,50 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Product covered by this plan allowance.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("product", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("product")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Product { get; set; }
 
         /// <summary>
         /// Unit in which the plan allowance is measured.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("unit", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("unit")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Unit { get; set; }
 
         /// <summary>
         /// Units included in the plan.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("included", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("included")]
         public double? Included { get; set; }
 
         /// <summary>
         /// Included units already consumed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("used", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("used")]
         public double? Used { get; set; }
 
         /// <summary>
         /// Included units still available.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("remaining", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("remaining")]
         public double? Remaining { get; set; }
 
         /// <summary>
         /// Whether the plan allows unlimited units.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("unlimited", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("unlimited")]
         public bool Unlimited { get; set; }
 
         /// <summary>
         /// Time this allowance or budget resets.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("resetAt", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("resetAt")]
         public System.DateTimeOffset? ResetAt { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -15519,21 +15516,21 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Percentage of applicable checks that passed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("percent", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("percent")]
         [System.ComponentModel.DataAnnotations.Range(0D, 100D)]
         public double? Percent { get; set; }
 
         /// <summary>
         /// Number of checks that passed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("passed", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("passed")]
         [System.ComponentModel.DataAnnotations.Range(0, int.MaxValue)]
         public int? Passed { get; set; }
 
         /// <summary>
         /// Checks included in the score denominator.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("applicable", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("applicable")]
         [System.ComponentModel.DataAnnotations.Range(0, int.MaxValue)]
         public int? Applicable { get; set; }
 
@@ -15546,21 +15543,21 @@ namespace GHL.NET.V4.SelfHealing
         /// <summary>
         /// Percentage of applicable checks that passed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("percent", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("percent")]
         [System.ComponentModel.DataAnnotations.Range(0D, 100D)]
         public double? Percent { get; set; }
 
         /// <summary>
         /// Number of checks that passed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("passed", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("passed")]
         [System.ComponentModel.DataAnnotations.Range(0, int.MaxValue)]
         public int? Passed { get; set; }
 
         /// <summary>
         /// Checks included in the score denominator.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("applicable", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("applicable")]
         [System.ComponentModel.DataAnnotations.Range(0, int.MaxValue)]
         public int? Applicable { get; set; }
 
@@ -15614,7 +15611,7 @@ namespace GHL.NET.V4.SelfHealing
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }

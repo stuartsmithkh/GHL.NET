@@ -646,8 +646,8 @@ namespace GHL.NET.V3.SocialListening
         #pragma warning restore 8618
 
         private System.Net.Http.HttpClient _httpClient;
-        private static System.Lazy<Newtonsoft.Json.JsonSerializerSettings> _settings = new System.Lazy<Newtonsoft.Json.JsonSerializerSettings>(CreateSerializerSettings, true);
-        private Newtonsoft.Json.JsonSerializerSettings _instanceSettings;
+        private static System.Lazy<System.Text.Json.JsonSerializerOptions> _settings = new System.Lazy<System.Text.Json.JsonSerializerOptions>(CreateSerializerSettings, true);
+        private System.Text.Json.JsonSerializerOptions _instanceSettings;
 
     #pragma warning disable CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider declaring as nullable.
         public SocialListeningClient(System.Net.Http.HttpClient httpClient)
@@ -658,9 +658,9 @@ namespace GHL.NET.V3.SocialListening
             Initialize();
         }
 
-        private static Newtonsoft.Json.JsonSerializerSettings CreateSerializerSettings()
+        private static System.Text.Json.JsonSerializerOptions CreateSerializerSettings()
         {
-            var settings = new Newtonsoft.Json.JsonSerializerSettings();
+            var settings = new System.Text.Json.JsonSerializerOptions();
             UpdateJsonSerializerSettings(settings);
             return settings;
         }
@@ -676,9 +676,9 @@ namespace GHL.NET.V3.SocialListening
             }
         }
 
-        protected Newtonsoft.Json.JsonSerializerSettings JsonSerializerSettings { get { return _instanceSettings ?? _settings.Value; } }
+        protected System.Text.Json.JsonSerializerOptions JsonSerializerSettings { get { return _instanceSettings ?? _settings.Value; } }
 
-        static partial void UpdateJsonSerializerSettings(Newtonsoft.Json.JsonSerializerSettings settings);
+        static partial void UpdateJsonSerializerSettings(System.Text.Json.JsonSerializerOptions settings);
 
         partial void Initialize();
 
@@ -727,8 +727,8 @@ namespace GHL.NET.V3.SocialListening
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("POST");
@@ -1259,8 +1259,8 @@ namespace GHL.NET.V3.SocialListening
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("PUT");
@@ -3485,8 +3485,8 @@ namespace GHL.NET.V3.SocialListening
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("POST");
@@ -3857,8 +3857,8 @@ namespace GHL.NET.V3.SocialListening
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("PATCH");
@@ -4400,10 +4400,10 @@ namespace GHL.NET.V3.SocialListening
                 var responseText = await ReadAsStringAsync(response.Content, cancellationToken).ConfigureAwait(false);
                 try
                 {
-                    var typedBody = Newtonsoft.Json.JsonConvert.DeserializeObject<T>(responseText, JsonSerializerSettings);
+                    var typedBody = System.Text.Json.JsonSerializer.Deserialize<T>(responseText, JsonSerializerSettings);
                     return new ObjectResponseResult<T>(typedBody, responseText);
                 }
-                catch (Newtonsoft.Json.JsonException exception)
+                catch (System.Text.Json.JsonException exception)
                 {
                     var message = "Could not deserialize the response body string as " + typeof(T).FullName + ".";
                     throw new ApiException(message, (int)response.StatusCode, responseText, headers, exception);
@@ -4414,15 +4414,12 @@ namespace GHL.NET.V3.SocialListening
                 try
                 {
                     using (var responseStream = await ReadAsStreamAsync(response.Content, cancellationToken).ConfigureAwait(false))
-                    using (var streamReader = new System.IO.StreamReader(responseStream))
-                    using (var jsonTextReader = new Newtonsoft.Json.JsonTextReader(streamReader))
                     {
-                        var serializer = Newtonsoft.Json.JsonSerializer.Create(JsonSerializerSettings);
-                        var typedBody = serializer.Deserialize<T>(jsonTextReader);
+                        var typedBody = await System.Text.Json.JsonSerializer.DeserializeAsync<T>(responseStream, JsonSerializerSettings, cancellationToken).ConfigureAwait(false);
                         return new ObjectResponseResult<T>(typedBody, string.Empty);
                     }
                 }
-                catch (Newtonsoft.Json.JsonException exception)
+                catch (System.Text.Json.JsonException exception)
                 {
                     var message = "Could not deserialize the response body stream as " + typeof(T).FullName + ".";
                     throw new ApiException(message, (int)response.StatusCode, string.Empty, headers, exception);
@@ -4492,59 +4489,59 @@ namespace GHL.NET.V3.SocialListening
         /// <summary>
         /// Always `false` on a failed response.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("success", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("success")]
         public bool Success { get; set; }
 
         /// <summary>
         /// HTTP status code of the failure.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("statusCode", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("statusCode")]
         public double StatusCode { get; set; }
 
         /// <summary>
         /// Message that explains the failure. Safe to show to users.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Error code that stays the same for the same kind of failure.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Error { get; set; }
 
         /// <summary>
         /// Details per field, such as validation failures. Empty when there are none.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("details", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("details")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<string> Details { get; set; } = new System.Collections.ObjectModel.Collection<string>();
 
         /// <summary>
         /// Request path that produced the error.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("path", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("path")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Path { get; set; }
 
         /// <summary>
         /// When the error happened, as an ISO-8601 UTC timestamp.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("timestamp", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("timestamp")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public System.DateTimeOffset Timestamp { get; set; }
 
         /// <summary>
         /// Id of the request. Quote it when you report a problem. Absent when not known.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("traceId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("traceId")]
         public string TraceId { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -4560,32 +4557,32 @@ namespace GHL.NET.V3.SocialListening
         /// <summary>
         /// Always `true` on a successful response.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("success", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("success")]
         public bool Success { get; set; }
 
         /// <summary>
         /// HTTP status code of the response.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("statusCode", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("statusCode")]
         public double StatusCode { get; set; }
 
         /// <summary>
         /// Short status message.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Id of the request. Quote it when you report a problem.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("traceId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("traceId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string TraceId { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -4601,36 +4598,36 @@ namespace GHL.NET.V3.SocialListening
         /// <summary>
         /// Whether sweepstakes and giveaway posts are left out.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("sweepstakes", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("sweepstakes")]
         public bool Sweepstakes { get; set; }
 
         /// <summary>
         /// Whether sales and promotional posts are left out.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("sales", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("sales")]
         public bool Sales { get; set; }
 
         /// <summary>
         /// Whether coupon and discount-code posts are left out.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("coupons", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("coupons")]
         public bool Coupons { get; set; }
 
         /// <summary>
         /// Whether cryptocurrency posts are left out.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("crypto", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("crypto")]
         public bool Crypto { get; set; }
 
         /// <summary>
         /// Whether posts flagged as adult content are left out.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("nsfw", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("nsfw")]
         public bool Nsfw { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -4646,122 +4643,122 @@ namespace GHL.NET.V3.SocialListening
         /// <summary>
         /// Unique id of the topic.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Id { get; set; }
 
         /// <summary>
         /// Id of the sub-account that owns the topic.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string LocationId { get; set; }
 
         /// <summary>
         /// Name of the topic.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Name { get; set; }
 
         /// <summary>
         /// Free-text description of the topic.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("description", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("description")]
         public string Description { get; set; }
 
         /// <summary>
         /// Keywords and phrases the topic looks for in posts.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("keywords", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("keywords")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<string> Keywords { get; set; } = new System.Collections.ObjectModel.Collection<string>();
 
         /// <summary>
         /// How `keywords` combine: `any` matches posts with at least one keyword, `all` needs every keyword.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("matchType", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("matchType")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<TopicDetailResponseDTOMatchType>))]
         public TopicDetailResponseDTOMatchType MatchType { get; set; }
 
         /// <summary>
         /// Keywords and phrases that remove a post from the topic when they appear in it.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("excludeKeywords", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("excludeKeywords")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<string> ExcludeKeywords { get; set; } = new System.Collections.ObjectModel.Collection<string>();
 
         /// <summary>
         /// Ids of the platforms the topic collects from. Each id is a domain.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("platforms", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("platforms")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<string> Platforms { get; set; } = new System.Collections.ObjectModel.Collection<string>();
 
         /// <summary>
         /// Which kinds of unwanted posts the topic filters out.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("noiseReduction", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("noiseReduction")]
         [System.ComponentModel.DataAnnotations.Required]
         public TopicNoiseReductionSchema NoiseReduction { get; set; } = new TopicNoiseReductionSchema();
 
         /// <summary>
         /// Lifecycle status: `created` not collected yet, `active` collecting, `paused` not collecting, `archived` closed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("status", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("status")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<TopicDetailResponseDTOStatus>))]
         public TopicDetailResponseDTOStatus Status { get; set; }
 
         /// <summary>
         /// When the topic last finished collecting data, as an ISO-8601 UTC timestamp. Absent before the first run.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("lastIngestionAt", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("lastIngestionAt")]
         public System.DateTimeOffset LastIngestionAt { get; set; }
 
         /// <summary>
         /// Whether this is a temporary search preview and not a saved topic.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("isPreview", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("isPreview")]
         public bool IsPreview { get; set; }
 
         /// <summary>
         /// Number of alerts set on the topic, paused ones included.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("alerts", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("alerts")]
         public double Alerts { get; set; }
 
         /// <summary>
         /// Id of the user who created the topic.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("createdBy", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("createdBy")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string CreatedBy { get; set; }
 
         /// <summary>
         /// Name of the user who created the topic.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("createdByName", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("createdByName")]
         public string CreatedByName { get; set; }
 
         /// <summary>
         /// When the topic was created, as an ISO-8601 UTC timestamp.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("createdAt", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("createdAt")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public System.DateTimeOffset CreatedAt { get; set; }
 
         /// <summary>
         /// When the topic was last changed, as an ISO-8601 UTC timestamp.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("updatedAt", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("updatedAt")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public System.DateTimeOffset UpdatedAt { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -4777,36 +4774,36 @@ namespace GHL.NET.V3.SocialListening
         /// <summary>
         /// Filter out sweepstakes/contest/giveaway posts
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("sweepstakes", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("sweepstakes")]
         public bool Sweepstakes { get; set; } = true;
 
         /// <summary>
         /// Filter out sales listings and promotional posts
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("sales", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("sales")]
         public bool Sales { get; set; } = true;
 
         /// <summary>
         /// Filter out coupon/discount/promo code posts
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("coupons", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("coupons")]
         public bool Coupons { get; set; } = true;
 
         /// <summary>
         /// Filter out cryptocurrency/blockchain/NFT posts
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("crypto", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("crypto")]
         public bool Crypto { get; set; } = true;
 
         /// <summary>
         /// Filter out posts flagged as adult content (NSFW)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("nsfw", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("nsfw")]
         public bool Nsfw { get; set; } = true;
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -4822,7 +4819,7 @@ namespace GHL.NET.V3.SocialListening
         /// <summary>
         /// Name of the topic. Must be unique in the sub-account, ignoring case.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         [System.ComponentModel.DataAnnotations.Required]
         [System.ComponentModel.DataAnnotations.StringLength(30, MinimumLength = 1)]
         public string Name { get; set; }
@@ -4830,14 +4827,14 @@ namespace GHL.NET.V3.SocialListening
         /// <summary>
         /// Optional longer description of the topic
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("description", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("description")]
         [System.ComponentModel.DataAnnotations.StringLength(500)]
         public string Description { get; set; }
 
         /// <summary>
         /// Words or phrases to track; posts that mention them count as mentions. Cannot be changed later.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("keywords", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("keywords")]
         [System.ComponentModel.DataAnnotations.Required]
         [System.ComponentModel.DataAnnotations.MinLength(1)]
         [System.ComponentModel.DataAnnotations.MaxLength(50)]
@@ -4846,39 +4843,40 @@ namespace GHL.NET.V3.SocialListening
         /// <summary>
         /// `any` counts posts that mention at least one keyword; `all` only posts that mention every keyword. Cannot be changed later.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("matchType", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("matchType")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<CreateTopicDTOMatchType>))]
         public CreateTopicDTOMatchType MatchType { get; set; } = GHL.NET.V3.SocialListening.CreateTopicDTOMatchType.Any;
 
         /// <summary>
         /// Exclude posts that mention any of these words.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("excludeKeywords", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("excludeKeywords")]
         [System.ComponentModel.DataAnnotations.MaxLength(50)]
         public System.Collections.Generic.ICollection<string> ExcludeKeywords { get; set; }
 
         /// <summary>
         /// Platforms to track, as domains (`twitter.com` is X). Omit for every platform; platforms not collected for the sub-account are left out.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("platforms", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore, ItemConverterType = typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("platforms")]
+        // TODO(system.text.json): Add ItemConverterType with enum converter when supported
         public System.Collections.Generic.ICollection<Platforms> Platforms { get; set; }
 
         /// <summary>
         /// Filters that leave out sweepstakes, sales, coupon, crypto and adult posts. Each is on unless set to `false`, and off when the keywords name its subject (a crypto topic keeps crypto posts).
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("noiseReduction", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("noiseReduction")]
         public NoiseReductionSchema NoiseReduction { get; set; }
 
         /// <summary>
         /// Name shown as the topic's creator; the access token carries no name.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("createdByName", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("createdByName")]
         [System.ComponentModel.DataAnnotations.StringLength(200)]
         public string CreatedByName { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -4894,46 +4892,46 @@ namespace GHL.NET.V3.SocialListening
         /// <summary>
         /// First day of the week, inclusive. A `YYYY-MM-DD` UTC day.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("from", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("from")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(DateFormatConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(DateFormatConverter))]
         public System.DateTimeOffset From { get; set; }
 
         /// <summary>
         /// Day after the last day of the week, exclusive. A `YYYY-MM-DD` UTC day.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("to", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("to")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(DateFormatConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(DateFormatConverter))]
         public System.DateTimeOffset To { get; set; }
 
         /// <summary>
         /// Number of posts that mention the topic during the week.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("mentions", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("mentions")]
         public double Mentions { get; set; }
 
         /// <summary>
         /// Number of mentions in the 7 days before the week. `null` when that period was not collected.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("previous", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("previous")]
         public double? Previous { get; set; }
 
         /// <summary>
         /// Change in `mentions` against `previous`, in percent with one decimal. `null` when `previous` is `null` or under 5.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("changePct", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("changePct")]
         public double? ChangePct { get; set; }
 
         /// <summary>
         /// Share of the week's mentions with a sentiment that are positive, as a whole percent from 0 to 100. `null` when none have one.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("positivePct", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("positivePct")]
         public double? PositivePct { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -4949,128 +4947,128 @@ namespace GHL.NET.V3.SocialListening
         /// <summary>
         /// Unique id of the topic.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Id { get; set; }
 
         /// <summary>
         /// Id of the sub-account that owns the topic.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string LocationId { get; set; }
 
         /// <summary>
         /// Name of the topic.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Name { get; set; }
 
         /// <summary>
         /// Free-text description of the topic.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("description", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("description")]
         public string Description { get; set; }
 
         /// <summary>
         /// Keywords and phrases the topic looks for in posts.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("keywords", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("keywords")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<string> Keywords { get; set; } = new System.Collections.ObjectModel.Collection<string>();
 
         /// <summary>
         /// How `keywords` combine: `any` matches posts with at least one keyword, `all` needs every keyword.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("matchType", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("matchType")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<TopicResponseDTOMatchType>))]
         public TopicResponseDTOMatchType MatchType { get; set; }
 
         /// <summary>
         /// Keywords and phrases that remove a post from the topic when they appear in it.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("excludeKeywords", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("excludeKeywords")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<string> ExcludeKeywords { get; set; } = new System.Collections.ObjectModel.Collection<string>();
 
         /// <summary>
         /// Ids of the platforms the topic collects from. Each id is a domain.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("platforms", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("platforms")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<string> Platforms { get; set; } = new System.Collections.ObjectModel.Collection<string>();
 
         /// <summary>
         /// Which kinds of unwanted posts the topic filters out.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("noiseReduction", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("noiseReduction")]
         [System.ComponentModel.DataAnnotations.Required]
         public TopicNoiseReductionSchema NoiseReduction { get; set; } = new TopicNoiseReductionSchema();
 
         /// <summary>
         /// Lifecycle status: `created` not collected yet, `active` collecting, `paused` not collecting, `archived` closed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("status", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("status")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<TopicResponseDTOStatus>))]
         public TopicResponseDTOStatus Status { get; set; }
 
         /// <summary>
         /// When the topic last finished collecting data, as an ISO-8601 UTC timestamp. Absent before the first run.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("lastIngestionAt", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("lastIngestionAt")]
         public System.DateTimeOffset LastIngestionAt { get; set; }
 
         /// <summary>
         /// Whether this is a temporary search preview and not a saved topic.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("isPreview", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("isPreview")]
         public bool IsPreview { get; set; }
 
         /// <summary>
         /// Number of alerts set on the topic, paused ones included.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("alerts", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("alerts")]
         public double Alerts { get; set; }
 
         /// <summary>
         /// Mentions over the latest 7 days against the 7 days before. Returned by List listening topics (`list-topics`) only. `null` when no counts exist yet.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("week", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("week")]
         public TopicWeekSchema Week { get; set; }
 
         /// <summary>
         /// Id of the user who created the topic.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("createdBy", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("createdBy")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string CreatedBy { get; set; }
 
         /// <summary>
         /// Name of the user who created the topic.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("createdByName", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("createdByName")]
         public string CreatedByName { get; set; }
 
         /// <summary>
         /// When the topic was created, as an ISO-8601 UTC timestamp.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("createdAt", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("createdAt")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public System.DateTimeOffset CreatedAt { get; set; }
 
         /// <summary>
         /// When the topic was last changed, as an ISO-8601 UTC timestamp.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("updatedAt", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("updatedAt")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public System.DateTimeOffset UpdatedAt { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -5086,12 +5084,12 @@ namespace GHL.NET.V3.SocialListening
         /// <summary>
         /// When the newest data behind the list was collected, as an ISO-8601 UTC timestamp. `null` when no topic has collected data yet.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("dataAsOf", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("dataAsOf")]
         public System.DateTimeOffset? DataAsOf { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -5107,57 +5105,57 @@ namespace GHL.NET.V3.SocialListening
         /// <summary>
         /// Latest collection run: `queued` waits for a worker, `processing` collects, `partial` has some sources in and others still collecting, `ready` is done, `error` failed. `null` before the first run is queued.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("jobState", Required = Newtonsoft.Json.Required.AllowNull)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("jobState")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<TopicStatusResponseDTOJobState>))]
         public TopicStatusResponseDTOJobState? JobState { get; set; }
 
         /// <summary>
         /// Step of a running collection: `collecting`, `analyzing` or `finalizing`. `null` when not running.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("phase", Required = Newtonsoft.Json.Required.AllowNull)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("phase")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<TopicStatusResponseDTOPhase>))]
         public TopicStatusResponseDTOPhase? Phase { get; set; }
 
         /// <summary>
         /// Whether the stored data is current: `fresh`, `stale` or `error`. `null` before the first run ends.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("freshnessState", Required = Newtonsoft.Json.Required.AllowNull)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("freshnessState")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<TopicStatusResponseDTOFreshnessState>))]
         public TopicStatusResponseDTOFreshnessState? FreshnessState { get; set; }
 
         /// <summary>
         /// Units of the current step done. Read with `progressTotal`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("progressDone", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("progressDone")]
         public double? ProgressDone { get; set; }
 
         /// <summary>
         /// Units the current step expects. `0` means the total is not known yet.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("progressTotal", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("progressTotal")]
         public double? ProgressTotal { get; set; }
 
         /// <summary>
         /// Place in the queue when the run was queued; `0` is next. Stale once the run starts.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("queuePosition", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("queuePosition")]
         public double? QueuePosition { get; set; }
 
         /// <summary>
         /// When the topic data was last refreshed, as an ISO-8601 UTC timestamp.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("lastRefreshedAt", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("lastRefreshedAt")]
         public System.DateTimeOffset? LastRefreshedAt { get; set; }
 
         /// <summary>
         /// When the next scheduled refresh is due, as an ISO-8601 UTC timestamp.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("nextRefreshAt", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("nextRefreshAt")]
         public System.DateTimeOffset? NextRefreshAt { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -5173,26 +5171,27 @@ namespace GHL.NET.V3.SocialListening
         /// <summary>
         /// New name for the topic. Must be unique in the sub-account, ignoring case.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         [System.ComponentModel.DataAnnotations.StringLength(100, MinimumLength = 1)]
         public string Name { get; set; }
 
         /// <summary>
         /// Platforms to track, as domains (`twitter.com` is X); replaces the current list. Platforms not collected for the sub-account are left out.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("platforms", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore, ItemConverterType = typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("platforms")]
+        // TODO(system.text.json): Add ItemConverterType with enum converter when supported
         [System.ComponentModel.DataAnnotations.MinLength(1)]
         public System.Collections.Generic.ICollection<Platforms2> Platforms { get; set; }
 
         /// <summary>
         /// Filters that leave out sweepstakes, sales, coupon, crypto and adult posts. Each is on unless set to `false`, and off when the keywords name its subject (a crypto topic keeps crypto posts).
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("noiseReduction", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("noiseReduction")]
         public NoiseReductionSchema NoiseReduction { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -5208,19 +5207,19 @@ namespace GHL.NET.V3.SocialListening
         /// <summary>
         /// Id of the deleted resource
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Id { get; set; }
 
         /// <summary>
         /// Always true on success (errors use the error envelope)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("deleted", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("deleted")]
         public bool Deleted { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -5236,19 +5235,19 @@ namespace GHL.NET.V3.SocialListening
         /// <summary>
         /// Platform display name, such as `X` or `Reddit`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Name { get; set; }
 
         /// <summary>
         /// Number of mentions on this platform in the window.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("mentions", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("mentions")]
         public double Mentions { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -5264,20 +5263,20 @@ namespace GHL.NET.V3.SocialListening
         /// <summary>
         /// Emotion detected in posts about this topic.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("subject", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("subject")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<EmotionPointSchemaSubject>))]
         public EmotionPointSchemaSubject Subject { get; set; }
 
         /// <summary>
         /// Share of all detected emotions in the window, a whole percent from 0 to 100.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("value", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("value")]
         public double Value { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -5293,18 +5292,18 @@ namespace GHL.NET.V3.SocialListening
         /// <summary>
         /// Size of the change, signed. Percent for mentions, percentage points for the sentiment metrics.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("value", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("value")]
         public double Value { get; set; }
 
         /// <summary>
         /// True when the metric moved up or stayed level.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("up", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("up")]
         public bool Up { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -5320,36 +5319,36 @@ namespace GHL.NET.V3.SocialListening
         /// <summary>
         /// Change in `totalMentions`, latest complete day against the day before. `null` without a day to compare.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("totalMentions", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("totalMentions")]
         public DeltaSchema TotalMentions { get; set; }
 
         /// <summary>
         /// Change in the positive share, in points, latest complete day against the day before. `null` without a day to compare.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("positive", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("positive")]
         public DeltaSchema Positive { get; set; }
 
         /// <summary>
         /// Change in the neutral share, in points, latest complete day against the day before. `null` without a day to compare.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("neutral", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("neutral")]
         public DeltaSchema Neutral { get; set; }
 
         /// <summary>
         /// Change in the negative share, in points, latest complete day against the day before. `null` without a day to compare.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("negative", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("negative")]
         public DeltaSchema Negative { get; set; }
 
         /// <summary>
         /// Change in `netSentiment`, in points, latest complete day against the day before. `null` without a day to compare.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("netSentiment", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("netSentiment")]
         public DeltaSchema NetSentiment { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -5365,24 +5364,24 @@ namespace GHL.NET.V3.SocialListening
         /// <summary>
         /// Number of positive mentions.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("positive", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("positive")]
         public double Positive { get; set; }
 
         /// <summary>
         /// Number of neutral mentions.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("neutral", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("neutral")]
         public double Neutral { get; set; }
 
         /// <summary>
         /// Number of negative mentions.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("negative", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("negative")]
         public double Negative { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -5398,38 +5397,38 @@ namespace GHL.NET.V3.SocialListening
         /// <summary>
         /// Platform display name, such as `X` or `Reddit`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Name { get; set; }
 
         /// <summary>
         /// Share of positive mentions on this platform, a whole percent from 0 to 100.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("positive", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("positive")]
         public double Positive { get; set; }
 
         /// <summary>
         /// Share of neutral mentions on this platform, a whole percent from 0 to 100.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("neutral", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("neutral")]
         public double Neutral { get; set; }
 
         /// <summary>
         /// Share of negative mentions on this platform, a whole percent from 0 to 100.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("negative", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("negative")]
         public double Negative { get; set; }
 
         /// <summary>
         /// Mention counts behind the three shares.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("counts", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("counts")]
         [System.ComponentModel.DataAnnotations.Required]
         public SentimentCountsSchema Counts { get; set; } = new SentimentCountsSchema();
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -5445,46 +5444,46 @@ namespace GHL.NET.V3.SocialListening
         /// <summary>
         /// First day of the counted week (`YYYY-MM-DD`).
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("from", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("from")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(DateFormatConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(DateFormatConverter))]
         public System.DateTimeOffset From { get; set; }
 
         /// <summary>
         /// Day after the last counted day (`YYYY-MM-DD`). The week excludes this day.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("to", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("to")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(DateFormatConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(DateFormatConverter))]
         public System.DateTimeOffset To { get; set; }
 
         /// <summary>
         /// Number of posts in the industry that week.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("industryMentions", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("industryMentions")]
         public double IndustryMentions { get; set; }
 
         /// <summary>
         /// This topic's mentions that week as a percent of the industry's.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("sharePct", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("sharePct")]
         public double SharePct { get; set; }
 
         /// <summary>
         /// The industry's positive share minus its negative share that week, in points from -100 to 100. `null` when not known.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("netSentiment", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("netSentiment")]
         public double? NetSentiment { get; set; }
 
         /// <summary>
         /// The industry's positive share that week, a percent from 0 to 100.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("positivePct", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("positivePct")]
         public double PositivePct { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -5500,40 +5499,40 @@ namespace GHL.NET.V3.SocialListening
         /// <summary>
         /// First day of the week (`YYYY-MM-DD`).
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("from", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("from")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(DateFormatConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(DateFormatConverter))]
         public System.DateTimeOffset From { get; set; }
 
         /// <summary>
         /// Day after the last day of the week (`YYYY-MM-DD`). The week excludes this day.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("to", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("to")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(DateFormatConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(DateFormatConverter))]
         public System.DateTimeOffset To { get; set; }
 
         /// <summary>
         /// Mentions that week.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("mentions", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("mentions")]
         public double Mentions { get; set; }
 
         /// <summary>
         /// Mentions in the 7 days before. `null` when they were not collected.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("previous", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("previous")]
         public double? Previous { get; set; }
 
         /// <summary>
         /// Percent change to one decimal. `null` without a previous week or when it had under 5 mentions.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("changePct", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("changePct")]
         public double? ChangePct { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -5549,75 +5548,75 @@ namespace GHL.NET.V3.SocialListening
         /// <summary>
         /// Number of mentions in the window.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("totalMentions", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("totalMentions")]
         public double TotalMentions { get; set; }
 
         /// <summary>
         /// Share of positive mentions, a whole percent from 0 to 100.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("avgPositive", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("avgPositive")]
         public double AvgPositive { get; set; }
 
         /// <summary>
         /// Share of neutral mentions, a whole percent from 0 to 100.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("avgNeutral", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("avgNeutral")]
         public double AvgNeutral { get; set; }
 
         /// <summary>
         /// Share of negative mentions, a whole percent from 0 to 100.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("avgNegative", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("avgNegative")]
         public double AvgNegative { get; set; }
 
         /// <summary>
         /// Positive share minus negative share, in points from -100 to 100.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("netSentiment", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("netSentiment")]
         public double NetSentiment { get; set; }
 
         /// <summary>
         /// Mentions per platform, busiest first. Platforms with no mentions are left out.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("platformData", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("platformData")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<PlatformMentionsSchema> PlatformData { get; set; } = new System.Collections.ObjectModel.Collection<PlatformMentionsSchema>();
 
         /// <summary>
         /// Latest whole-topic snapshot of the eight emotions. Date and platform filters do not narrow these shares.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("emotions", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("emotions")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<EmotionPointSchema> Emotions { get; set; } = new System.Collections.ObjectModel.Collection<EmotionPointSchema>();
 
         /// <summary>
         /// Yesterday against the day before in UTC, independent of the date range. Unavailable changes are null.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("deltas", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("deltas")]
         [System.ComponentModel.DataAnnotations.Required]
         public OverviewDeltasSchema Deltas { get; set; } = new OverviewDeltasSchema();
 
         /// <summary>
         /// Sentiment split per platform, busiest first. Absent when it is not available for the window.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("platformSentiment", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("platformSentiment")]
         public System.Collections.Generic.ICollection<PlatformSentimentSchema> PlatformSentiment { get; set; }
 
         /// <summary>
         /// The topic's share of its industry's mentions in the latest counted week, plus the industry's sentiment. `null` when the sub-account has no industry or the industry is not counted yet.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("industry", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("industry")]
         public IndustryShareSchema Industry { get; set; }
 
         /// <summary>
         /// The topic's latest week of mentions against the 7 days before it. Ignores the query filters. `null` when the week is not known.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("week", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("week")]
         public WeekChangeSchema Week { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -5633,34 +5632,34 @@ namespace GHL.NET.V3.SocialListening
         /// <summary>
         /// Platform id, a domain or a channel name.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("platform", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("platform")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Platform { get; set; }
 
         /// <summary>
         /// Collection state. `ok` collected, `partial` part of the platform failed, `failed` nothing was collected, `never_ran` no result is recorded yet. A `failed` platform is a gap, not a zero.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("state", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("state")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<PlatformStatusSchemaState>))]
         public PlatformStatusSchemaState State { get; set; }
 
         /// <summary>
         /// When this platform last returned data, as an ISO-8601 UTC timestamp. Absent if it never has.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("lastSuccessAt", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("lastSuccessAt")]
         public System.DateTimeOffset LastSuccessAt { get; set; }
 
         /// <summary>
         /// Why collection did not fully succeed: `auth` access was refused, `rate_limit` too many requests, `upstream_error` the source failed, `not_configured` the platform is not set up. Absent when `ok`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("reason", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("reason")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<PlatformStatusSchemaReason>))]
         public PlatformStatusSchemaReason Reason { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -5676,39 +5675,39 @@ namespace GHL.NET.V3.SocialListening
         /// <summary>
         /// Id of the topic the data belongs to.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("topicId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("topicId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string TopicId { get; set; }
 
         /// <summary>
         /// When the data was last refreshed, as an ISO-8601 UTC timestamp. `null` before the first refresh. It is not the response time.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("dataAsOf", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("dataAsOf")]
         public System.DateTimeOffset? DataAsOf { get; set; }
 
         /// <summary>
         /// Requested filters unavailable for this chart. When nonempty, empty data or zero does not establish that no mentions matched. Use List topic posts for stored examples.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("unsupportedFilters", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("unsupportedFilters")]
         public System.Collections.Generic.ICollection<string> UnsupportedFilters { get; set; }
 
         /// <summary>
         /// Collection health of each platform the topic tracks, including platforms that collected nothing.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("platformStatus", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("platformStatus")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<PlatformStatusSchema> PlatformStatus { get; set; } = new System.Collections.ObjectModel.Collection<PlatformStatusSchema>();
 
         /// <summary>
         /// Last day the numbers cover (`YYYY-MM-DD`). `null` before any data is collected. It can be earlier than `dataAsOf`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("coveredThrough", Required = Newtonsoft.Json.Required.AllowNull)]
-        [Newtonsoft.Json.JsonConverter(typeof(DateFormatConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("coveredThrough")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(DateFormatConverter))]
         public System.DateTimeOffset? CoveredThrough { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -5724,38 +5723,38 @@ namespace GHL.NET.V3.SocialListening
         /// <summary>
         /// Start of the bucket: a `YYYY-MM-DD` day, or an ISO-8601 UTC timestamp when `interval` is `hour`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("day", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("day")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(DateFormatConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(DateFormatConverter))]
         public System.DateTimeOffset Day { get; set; }
 
         /// <summary>
         /// Number of mentions in the bucket.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("mentions", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("mentions")]
         public double Mentions { get; set; }
 
         /// <summary>
         /// Share of positive mentions in the bucket, a whole percent from 0 to 100.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("positive", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("positive")]
         public double Positive { get; set; }
 
         /// <summary>
         /// Share of negative mentions in the bucket, a whole percent from 0 to 100.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("negative", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("negative")]
         public double Negative { get; set; }
 
         /// <summary>
         /// Share of neutral mentions in the bucket, a whole percent from 0 to 100.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("neutral", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("neutral")]
         public double Neutral { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -5771,25 +5770,25 @@ namespace GHL.NET.V3.SocialListening
         /// <summary>
         /// One entry per bucket, oldest first. The name is kept for every `interval`, not only days.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("daily", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("daily")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<TimelinePointSchema> Daily { get; set; } = new System.Collections.ObjectModel.Collection<TimelinePointSchema>();
 
         /// <summary>
         /// Total number of mentions across all buckets.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("total", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("total")]
         public double Total { get; set; }
 
         /// <summary>
         /// Only when `interval` is `hour`: the IANA time zone of the sub-account that the whole days are cut in.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("timeZone", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("timeZone")]
         public string TimeZone { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -5805,25 +5804,25 @@ namespace GHL.NET.V3.SocialListening
         /// <summary>
         /// Id of the topic the data belongs to.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("topicId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("topicId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string TopicId { get; set; }
 
         /// <summary>
         /// When the data was last refreshed, as an ISO-8601 UTC timestamp. `null` before the first refresh. It is not the response time.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("dataAsOf", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("dataAsOf")]
         public System.DateTimeOffset? DataAsOf { get; set; }
 
         /// <summary>
         /// Requested filters unavailable for this chart. When nonempty, empty data or zero does not establish that no mentions matched. Use List topic posts for stored examples.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("unsupportedFilters", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("unsupportedFilters")]
         public System.Collections.Generic.ICollection<string> UnsupportedFilters { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -5839,19 +5838,19 @@ namespace GHL.NET.V3.SocialListening
         /// <summary>
         /// Name of the country or language.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Name { get; set; }
 
         /// <summary>
         /// Share of the posts that could be placed, a whole percent from 0 to 100.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("pct", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("pct")]
         public double Pct { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -5867,20 +5866,20 @@ namespace GHL.NET.V3.SocialListening
         /// <summary>
         /// Gender label for this audience group.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<NamedValueSchemaName>))]
         public NamedValueSchemaName Name { get; set; }
 
         /// <summary>
         /// Share of the posts with a known gender, a whole percent from 0 to 100.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("value", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("value")]
         public double Value { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -5896,27 +5895,27 @@ namespace GHL.NET.V3.SocialListening
         /// <summary>
         /// Countries by share of mentions. Shares that round to 0 are left out.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("countries", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("countries")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<NamedPctSchema> Countries { get; set; } = new System.Collections.ObjectModel.Collection<NamedPctSchema>();
 
         /// <summary>
         /// Languages by share of mentions. Shares that round to 0 are left out.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("languages", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("languages")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<NamedPctSchema> Languages { get; set; } = new System.Collections.ObjectModel.Collection<NamedPctSchema>();
 
         /// <summary>
         /// Gender split of the mentions. Empty when no gender is known.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("genders", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("genders")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<NamedValueSchema> Genders { get; set; } = new System.Collections.ObjectModel.Collection<NamedValueSchema>();
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -5932,79 +5931,79 @@ namespace GHL.NET.V3.SocialListening
         /// <summary>
         /// Stable post id: the post link when there is one, otherwise a platform and position value.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Id { get; set; }
 
         /// <summary>
         /// Platform display name, such as `X` or `Reddit`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("platform", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("platform")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Platform { get; set; }
 
         /// <summary>
         /// The author's handle, or the page name where the platform has no handle.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("author", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("author")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Author { get; set; }
 
         /// <summary>
         /// The author's display name where the platform gives one apart from the handle. `null` otherwise.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("authorName", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("authorName")]
         public string AuthorName { get; set; }
 
         /// <summary>
         /// When the post was published, as an ISO-8601 UTC timestamp.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("date", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("date")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public System.DateTimeOffset Date { get; set; }
 
         /// <summary>
         /// Post text as plain text, with any HTML removed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("text", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("text")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Text { get; set; }
 
         /// <summary>
         /// Sentiment of the post: `positive`, `negative` or `neutral`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("sentiment", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("sentiment")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<PostItemSchemaSentiment>))]
         public PostItemSchemaSentiment Sentiment { get; set; }
 
         /// <summary>
         /// Number of likes. `0` when the platform gives none.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("likes", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("likes")]
         public double Likes { get; set; }
 
         /// <summary>
         /// Number of shares. `0` when the platform gives none.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("shares", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("shares")]
         public double Shares { get; set; }
 
         /// <summary>
         /// Number of comments. `0` when the platform gives none.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("comments", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("comments")]
         public double Comments { get; set; }
 
         /// <summary>
         /// Absolute URL of the post. `null` when it has none.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("link", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("link")]
         public string Link { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -6020,25 +6019,25 @@ namespace GHL.NET.V3.SocialListening
         /// <summary>
         /// The posts on this page.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("posts", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("posts")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<PostItemSchema> Posts { get; set; } = new System.Collections.ObjectModel.Collection<PostItemSchema>();
 
         /// <summary>
         /// Total number of posts that match the filters, across all pages.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("total", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("total")]
         public double Total { get; set; }
 
         /// <summary>
         /// Post counts for all three sentiments across all pages. These counts apply every filter except `sentiment`. With `sentiment=p`, `total` and `meta.count` count only positive posts.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("sentimentCounts", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("sentimentCounts")]
         public SentimentCountsSchema SentimentCounts { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -6054,31 +6053,31 @@ namespace GHL.NET.V3.SocialListening
         /// <summary>
         /// Id of the topic the data belongs to.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("topicId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("topicId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string TopicId { get; set; }
 
         /// <summary>
         /// When the data was last refreshed, as an ISO-8601 UTC timestamp. `null` before the first refresh. It is not the response time.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("dataAsOf", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("dataAsOf")]
         public System.DateTimeOffset? DataAsOf { get; set; }
 
         /// <summary>
         /// Total number of posts that match the filters, across all pages.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("count", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("count")]
         public double Count { get; set; }
 
         /// <summary>
         /// Pass this value back as `pageToken` to get the next page. Absent on the last page.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("nextPageToken", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("nextPageToken")]
         public string NextPageToken { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -6094,20 +6093,20 @@ namespace GHL.NET.V3.SocialListening
         /// <summary>
         /// Start of the bucket: a `YYYY-MM-DD` day, or an ISO-8601 UTC timestamp for finer buckets.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("day", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("day")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(DateFormatConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(DateFormatConverter))]
         public System.DateTimeOffset Day { get; set; }
 
         /// <summary>
         /// Total likes, shares and comments in the bucket, across all platforms.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("engagement", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("engagement")]
         public double Engagement { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -6123,30 +6122,30 @@ namespace GHL.NET.V3.SocialListening
         /// <summary>
         /// Total likes in the window.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("likes", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("likes")]
         public double Likes { get; set; }
 
         /// <summary>
         /// Total shares in the window.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("shares", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("shares")]
         public double Shares { get; set; }
 
         /// <summary>
         /// Total comments in the window.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("comments", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("comments")]
         public double Comments { get; set; }
 
         /// <summary>
         /// Total views in the window.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("reach", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("reach")]
         public double Reach { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -6162,32 +6161,32 @@ namespace GHL.NET.V3.SocialListening
         /// <summary>
         /// Mentions per platform for each bucket. Each row has `day` plus one count per platform display name, such as `X` or `Reddit`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("platformTrends", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("platformTrends")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<System.Collections.Generic.IDictionary<string, string>> PlatformTrends { get; set; } = new System.Collections.ObjectModel.Collection<System.Collections.Generic.IDictionary<string, string>>();
 
         /// <summary>
         /// Engagement for the whole topic per bucket, oldest first. It is not split by platform.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("daily", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("daily")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<EngagementPointSchema> Daily { get; set; } = new System.Collections.ObjectModel.Collection<EngagementPointSchema>();
 
         /// <summary>
         /// Total engagement across all buckets.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("engagementTotal", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("engagementTotal")]
         public double EngagementTotal { get; set; }
 
         /// <summary>
         /// Likes, shares, comments and views summed over the window. Absent when not available.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("totals", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("totals")]
         public EngagementTotalsSchema Totals { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -6203,32 +6202,32 @@ namespace GHL.NET.V3.SocialListening
         /// <summary>
         /// The trending term.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Name { get; set; }
 
         /// <summary>
         /// Number of mentions that use the term in the window.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("mentions", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("mentions")]
         public double Mentions { get; set; }
 
         /// <summary>
         /// Change against the period before, a signed whole percent such as `+42%`. Empty when there is no change to show or the term is new.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("change", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("change")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Change { get; set; }
 
         /// <summary>
         /// True when the term did not appear in the period before.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("isNew", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("isNew")]
         public bool IsNew { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -6244,32 +6243,32 @@ namespace GHL.NET.V3.SocialListening
         /// <summary>
         /// The hashtag, as written in the posts.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("tag", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("tag")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Tag { get; set; }
 
         /// <summary>
         /// Number of posts that use the hashtag in the window.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("count", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("count")]
         public double Count { get; set; }
 
         /// <summary>
         /// Change against the period before, a signed whole percent such as `-8%`. Empty when there is no change to show or the tag is new.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("change", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("change")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Change { get; set; }
 
         /// <summary>
         /// True when the tag did not appear in the period before.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("isNew", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("isNew")]
         public bool IsNew { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -6285,20 +6284,20 @@ namespace GHL.NET.V3.SocialListening
         /// <summary>
         /// Terms that are trending in the topic.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("trendingTopics", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("trendingTopics")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<TrendingTopicSchema> TrendingTopics { get; set; } = new System.Collections.ObjectModel.Collection<TrendingTopicSchema>();
 
         /// <summary>
         /// Hashtags that are trending in the topic.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("trendingHashtags", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("trendingHashtags")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<TrendingHashtagSchema> TrendingHashtags { get; set; } = new System.Collections.ObjectModel.Collection<TrendingHashtagSchema>();
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -6314,102 +6313,103 @@ namespace GHL.NET.V3.SocialListening
         /// <summary>
         /// Alert id
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Id { get; set; }
 
         /// <summary>
         /// Topic the alert belongs to
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("topicId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("topicId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string TopicId { get; set; }
 
         /// <summary>
         /// Alert display name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Name { get; set; }
 
         /// <summary>
         /// Watched metrics
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("metrics", Required = Newtonsoft.Json.Required.Always, ItemConverterType = typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("metrics")]
+        // TODO(system.text.json): Add ItemConverterType with enum converter when supported
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<Metrics> Metrics { get; set; } = new System.Collections.ObjectModel.Collection<Metrics>();
 
         /// <summary>
         /// Spike sensitivity
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("sensitivity", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("sensitivity")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<AlertResponseDTOSensitivity>))]
         public AlertResponseDTOSensitivity Sensitivity { get; set; }
 
         /// <summary>
         /// Delivery cadence
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("cadence", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("cadence")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<AlertResponseDTOCadence>))]
         public AlertResponseDTOCadence Cadence { get; set; }
 
         /// <summary>
         /// Recipient email addresses
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("recipients", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("recipients")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<string> Recipients { get; set; } = new System.Collections.ObjectModel.Collection<string>();
 
         /// <summary>
         /// Email skin
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("templateKey", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("templateKey")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<AlertResponseDTOTemplateKey>))]
         public AlertResponseDTOTemplateKey TemplateKey { get; set; }
 
         /// <summary>
         /// Email-Builder template id (custom skin only)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("templateId", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("templateId")]
         public string TemplateId { get; set; }
 
         /// <summary>
         /// Whether delivery is paused
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("paused", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("paused")]
         public bool Paused { get; set; }
 
         /// <summary>
         /// IANA timezone the 9:00 AM send is evaluated in
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("timezone", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("timezone")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Timezone { get; set; }
 
         /// <summary>
         /// Local hour digests send at
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("sendHourLocal", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("sendHourLocal")]
         public double SendHourLocal { get; set; }
 
         /// <summary>
         /// Creation time (ISO-8601)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("createdAt", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("createdAt")]
         public System.DateTimeOffset CreatedAt { get; set; }
 
         /// <summary>
         /// Last update time (ISO-8601)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("updatedAt", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("updatedAt")]
         public System.DateTimeOffset UpdatedAt { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -6425,7 +6425,7 @@ namespace GHL.NET.V3.SocialListening
         /// <summary>
         /// Name of the alert. Use a unique name within this topic.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         [System.ComponentModel.DataAnnotations.Required]
         [System.ComponentModel.DataAnnotations.StringLength(60, MinimumLength = 1)]
         public string Name { get; set; }
@@ -6433,7 +6433,8 @@ namespace GHL.NET.V3.SocialListening
         /// <summary>
         /// What to watch. The email reports a metric when it moves more than the `sensitivity` threshold.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("metrics", Required = Newtonsoft.Json.Required.Always, ItemConverterType = typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("metrics")]
+        // TODO(system.text.json): Add ItemConverterType with enum converter when supported
         [System.ComponentModel.DataAnnotations.Required]
         [System.ComponentModel.DataAnnotations.MinLength(1)]
         public System.Collections.Generic.ICollection<Metrics2> Metrics { get; set; } = new System.Collections.ObjectModel.Collection<Metrics2>();
@@ -6441,23 +6442,23 @@ namespace GHL.NET.V3.SocialListening
         /// <summary>
         /// How big a change counts: `low` ±35%, `medium` ±25%, `high` ±10%, against the recent baseline.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("sensitivity", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("sensitivity")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<CreateAlertDTOSensitivity>))]
         public CreateAlertDTOSensitivity Sensitivity { get; set; }
 
         /// <summary>
         /// `daily` emails every morning at 9:00 AM; `weekly` emails on Mondays at 9:00 AM, in the sub-account time zone.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("cadence", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("cadence")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<CreateAlertDTOCadence>))]
         public CreateAlertDTOCadence Cadence { get; set; }
 
         /// <summary>
         /// Email addresses that get the alert. Duplicates are removed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("recipients", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("recipients")]
         [System.ComponentModel.DataAnnotations.Required]
         [System.ComponentModel.DataAnnotations.MinLength(1)]
         [System.ComponentModel.DataAnnotations.MaxLength(50)]
@@ -6466,20 +6467,20 @@ namespace GHL.NET.V3.SocialListening
         /// <summary>
         /// Email design: `default`, `news` or `min`, or `custom` for one of the sub-account's Email Builder templates. Send `templateId` with `custom`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("templateKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("templateKey")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<CreateAlertDTOTemplateKey>))]
         public CreateAlertDTOTemplateKey TemplateKey { get; set; } = GHL.NET.V3.SocialListening.CreateAlertDTOTemplateKey.Default;
 
         /// <summary>
         /// ID of the Email Builder template to use when `templateKey` is `custom`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("templateId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("templateId")]
         [System.ComponentModel.DataAnnotations.StringLength(100)]
         public string TemplateId { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -6495,12 +6496,12 @@ namespace GHL.NET.V3.SocialListening
         /// <summary>
         /// When any alert of the topic last changed, as an ISO-8601 UTC timestamp. `null` when there are none.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("dataAsOf", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("dataAsOf")]
         public System.DateTimeOffset? DataAsOf { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -6516,35 +6517,36 @@ namespace GHL.NET.V3.SocialListening
         /// <summary>
         /// New name of the alert. Use a unique name within this topic.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         [System.ComponentModel.DataAnnotations.StringLength(60, MinimumLength = 1)]
         public string Name { get; set; }
 
         /// <summary>
         /// What to watch. The email reports a metric when it moves more than the `sensitivity` threshold. Replaces the current list.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("metrics", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore, ItemConverterType = typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("metrics")]
+        // TODO(system.text.json): Add ItemConverterType with enum converter when supported
         [System.ComponentModel.DataAnnotations.MinLength(1)]
         public System.Collections.Generic.ICollection<Metrics3> Metrics { get; set; }
 
         /// <summary>
         /// How big a change counts: `low` ±35%, `medium` ±25%, `high` ±10%, against the recent baseline.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("sensitivity", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("sensitivity")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<UpdateAlertDTOSensitivity>))]
         public UpdateAlertDTOSensitivity Sensitivity { get; set; }
 
         /// <summary>
         /// `daily` emails every morning at 9:00 AM; `weekly` emails on Mondays at 9:00 AM, in the sub-account time zone.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("cadence", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("cadence")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<UpdateAlertDTOCadence>))]
         public UpdateAlertDTOCadence Cadence { get; set; }
 
         /// <summary>
         /// Email addresses that get the alert; replaces the current list.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("recipients", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("recipients")]
         [System.ComponentModel.DataAnnotations.MinLength(1)]
         [System.ComponentModel.DataAnnotations.MaxLength(50)]
         public System.Collections.Generic.ICollection<string> Recipients { get; set; }
@@ -6552,26 +6554,26 @@ namespace GHL.NET.V3.SocialListening
         /// <summary>
         /// Email design: `default`, `news` or `min`, or `custom` for one of the sub-account's Email Builder templates.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("templateKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("templateKey")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<UpdateAlertDTOTemplateKey>))]
         public UpdateAlertDTOTemplateKey TemplateKey { get; set; }
 
         /// <summary>
         /// ID of the Email Builder template to use when `templateKey` is `custom`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("templateId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("templateId")]
         [System.ComponentModel.DataAnnotations.StringLength(100)]
         public string TemplateId { get; set; }
 
         /// <summary>
         /// `true` stops the emails and keeps the alert; `false` starts them again.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("paused", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("paused")]
         public bool Paused { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -6587,12 +6589,12 @@ namespace GHL.NET.V3.SocialListening
         /// <summary>
         /// Topic email alerts that are not paused, across the sub-account's listening topics
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("activeCount", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("activeCount")]
         public double ActiveCount { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -6608,25 +6610,25 @@ namespace GHL.NET.V3.SocialListening
         /// <summary>
         /// User ID of the recipient, a user of the sub-account
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("userId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("userId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string UserId { get; set; }
 
         /// <summary>
         /// The recipient opted out with the link in the email and gets no digest; only that user can opt back in, from the Social Listening settings in the web app
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("unsubscribed", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("unsubscribed")]
         public bool Unsubscribed { get; set; }
 
         /// <summary>
         /// This recipient is the user the token belongs to. Only a user-level token can match; with a sub-account token or a Private Integration Token it is false for every recipient
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("isYou", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("isYou")]
         public bool IsYou { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -6642,65 +6644,65 @@ namespace GHL.NET.V3.SocialListening
         /// <summary>
         /// Whether the Weekly Digest email is on
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("enabled", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("enabled")]
         public bool Enabled { get; set; }
 
         /// <summary>
         /// Whether the sub-account can have a Weekly Digest; when false, `ineligibleReason` says why
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("eligible", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("eligible")]
         public bool Eligible { get; set; }
 
         /// <summary>
         /// Why the sub-account cannot have a Weekly Digest. `not-available`: Social Listening is not enabled for the sub-account. `not-eligible`: the sub-account has never run a Social Listening search and has no listening topic. `no-industry`: the sub-account has no confirmed industry for Social Listening to report on. `null` exactly when `eligible` is true.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("ineligibleReason", Required = Newtonsoft.Json.Required.AllowNull)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("ineligibleReason")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<WeeklyDigestSettingsResponseDTOIneligibleReason>))]
         public WeeklyDigestSettingsResponseDTOIneligibleReason? IneligibleReason { get; set; }
 
         /// <summary>
         /// Email template the digest uses
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("templateKey", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("templateKey")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<WeeklyDigestSettingsResponseDTOTemplateKey>))]
         public WeeklyDigestSettingsResponseDTOTemplateKey TemplateKey { get; set; }
 
         /// <summary>
         /// Who receives the digest, in saved order; empty before the settings are first saved
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("recipients", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("recipients")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<DigestRecipientStatusSchema> Recipients { get; set; } = new System.Collections.ObjectModel.Collection<DigestRecipientStatusSchema>();
 
         /// <summary>
         /// The Monday (`YYYY-MM-DD`, in the sub-account time zone) the next digest goes out, from 09:00 local time. `null` when the digest is off, the sub-account cannot have one, or Weekly Digest sending is switched off.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("nextSendDate", Required = Newtonsoft.Json.Required.AllowNull)]
-        [Newtonsoft.Json.JsonConverter(typeof(DateFormatConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("nextSendDate")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(DateFormatConverter))]
         public System.DateTimeOffset? NextSendDate { get; set; }
 
         /// <summary>
         /// IANA time zone the send schedule runs in, the sub-account time zone; `null` before the first save
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("timezone", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("timezone")]
         public string Timezone { get; set; }
 
         /// <summary>
         /// When the digest last went to any recipient (ISO-8601); `null` before the first send
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("lastSentAt", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("lastSentAt")]
         public System.DateTimeOffset? LastSentAt { get; set; }
 
         /// <summary>
         /// The user making the request is an admin of the sub-account or its agency, who may change these settings in the web app. Always false for public API tokens, which carry no user role
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("canEdit", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("canEdit")]
         public bool CanEdit { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -6716,20 +6718,20 @@ namespace GHL.NET.V3.SocialListening
         /// <summary>
         /// Topic email alerts summary
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("alerts", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("alerts")]
         [System.ComponentModel.DataAnnotations.Required]
         public AlertsSummarySchema Alerts { get; set; } = new AlertsSummarySchema();
 
         /// <summary>
         /// Weekly Digest email settings
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("weeklyDigest", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("weeklyDigest")]
         [System.ComponentModel.DataAnnotations.Required]
         public WeeklyDigestSettingsResponseDTO WeeklyDigest { get; set; } = new WeeklyDigestSettingsResponseDTO();
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -6745,12 +6747,12 @@ namespace GHL.NET.V3.SocialListening
         /// <summary>
         /// When the Weekly Digest settings were last saved, as an ISO-8601 UTC timestamp. `null` before the first save.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("dataAsOf", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("dataAsOf")]
         public System.DateTimeOffset? DataAsOf { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -7615,7 +7617,7 @@ namespace GHL.NET.V3.SocialListening
         /// <summary>
         /// The response payload.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("results", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("results")]
         [System.ComponentModel.DataAnnotations.Required]
         public Results Results { get; set; } = new Results();
 
@@ -7628,7 +7630,7 @@ namespace GHL.NET.V3.SocialListening
         /// <summary>
         /// The response payload: `data` plus `meta`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("results", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("results")]
         [System.ComponentModel.DataAnnotations.Required]
         public Results2 Results { get; set; } = new Results2();
 
@@ -7641,7 +7643,7 @@ namespace GHL.NET.V3.SocialListening
         /// <summary>
         /// The response payload.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("results", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("results")]
         [System.ComponentModel.DataAnnotations.Required]
         public Results3 Results { get; set; } = new Results3();
 
@@ -7654,7 +7656,7 @@ namespace GHL.NET.V3.SocialListening
         /// <summary>
         /// The response payload.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("results", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("results")]
         [System.ComponentModel.DataAnnotations.Required]
         public Results4 Results { get; set; } = new Results4();
 
@@ -7667,7 +7669,7 @@ namespace GHL.NET.V3.SocialListening
         /// <summary>
         /// The response payload.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("results", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("results")]
         [System.ComponentModel.DataAnnotations.Required]
         public Results5 Results { get; set; } = new Results5();
 
@@ -7680,7 +7682,7 @@ namespace GHL.NET.V3.SocialListening
         /// <summary>
         /// The response payload.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("results", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("results")]
         [System.ComponentModel.DataAnnotations.Required]
         public Results6 Results { get; set; } = new Results6();
 
@@ -7693,7 +7695,7 @@ namespace GHL.NET.V3.SocialListening
         /// <summary>
         /// The response payload.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("results", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("results")]
         [System.ComponentModel.DataAnnotations.Required]
         public Results7 Results { get; set; } = new Results7();
 
@@ -7706,7 +7708,7 @@ namespace GHL.NET.V3.SocialListening
         /// <summary>
         /// The response payload.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("results", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("results")]
         [System.ComponentModel.DataAnnotations.Required]
         public Results8 Results { get; set; } = new Results8();
 
@@ -7719,7 +7721,7 @@ namespace GHL.NET.V3.SocialListening
         /// <summary>
         /// The response payload: `data` plus `meta`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("results", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("results")]
         [System.ComponentModel.DataAnnotations.Required]
         public Results9 Results { get; set; } = new Results9();
 
@@ -7732,7 +7734,7 @@ namespace GHL.NET.V3.SocialListening
         /// <summary>
         /// The response payload: `data` plus `meta`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("results", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("results")]
         [System.ComponentModel.DataAnnotations.Required]
         public Results10 Results { get; set; } = new Results10();
 
@@ -7745,7 +7747,7 @@ namespace GHL.NET.V3.SocialListening
         /// <summary>
         /// The response payload: `data` plus `meta`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("results", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("results")]
         [System.ComponentModel.DataAnnotations.Required]
         public Results11 Results { get; set; } = new Results11();
 
@@ -7758,7 +7760,7 @@ namespace GHL.NET.V3.SocialListening
         /// <summary>
         /// The response payload: `data` plus `meta`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("results", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("results")]
         [System.ComponentModel.DataAnnotations.Required]
         public Results12 Results { get; set; } = new Results12();
 
@@ -7771,7 +7773,7 @@ namespace GHL.NET.V3.SocialListening
         /// <summary>
         /// The response payload: `data` plus `meta`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("results", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("results")]
         [System.ComponentModel.DataAnnotations.Required]
         public Results13 Results { get; set; } = new Results13();
 
@@ -7784,7 +7786,7 @@ namespace GHL.NET.V3.SocialListening
         /// <summary>
         /// The response payload: `data` plus `meta`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("results", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("results")]
         [System.ComponentModel.DataAnnotations.Required]
         public Results14 Results { get; set; } = new Results14();
 
@@ -7797,7 +7799,7 @@ namespace GHL.NET.V3.SocialListening
         /// <summary>
         /// The response payload.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("results", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("results")]
         [System.ComponentModel.DataAnnotations.Required]
         public Results15 Results { get; set; } = new Results15();
 
@@ -7810,7 +7812,7 @@ namespace GHL.NET.V3.SocialListening
         /// <summary>
         /// The response payload: `data` plus `meta`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("results", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("results")]
         [System.ComponentModel.DataAnnotations.Required]
         public Results16 Results { get; set; } = new Results16();
 
@@ -7823,7 +7825,7 @@ namespace GHL.NET.V3.SocialListening
         /// <summary>
         /// The response payload.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("results", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("results")]
         [System.ComponentModel.DataAnnotations.Required]
         public Results17 Results { get; set; } = new Results17();
 
@@ -7836,7 +7838,7 @@ namespace GHL.NET.V3.SocialListening
         /// <summary>
         /// The response payload.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("results", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("results")]
         [System.ComponentModel.DataAnnotations.Required]
         public Results18 Results { get; set; } = new Results18();
 
@@ -7849,7 +7851,7 @@ namespace GHL.NET.V3.SocialListening
         /// <summary>
         /// The response payload: `data` plus `meta`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("results", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("results")]
         [System.ComponentModel.DataAnnotations.Required]
         public Results19 Results { get; set; } = new Results19();
 
@@ -8408,13 +8410,13 @@ namespace GHL.NET.V3.SocialListening
         /// <summary>
         /// The requested resource.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("data", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("data")]
         [System.ComponentModel.DataAnnotations.Required]
         public TopicDetailResponseDTO Data { get; set; } = new TopicDetailResponseDTO();
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -8430,19 +8432,19 @@ namespace GHL.NET.V3.SocialListening
         /// <summary>
         /// The requested records.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("data", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("data")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<TopicResponseDTO> Data { get; set; } = new System.Collections.ObjectModel.Collection<TopicResponseDTO>();
 
         /// <summary>
         /// Details about this response.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("meta", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("meta")]
         public TopicListMetaSchema Meta { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -8458,13 +8460,13 @@ namespace GHL.NET.V3.SocialListening
         /// <summary>
         /// The requested resource.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("data", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("data")]
         [System.ComponentModel.DataAnnotations.Required]
         public TopicDetailResponseDTO Data { get; set; } = new TopicDetailResponseDTO();
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -8480,13 +8482,13 @@ namespace GHL.NET.V3.SocialListening
         /// <summary>
         /// The requested resource.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("data", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("data")]
         [System.ComponentModel.DataAnnotations.Required]
         public TopicDetailResponseDTO Data { get; set; } = new TopicDetailResponseDTO();
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -8502,13 +8504,13 @@ namespace GHL.NET.V3.SocialListening
         /// <summary>
         /// The requested resource.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("data", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("data")]
         [System.ComponentModel.DataAnnotations.Required]
         public DeletedResponseDTO Data { get; set; } = new DeletedResponseDTO();
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -8524,13 +8526,13 @@ namespace GHL.NET.V3.SocialListening
         /// <summary>
         /// The requested resource.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("data", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("data")]
         [System.ComponentModel.DataAnnotations.Required]
         public TopicStatusResponseDTO Data { get; set; } = new TopicStatusResponseDTO();
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -8546,13 +8548,13 @@ namespace GHL.NET.V3.SocialListening
         /// <summary>
         /// The requested resource.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("data", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("data")]
         [System.ComponentModel.DataAnnotations.Required]
         public TopicDetailResponseDTO Data { get; set; } = new TopicDetailResponseDTO();
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -8568,13 +8570,13 @@ namespace GHL.NET.V3.SocialListening
         /// <summary>
         /// The requested resource.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("data", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("data")]
         [System.ComponentModel.DataAnnotations.Required]
         public TopicDetailResponseDTO Data { get; set; } = new TopicDetailResponseDTO();
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -8590,19 +8592,19 @@ namespace GHL.NET.V3.SocialListening
         /// <summary>
         /// The requested resource.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("data", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("data")]
         [System.ComponentModel.DataAnnotations.Required]
         public OverviewResponseDTO Data { get; set; } = new OverviewResponseDTO();
 
         /// <summary>
         /// Details about this response.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("meta", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("meta")]
         public OverviewMetaSchema Meta { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -8618,19 +8620,19 @@ namespace GHL.NET.V3.SocialListening
         /// <summary>
         /// The requested resource.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("data", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("data")]
         [System.ComponentModel.DataAnnotations.Required]
         public TimelineResponseDTO Data { get; set; } = new TimelineResponseDTO();
 
         /// <summary>
         /// Details about this response.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("meta", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("meta")]
         public AnalyticsMetaSchema Meta { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -8646,19 +8648,19 @@ namespace GHL.NET.V3.SocialListening
         /// <summary>
         /// The requested resource.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("data", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("data")]
         [System.ComponentModel.DataAnnotations.Required]
         public DemographicsResponseDTO Data { get; set; } = new DemographicsResponseDTO();
 
         /// <summary>
         /// Details about this response.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("meta", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("meta")]
         public AnalyticsMetaSchema Meta { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -8674,19 +8676,19 @@ namespace GHL.NET.V3.SocialListening
         /// <summary>
         /// The requested resource.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("data", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("data")]
         [System.ComponentModel.DataAnnotations.Required]
         public PostsResponseDTO Data { get; set; } = new PostsResponseDTO();
 
         /// <summary>
         /// Details about this response.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("meta", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("meta")]
         public PostFeedMetaSchema Meta { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -8702,19 +8704,19 @@ namespace GHL.NET.V3.SocialListening
         /// <summary>
         /// The requested resource.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("data", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("data")]
         [System.ComponentModel.DataAnnotations.Required]
         public EngagementResponseDTO Data { get; set; } = new EngagementResponseDTO();
 
         /// <summary>
         /// Details about this response.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("meta", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("meta")]
         public AnalyticsMetaSchema Meta { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -8730,19 +8732,19 @@ namespace GHL.NET.V3.SocialListening
         /// <summary>
         /// The requested resource.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("data", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("data")]
         [System.ComponentModel.DataAnnotations.Required]
         public TrendingResponseDTO Data { get; set; } = new TrendingResponseDTO();
 
         /// <summary>
         /// Details about this response.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("meta", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("meta")]
         public AnalyticsMetaSchema Meta { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -8758,13 +8760,13 @@ namespace GHL.NET.V3.SocialListening
         /// <summary>
         /// The requested resource.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("data", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("data")]
         [System.ComponentModel.DataAnnotations.Required]
         public AlertResponseDTO Data { get; set; } = new AlertResponseDTO();
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -8780,19 +8782,19 @@ namespace GHL.NET.V3.SocialListening
         /// <summary>
         /// The requested records.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("data", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("data")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<AlertResponseDTO> Data { get; set; } = new System.Collections.ObjectModel.Collection<AlertResponseDTO>();
 
         /// <summary>
         /// Details about this response.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("meta", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("meta")]
         public AlertListMetaSchema Meta { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -8808,13 +8810,13 @@ namespace GHL.NET.V3.SocialListening
         /// <summary>
         /// The requested resource.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("data", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("data")]
         [System.ComponentModel.DataAnnotations.Required]
         public AlertResponseDTO Data { get; set; } = new AlertResponseDTO();
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -8830,13 +8832,13 @@ namespace GHL.NET.V3.SocialListening
         /// <summary>
         /// The requested resource.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("data", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("data")]
         [System.ComponentModel.DataAnnotations.Required]
         public DeletedResponseDTO Data { get; set; } = new DeletedResponseDTO();
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -8852,19 +8854,19 @@ namespace GHL.NET.V3.SocialListening
         /// <summary>
         /// The requested resource.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("data", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("data")]
         [System.ComponentModel.DataAnnotations.Required]
         public NotificationSettingsResponseDTO Data { get; set; } = new NotificationSettingsResponseDTO();
 
         /// <summary>
         /// Details about this response.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("meta", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("meta")]
         public NotificationSettingsMetaSchema Meta { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -8874,11 +8876,22 @@ namespace GHL.NET.V3.SocialListening
     }
 
     [System.CodeDom.Compiler.GeneratedCode("NJsonSchema", "14.8.0.0 (NJsonSchema v11.6.2.0 (Newtonsoft.Json v13.0.0.0))")]
-    internal class DateFormatConverter : Newtonsoft.Json.Converters.IsoDateTimeConverter
+    internal class DateFormatConverter : System.Text.Json.Serialization.JsonConverter<System.DateTimeOffset>
     {
-        public DateFormatConverter()
+        public override System.DateTimeOffset Read(ref System.Text.Json.Utf8JsonReader reader, System.Type typeToConvert, System.Text.Json.JsonSerializerOptions options)
         {
-            DateTimeFormat = "yyyy-MM-dd";
+            var dateTime = reader.GetString();
+            if (dateTime == null)
+            {
+                throw new System.Text.Json.JsonException("Unexpected JsonTokenType.Null");
+            }
+
+            return System.DateTimeOffset.Parse(dateTime);
+        }
+
+        public override void Write(System.Text.Json.Utf8JsonWriter writer, System.DateTimeOffset value, System.Text.Json.JsonSerializerOptions options)
+        {
+            writer.WriteStringValue(value.ToString("yyyy-MM-dd"));
         }
     }
 

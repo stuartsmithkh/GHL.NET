@@ -9,7 +9,7 @@
 		<LangVersion>latest</LangVersion>
 		<RootNamespace>GHL.NET</RootNamespace>
 		<PackageId>GHL.NET</PackageId>
-		<Version>1.0.0</Version>
+		<Version>2.0.0</Version>
 		<Authors>stuartsmithkh</Authors>
 		<Description>C# client for the GoHighLevel (HighLevel) API v2/v3/v4, generated with NSwag from the official highlevel-api-docs OpenAPI specs.</Description>
 		<PackageLicenseExpression>MIT</PackageLicenseExpression>
@@ -46,9 +46,10 @@
 		<_GenerationSentinel>$(HighlevelClientOutputDir)\.generation-complete</_GenerationSentinel>
 	</PropertyGroup>
 
-	<!-- Generated clients use Newtonsoft.Json attributes and serialization. -->
+	<!-- Generated clients use System.Text.Json (experimental NSwag JsonLibrary).
+	     netstandard2.0 needs the package; net11 has it built in. -->
 	<ItemGroup>
-		<PackageReference Include="Newtonsoft.Json" Version="13.0.4" />
+		<PackageReference Include="System.Text.Json" Version="8.0.5" Condition=" '$(TargetFramework)' == 'netstandard2.0' " />
 		<!-- NSwag 14 emits [Required] from System.ComponentModel.DataAnnotations,
 		     which netstandard2.0 lacks; this shim package supplies it. -->
 		<PackageReference Include="System.ComponentModel.Annotations" Version="5.0.0" Condition=" '$(TargetFramework)' == 'netstandard2.0' " />

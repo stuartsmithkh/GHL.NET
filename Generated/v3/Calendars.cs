@@ -1602,8 +1602,8 @@ namespace GHL.NET.V3.Calendars
         #pragma warning restore 8618
 
         private System.Net.Http.HttpClient _httpClient;
-        private static System.Lazy<Newtonsoft.Json.JsonSerializerSettings> _settings = new System.Lazy<Newtonsoft.Json.JsonSerializerSettings>(CreateSerializerSettings, true);
-        private Newtonsoft.Json.JsonSerializerSettings _instanceSettings;
+        private static System.Lazy<System.Text.Json.JsonSerializerOptions> _settings = new System.Lazy<System.Text.Json.JsonSerializerOptions>(CreateSerializerSettings, true);
+        private System.Text.Json.JsonSerializerOptions _instanceSettings;
 
     #pragma warning disable CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider declaring as nullable.
         public CalendarsClient(System.Net.Http.HttpClient httpClient)
@@ -1614,9 +1614,9 @@ namespace GHL.NET.V3.Calendars
             Initialize();
         }
 
-        private static Newtonsoft.Json.JsonSerializerSettings CreateSerializerSettings()
+        private static System.Text.Json.JsonSerializerOptions CreateSerializerSettings()
         {
-            var settings = new Newtonsoft.Json.JsonSerializerSettings();
+            var settings = new System.Text.Json.JsonSerializerOptions();
             UpdateJsonSerializerSettings(settings);
             return settings;
         }
@@ -1632,9 +1632,9 @@ namespace GHL.NET.V3.Calendars
             }
         }
 
-        protected Newtonsoft.Json.JsonSerializerSettings JsonSerializerSettings { get { return _instanceSettings ?? _settings.Value; } }
+        protected System.Text.Json.JsonSerializerOptions JsonSerializerSettings { get { return _instanceSettings ?? _settings.Value; } }
 
-        static partial void UpdateJsonSerializerSettings(Newtonsoft.Json.JsonSerializerSettings settings);
+        static partial void UpdateJsonSerializerSettings(System.Text.Json.JsonSerializerOptions settings);
 
         partial void Initialize();
 
@@ -1805,8 +1805,8 @@ namespace GHL.NET.V3.Calendars
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("POST");
@@ -1928,8 +1928,8 @@ namespace GHL.NET.V3.Calendars
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("POST");
@@ -2184,8 +2184,8 @@ namespace GHL.NET.V3.Calendars
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("PUT");
@@ -2313,8 +2313,8 @@ namespace GHL.NET.V3.Calendars
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("PUT");
@@ -2590,8 +2590,8 @@ namespace GHL.NET.V3.Calendars
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("POST");
@@ -2854,8 +2854,8 @@ namespace GHL.NET.V3.Calendars
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("PUT");
@@ -3246,8 +3246,8 @@ namespace GHL.NET.V3.Calendars
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("POST");
@@ -3496,8 +3496,8 @@ namespace GHL.NET.V3.Calendars
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("PUT");
@@ -3866,8 +3866,8 @@ namespace GHL.NET.V3.Calendars
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("POST");
@@ -4116,8 +4116,8 @@ namespace GHL.NET.V3.Calendars
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("PUT");
@@ -4362,8 +4362,8 @@ namespace GHL.NET.V3.Calendars
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("POST");
@@ -4490,8 +4490,8 @@ namespace GHL.NET.V3.Calendars
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("PUT");
@@ -5044,8 +5044,8 @@ namespace GHL.NET.V3.Calendars
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("POST");
@@ -5172,8 +5172,8 @@ namespace GHL.NET.V3.Calendars
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("PUT");
@@ -5462,8 +5462,8 @@ namespace GHL.NET.V3.Calendars
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("PUT");
@@ -5835,8 +5835,8 @@ namespace GHL.NET.V3.Calendars
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("DELETE");
@@ -6107,8 +6107,8 @@ namespace GHL.NET.V3.Calendars
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("POST");
@@ -6237,8 +6237,8 @@ namespace GHL.NET.V3.Calendars
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("PUT");
@@ -6628,8 +6628,8 @@ namespace GHL.NET.V3.Calendars
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("PUT");
@@ -7036,8 +7036,8 @@ namespace GHL.NET.V3.Calendars
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("POST");
@@ -7314,8 +7314,8 @@ namespace GHL.NET.V3.Calendars
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("POST");
@@ -7578,8 +7578,8 @@ namespace GHL.NET.V3.Calendars
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("PUT");
@@ -8114,8 +8114,8 @@ namespace GHL.NET.V3.Calendars
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("PUT");
@@ -8382,8 +8382,8 @@ namespace GHL.NET.V3.Calendars
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("POST");
@@ -8799,8 +8799,8 @@ namespace GHL.NET.V3.Calendars
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("POST");
@@ -9072,8 +9072,8 @@ namespace GHL.NET.V3.Calendars
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("PUT");
@@ -9348,8 +9348,8 @@ namespace GHL.NET.V3.Calendars
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("POST");
@@ -9479,10 +9479,10 @@ namespace GHL.NET.V3.Calendars
                 var responseText = await ReadAsStringAsync(response.Content, cancellationToken).ConfigureAwait(false);
                 try
                 {
-                    var typedBody = Newtonsoft.Json.JsonConvert.DeserializeObject<T>(responseText, JsonSerializerSettings);
+                    var typedBody = System.Text.Json.JsonSerializer.Deserialize<T>(responseText, JsonSerializerSettings);
                     return new ObjectResponseResult<T>(typedBody, responseText);
                 }
-                catch (Newtonsoft.Json.JsonException exception)
+                catch (System.Text.Json.JsonException exception)
                 {
                     var message = "Could not deserialize the response body string as " + typeof(T).FullName + ".";
                     throw new ApiException(message, (int)response.StatusCode, responseText, headers, exception);
@@ -9493,15 +9493,12 @@ namespace GHL.NET.V3.Calendars
                 try
                 {
                     using (var responseStream = await ReadAsStreamAsync(response.Content, cancellationToken).ConfigureAwait(false))
-                    using (var streamReader = new System.IO.StreamReader(responseStream))
-                    using (var jsonTextReader = new Newtonsoft.Json.JsonTextReader(streamReader))
                     {
-                        var serializer = Newtonsoft.Json.JsonSerializer.Create(JsonSerializerSettings);
-                        var typedBody = serializer.Deserialize<T>(jsonTextReader);
+                        var typedBody = await System.Text.Json.JsonSerializer.DeserializeAsync<T>(responseStream, JsonSerializerSettings, cancellationToken).ConfigureAwait(false);
                         return new ObjectResponseResult<T>(typedBody, string.Empty);
                     }
                 }
-                catch (Newtonsoft.Json.JsonException exception)
+                catch (System.Text.Json.JsonException exception)
                 {
                     var message = "Could not deserialize the response body stream as " + typeof(T).FullName + ".";
                     throw new ApiException(message, (int)response.StatusCode, string.Empty, headers, exception);
@@ -9571,46 +9568,46 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// Location ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string LocationId { get; set; }
 
         /// <summary>
         /// Group name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Name { get; set; }
 
         /// <summary>
         /// Group description. Required: send an empty string for none.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("description", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("description")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Description { get; set; }
 
         /// <summary>
         /// The group's booking link slug: lowercase letters, numbers and hyphens. Slugs are unique across all sub-accounts: a taken slug returns 400 "Group slug is already taken", so check it with Validate group slug first.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("slug", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("slug")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Slug { get; set; }
 
         /// <summary>
         /// Whether the group is active. To enable or disable a group later, use Disable Group.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("isActive", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("isActive")]
         public bool IsActive { get; set; }
 
         /// <summary>
         /// Group ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         public string Id { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -9626,12 +9623,12 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// List of calendar groups
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("groups", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("groups")]
         public System.Collections.Generic.ICollection<GroupDTO> Groups { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -9647,20 +9644,20 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// Location Id
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string LocationId { get; set; }
 
         /// <summary>
         /// The group slug to check: lowercase letters, numbers and hyphens. Slugs are unique across all sub-accounts.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("slug", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("slug")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Slug { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -9676,12 +9673,12 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// Whether the slug is free to use for a group
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("available", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("available")]
         public bool Available { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -9697,40 +9694,40 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// Location ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string LocationId { get; set; }
 
         /// <summary>
         /// Group name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Name { get; set; }
 
         /// <summary>
         /// Group description. Required: send an empty string for none.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("description", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("description")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Description { get; set; }
 
         /// <summary>
         /// The group's booking link slug: lowercase letters, numbers and hyphens. Slugs are unique across all sub-accounts: a taken slug returns 400 "Group slug is already taken", so check it with Validate group slug first.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("slug", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("slug")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Slug { get; set; }
 
         /// <summary>
         /// Whether the group is active. To enable or disable a group later, use Disable Group.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("isActive", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("isActive")]
         public bool IsActive { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -9746,12 +9743,12 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// The created group object
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("group", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("group")]
         public GroupDTO Group { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -9767,12 +9764,12 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// Success
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("success", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("success")]
         public bool Success { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -9788,12 +9785,12 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// true enables the group, false disables it. Every calendar in the group is enabled or disabled with it.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("isActive", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("isActive")]
         public bool IsActive { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -9809,24 +9806,24 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// Group name. Leave out to keep it.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         public string Name { get; set; }
 
         /// <summary>
         /// Group description. Leave out to keep it; an empty string also keeps it.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("description", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("description")]
         public string Description { get; set; }
 
         /// <summary>
         /// The group's booking link slug. Leave out to keep it. A new slug must be lowercase letters, numbers and hyphens (422 otherwise). Slugs are unique across all sub-accounts: a taken slug returns 400 "Group slug is already taken", so check it with Validate group slug first.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("slug", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("slug")]
         public string Slug { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -9842,13 +9839,13 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// Resource ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Id { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -9864,19 +9861,19 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// Add-on ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Id { get; set; }
 
         /// <summary>
         /// Add-on quantity
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("quantity", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("quantity")]
         public double Quantity { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -9892,53 +9889,53 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// Service ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Id { get; set; }
 
         /// <summary>
         /// Service Category ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("serviceCategoryId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("serviceCategoryId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string ServiceCategoryId { get; set; }
 
         /// <summary>
         /// Service Staff ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("serviceStaffId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("serviceStaffId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string ServiceStaffId { get; set; }
 
         /// <summary>
         /// Service Start Time
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("serviceStartTime", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("serviceStartTime")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string ServiceStartTime { get; set; }
 
         /// <summary>
         /// Service End Time
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("serviceEndTime", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("serviceEndTime")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string ServiceEndTime { get; set; }
 
         /// <summary>
         /// Service Resources
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("serviceResources", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("serviceResources")]
         public System.Collections.Generic.ICollection<ServiceResourceDTO> ServiceResources { get; set; }
 
         /// <summary>
         /// Service Add-ons
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("serviceAddOns", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("serviceAddOns")]
         public System.Collections.Generic.ICollection<ServiceAddOnResponseDTO> ServiceAddOns { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -9954,109 +9951,109 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// Booking ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("bookingId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("bookingId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string BookingId { get; set; }
 
         /// <summary>
         /// Location ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string LocationId { get; set; }
 
         /// <summary>
         /// Contact ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("contactId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("contactId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string ContactId { get; set; }
 
         /// <summary>
         /// Service Location ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("serviceLocationId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("serviceLocationId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string ServiceLocationId { get; set; }
 
         /// <summary>
         /// Service Booking Title
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("title", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("title")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Title { get; set; }
 
         /// <summary>
         /// Start Time
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("startTime", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("startTime")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string StartTime { get; set; }
 
         /// <summary>
         /// End Time
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("endTime", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("endTime")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string EndTime { get; set; }
 
         /// <summary>
         /// Services
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("services", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("services")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<ServiceDTO> Services { get; set; } = new System.Collections.ObjectModel.Collection<ServiceDTO>();
 
         /// <summary>
         /// Timezone
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("timezone", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("timezone")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Timezone { get; set; }
 
         /// <summary>
         /// Status
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("status", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("status")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Status { get; set; }
 
         /// <summary>
         /// Tells if the booking is deleted
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("deleted", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("deleted")]
         public bool Deleted { get; set; }
 
         /// <summary>
         /// Date Added
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("dateAdded", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("dateAdded")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string DateAdded { get; set; }
 
         /// <summary>
         /// Date Updated
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("dateUpdated", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("dateUpdated")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string DateUpdated { get; set; }
 
         /// <summary>
         /// Booking booked by metadata
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("createdBy", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("createdBy")]
         [System.ComponentModel.DataAnnotations.Required]
         public CreatedOrUpdatedBy CreatedBy { get; set; } = new CreatedOrUpdatedBy();
 
         /// <summary>
         /// Meeting Location (If service location is an ask the booker, then the meeting location is used for the booking)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("meetingLocation", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("meetingLocation")]
         public string MeetingLocation { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -10072,13 +10069,13 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// Service Bookings
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("bookings", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("bookings")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<ServiceBookingResponseDTO> Bookings { get; set; } = new System.Collections.ObjectModel.Collection<ServiceBookingResponseDTO>();
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -10094,18 +10091,18 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// If true the time slot validation would be avoided for any booking creation/update (even the skipSchedulingNotice)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("overrideAvailability", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("overrideAvailability")]
         public bool OverrideAvailability { get; set; } = false;
 
         /// <summary>
         /// If set to true, the minimum scheduling notice and date range would be ignored
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("skipSchedulingNotice", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("skipSchedulingNotice")]
         public bool SkipSchedulingNotice { get; set; } = false;
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -10121,25 +10118,25 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// Add-on ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Id { get; set; }
 
         /// <summary>
         /// Add-on quantity
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("quantity", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("quantity")]
         public double Quantity { get; set; }
 
         /// <summary>
         /// Add-on duration (in minutes)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("duration", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("duration")]
         public double Duration { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -10155,31 +10152,31 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// Service ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Id { get; set; }
 
         /// <summary>
         /// Staff ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("staffId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("staffId")]
         public string StaffId { get; set; }
 
         /// <summary>
         /// Position
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("position", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("position")]
         public double Position { get; set; }
 
         /// <summary>
         /// Add-ons
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("addOns", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("addOns")]
         public System.Collections.Generic.ICollection<ServiceAddOnDTO> AddOns { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -10195,73 +10192,73 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// Location ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string LocationId { get; set; }
 
         /// <summary>
         /// Contact ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("contactId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("contactId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string ContactId { get; set; }
 
         /// <summary>
         /// Start Time
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("startTime", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("startTime")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string StartTime { get; set; }
 
         /// <summary>
         /// End Time
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("endTime", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("endTime")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string EndTime { get; set; }
 
         /// <summary>
         /// Timezone
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("timezone", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("timezone")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Timezone { get; set; }
 
         /// <summary>
         /// Services
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("services", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("services")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<CreateBookingServiceDTO> Services { get; set; } = new System.Collections.ObjectModel.Collection<CreateBookingServiceDTO>();
 
         /// <summary>
         /// Service Location ID (If not provided, then the default service location will be used)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("serviceLocationId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("serviceLocationId")]
         public string ServiceLocationId { get; set; }
 
         /// <summary>
         /// Meeting Location (If service location is an ask the booker, then the meeting location is required)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("meetingLocation", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("meetingLocation")]
         public string MeetingLocation { get; set; }
 
         /// <summary>
         /// Service Booking Title
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("title", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("title")]
         public string Title { get; set; }
 
         /// <summary>
         /// Status. (If not provided, the status configured in Service Global Settings will be used.)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("status", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("status")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<CreatePublicServiceBookingDTOStatus>))]
         public CreatePublicServiceBookingDTOStatus Status { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -10277,115 +10274,115 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// Booking ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("bookingId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("bookingId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string BookingId { get; set; }
 
         /// <summary>
         /// Location ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string LocationId { get; set; }
 
         /// <summary>
         /// Contact ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("contactId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("contactId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string ContactId { get; set; }
 
         /// <summary>
         /// Service Location ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("serviceLocationId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("serviceLocationId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string ServiceLocationId { get; set; }
 
         /// <summary>
         /// Service Booking Title
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("title", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("title")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Title { get; set; }
 
         /// <summary>
         /// Start Time
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("startTime", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("startTime")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string StartTime { get; set; }
 
         /// <summary>
         /// End Time
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("endTime", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("endTime")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string EndTime { get; set; }
 
         /// <summary>
         /// Services
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("services", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("services")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<ServiceDTO> Services { get; set; } = new System.Collections.ObjectModel.Collection<ServiceDTO>();
 
         /// <summary>
         /// Timezone
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("timezone", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("timezone")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Timezone { get; set; }
 
         /// <summary>
         /// Status
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("status", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("status")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Status { get; set; }
 
         /// <summary>
         /// Tells if the booking is deleted
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("deleted", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("deleted")]
         public bool Deleted { get; set; }
 
         /// <summary>
         /// Date Added
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("dateAdded", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("dateAdded")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string DateAdded { get; set; }
 
         /// <summary>
         /// Date Updated
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("dateUpdated", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("dateUpdated")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string DateUpdated { get; set; }
 
         /// <summary>
         /// Booking booked by metadata
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("createdBy", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("createdBy")]
         [System.ComponentModel.DataAnnotations.Required]
         public CreatedOrUpdatedBy CreatedBy { get; set; } = new CreatedOrUpdatedBy();
 
         /// <summary>
         /// Meeting Location (If service location is an ask the booker, then the meeting location is used for the booking)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("meetingLocation", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("meetingLocation")]
         public string MeetingLocation { get; set; }
 
         /// <summary>
         /// Optional informative or warning messages (e.g. meeting location ignored for non-ask-booker locations)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("messages", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("messages")]
         public System.Collections.Generic.ICollection<System.Collections.Generic.ICollection<object>> Messages { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -10401,55 +10398,55 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// Service Location ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("serviceLocationId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("serviceLocationId")]
         public string ServiceLocationId { get; set; }
 
         /// <summary>
         /// Meeting Location (If service location is an ask the booker, then the meeting location is required)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("meetingLocation", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("meetingLocation")]
         public string MeetingLocation { get; set; }
 
         /// <summary>
         /// Title
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("title", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("title")]
         public string Title { get; set; }
 
         /// <summary>
         /// Status
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("status", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("status")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<UpdateServiceBookingDTOStatus>))]
         public UpdateServiceBookingDTOStatus Status { get; set; }
 
         /// <summary>
         /// Start Time
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("startTime", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("startTime")]
         public string StartTime { get; set; }
 
         /// <summary>
         /// End Time
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("endTime", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("endTime")]
         public string EndTime { get; set; }
 
         /// <summary>
         /// Timezone
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("timezone", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("timezone")]
         public string Timezone { get; set; }
 
         /// <summary>
         /// If provided, services sent in the request will replace the existing services in the booking.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("services", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("services")]
         public System.Collections.Generic.ICollection<CreateBookingServiceDTO> Services { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -10465,19 +10462,19 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// Indicates if the deletion was successful
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("success", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("success")]
         public bool Success { get; set; }
 
         /// <summary>
         /// Response message
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -10493,25 +10490,25 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// Service price
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("amount", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("amount")]
         public double Amount { get; set; }
 
         /// <summary>
         /// Deposit amount or percentage value
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("deposit", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("deposit")]
         public double Deposit { get; set; }
 
         /// <summary>
         /// Deposit type
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("depositType", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("depositType")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<PaymentDTODepositType>))]
         public PaymentDTODepositType DepositType { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -10527,65 +10524,65 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// Variation ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Id { get; set; }
 
         /// <summary>
         /// Variation name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Name { get; set; }
 
         /// <summary>
         /// This controls the duration of the appointment
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("serviceDuration", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("serviceDuration")]
         public double ServiceDuration { get; set; }
 
         /// <summary>
         /// Duration unit
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("serviceDurationUnit", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("serviceDurationUnit")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<ServiceVariationDTOServiceDurationUnit>))]
         public ServiceVariationDTOServiceDurationUnit ServiceDurationUnit { get; set; }
 
         /// <summary>
         /// Payment details
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("payment", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("payment")]
         public PaymentDTO Payment { get; set; }
 
         /// <summary>
         /// Pre-Buffer is additional time that can be added before an appointment, allowing for extra time to get ready
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("preBuffer", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("preBuffer")]
         public double PreBuffer { get; set; }
 
         /// <summary>
         /// Pre-buffer unit
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("preBufferUnit", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("preBufferUnit")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<ServiceVariationDTOPreBufferUnit>))]
         public ServiceVariationDTOPreBufferUnit PreBufferUnit { get; set; }
 
         /// <summary>
         /// Post-buffer: Additional time that can be added after an appointment, allowing for extra time to wrap up
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("postBuffer", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("postBuffer")]
         public double PostBuffer { get; set; }
 
         /// <summary>
         /// Post-buffer unit
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("postBufferUnit", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("postBufferUnit")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<ServiceVariationDTOPostBufferUnit>))]
         public ServiceVariationDTOPostBufferUnit PostBufferUnit { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -10601,13 +10598,13 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// Staff ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Id { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -10623,126 +10620,126 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// Service ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Id { get; set; }
 
         /// <summary>
         /// Location ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string LocationId { get; set; }
 
         /// <summary>
         /// Service name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Name { get; set; }
 
         /// <summary>
         /// Service description
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("description", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("description")]
         public string Description { get; set; }
 
         /// <summary>
         /// Unique URL-friendly identifier
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("slug", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("slug")]
         public string Slug { get; set; }
 
         /// <summary>
         /// Service event color (hex)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("eventColor", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("eventColor")]
         public string EventColor { get; set; }
 
         /// <summary>
         /// Service cover image URL
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("coverImage", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("coverImage")]
         public string CoverImage { get; set; }
 
         /// <summary>
         /// Service category ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("serviceCategoryId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("serviceCategoryId")]
         public string ServiceCategoryId { get; set; }
 
         /// <summary>
         /// Payment details
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("payment", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("payment")]
         public PaymentDTO Payment { get; set; }
 
         /// <summary>
         /// This controls the duration of the appointment
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("serviceDuration", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("serviceDuration")]
         public double ServiceDuration { get; set; }
 
         /// <summary>
         /// Duration unit
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("serviceDurationUnit", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("serviceDurationUnit")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<ServiceResponseDTOServiceDurationUnit>))]
         public ServiceResponseDTOServiceDurationUnit ServiceDurationUnit { get; set; }
 
         /// <summary>
         /// Pre-Buffer is additional time that can be added before an appointment, allowing for extra time to get ready
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("preBuffer", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("preBuffer")]
         public double PreBuffer { get; set; }
 
         /// <summary>
         /// Pre-buffer unit
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("preBufferUnit", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("preBufferUnit")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<ServiceResponseDTOPreBufferUnit>))]
         public ServiceResponseDTOPreBufferUnit PreBufferUnit { get; set; }
 
         /// <summary>
         /// Post-buffer: Additional time that can be added after an appointment, allowing for extra time to wrap up
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("postBuffer", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("postBuffer")]
         public double PostBuffer { get; set; }
 
         /// <summary>
         /// Post-buffer unit
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("postBufferUnit", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("postBufferUnit")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<ServiceResponseDTOPostBufferUnit>))]
         public ServiceResponseDTOPostBufferUnit PostBufferUnit { get; set; }
 
         /// <summary>
         /// Whether service is private (not shown publicly)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("isPrivate", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("isPrivate")]
         public bool IsPrivate { get; set; } = false;
 
         /// <summary>
         /// Custom form ID (will be used to display the custom form on the booking page, if only one service is selected)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("formId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("formId")]
         public string FormId { get; set; }
 
         /// <summary>
         /// Service variations
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("variations", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("variations")]
         public System.Collections.Generic.ICollection<ServiceVariationDTO> Variations { get; set; }
 
         /// <summary>
         /// Assigned staff members
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("staff", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("staff")]
         public System.Collections.Generic.ICollection<StaffDTO> Staff { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -10758,13 +10755,13 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// List of services
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("services", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("services")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<ServiceResponseDTO> Services { get; set; } = new System.Collections.ObjectModel.Collection<ServiceResponseDTO>();
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -10780,13 +10777,13 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// Service details
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("service", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("service")]
         [System.ComponentModel.DataAnnotations.Required]
         public ServiceResponseDTO Service { get; set; } = new ServiceResponseDTO();
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -10802,58 +10799,58 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// This controls the duration of the appointment
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("serviceDuration", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("serviceDuration")]
         public double ServiceDuration { get; set; }
 
         /// <summary>
         /// Duration unit
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("serviceDurationUnit", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("serviceDurationUnit")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<CreateServiceVariationDTOServiceDurationUnit>))]
         public CreateServiceVariationDTOServiceDurationUnit ServiceDurationUnit { get; set; }
 
         /// <summary>
         /// Pre-Buffer is additional time that can be added before an appointment, allowing for extra time to get ready
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("preBuffer", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("preBuffer")]
         public double PreBuffer { get; set; }
 
         /// <summary>
         /// Pre-buffer unit
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("preBufferUnit", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("preBufferUnit")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<CreateServiceVariationDTOPreBufferUnit>))]
         public CreateServiceVariationDTOPreBufferUnit PreBufferUnit { get; set; }
 
         /// <summary>
         /// Post-buffer: Additional time that can be added after an appointment, allowing for extra time to wrap up
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("postBuffer", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("postBuffer")]
         public double PostBuffer { get; set; }
 
         /// <summary>
         /// Post-buffer unit
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("postBufferUnit", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("postBufferUnit")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<CreateServiceVariationDTOPostBufferUnit>))]
         public CreateServiceVariationDTOPostBufferUnit PostBufferUnit { get; set; }
 
         /// <summary>
         /// Payment details
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("payment", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("payment")]
         public PaymentDTO Payment { get; set; }
 
         /// <summary>
         /// Variation name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Name { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -10869,121 +10866,121 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// Location ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string LocationId { get; set; }
 
         /// <summary>
         /// Service name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Name { get; set; }
 
         /// <summary>
         /// Unique URL-friendly identifier
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("slug", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("slug")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Slug { get; set; }
 
         /// <summary>
         /// Assigned staff members (at least one required)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("staff", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("staff")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<StaffDTO> Staff { get; set; } = new System.Collections.ObjectModel.Collection<StaffDTO>();
 
         /// <summary>
         /// Service description
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("description", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("description")]
         public string Description { get; set; }
 
         /// <summary>
         /// Service event color (hex)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("eventColor", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("eventColor")]
         public string EventColor { get; set; }
 
         /// <summary>
         /// Service cover image URL
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("coverImage", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("coverImage")]
         public string CoverImage { get; set; }
 
         /// <summary>
         /// Service category ID (uses default category if not provided)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("serviceCategoryId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("serviceCategoryId")]
         public string ServiceCategoryId { get; set; }
 
         /// <summary>
         /// Payment details (default amount is 0, currency configured in Service Global Settings is used.)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("payment", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("payment")]
         public PaymentDTO Payment { get; set; }
 
         /// <summary>
         /// This controls the duration of the appointment
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("serviceDuration", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("serviceDuration")]
         public double ServiceDuration { get; set; }
 
         /// <summary>
         /// Duration unit
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("serviceDurationUnit", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("serviceDurationUnit")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<CreateServiceDTOServiceDurationUnit>))]
         public CreateServiceDTOServiceDurationUnit ServiceDurationUnit { get; set; }
 
         /// <summary>
         /// Pre-Buffer is additional time that can be added before an appointment, allowing for extra time to get ready
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("preBuffer", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("preBuffer")]
         public double PreBuffer { get; set; }
 
         /// <summary>
         /// Pre-buffer unit
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("preBufferUnit", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("preBufferUnit")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<CreateServiceDTOPreBufferUnit>))]
         public CreateServiceDTOPreBufferUnit PreBufferUnit { get; set; }
 
         /// <summary>
         /// Post-buffer: Additional time that can be added after an appointment, allowing for extra time to wrap up
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("postBuffer", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("postBuffer")]
         public double PostBuffer { get; set; }
 
         /// <summary>
         /// Post-buffer unit
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("postBufferUnit", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("postBufferUnit")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<CreateServiceDTOPostBufferUnit>))]
         public CreateServiceDTOPostBufferUnit PostBufferUnit { get; set; }
 
         /// <summary>
         /// Whether service is private (not shown publicly)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("isPrivate", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("isPrivate")]
         public bool IsPrivate { get; set; }
 
         /// <summary>
         /// Custom form ID (will be used to display the custom form on the booking page, if only one service is selected)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("formId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("formId")]
         public string FormId { get; set; }
 
         /// <summary>
         /// Service variations (pass empty array for no variations)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("variations", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("variations")]
         public System.Collections.Generic.ICollection<CreateServiceVariationDTO> Variations { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -10999,63 +10996,63 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// This controls the duration of the appointment
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("serviceDuration", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("serviceDuration")]
         public double ServiceDuration { get; set; }
 
         /// <summary>
         /// Duration unit
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("serviceDurationUnit", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("serviceDurationUnit")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<UpdateServiceVariationDTOServiceDurationUnit>))]
         public UpdateServiceVariationDTOServiceDurationUnit ServiceDurationUnit { get; set; }
 
         /// <summary>
         /// Pre-Buffer is additional time that can be added before an appointment, allowing for extra time to get ready
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("preBuffer", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("preBuffer")]
         public double PreBuffer { get; set; }
 
         /// <summary>
         /// Pre-buffer unit
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("preBufferUnit", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("preBufferUnit")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<UpdateServiceVariationDTOPreBufferUnit>))]
         public UpdateServiceVariationDTOPreBufferUnit PreBufferUnit { get; set; }
 
         /// <summary>
         /// Post-buffer: Additional time that can be added after an appointment, allowing for extra time to wrap up
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("postBuffer", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("postBuffer")]
         public double PostBuffer { get; set; }
 
         /// <summary>
         /// Post-buffer unit
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("postBufferUnit", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("postBufferUnit")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<UpdateServiceVariationDTOPostBufferUnit>))]
         public UpdateServiceVariationDTOPostBufferUnit PostBufferUnit { get; set; }
 
         /// <summary>
         /// Payment details
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("payment", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("payment")]
         public PaymentDTO Payment { get; set; }
 
         /// <summary>
         /// Variation ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         public string Id { get; set; }
 
         /// <summary>
         /// Variation name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         public string Name { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -11071,111 +11068,111 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// Service name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         public string Name { get; set; }
 
         /// <summary>
         /// Service description
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("description", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("description")]
         public string Description { get; set; }
 
         /// <summary>
         /// Unique URL-friendly identifier
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("slug", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("slug")]
         public string Slug { get; set; }
 
         /// <summary>
         /// Service event color (hex)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("eventColor", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("eventColor")]
         public string EventColor { get; set; }
 
         /// <summary>
         /// Service cover image URL
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("coverImage", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("coverImage")]
         public string CoverImage { get; set; }
 
         /// <summary>
         /// Service category ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("serviceCategoryId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("serviceCategoryId")]
         public string ServiceCategoryId { get; set; }
 
         /// <summary>
         /// Payment details (currency configured in Service Global Settings is used.)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("payment", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("payment")]
         public PaymentDTO Payment { get; set; }
 
         /// <summary>
         /// This controls the duration of the appointment
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("serviceDuration", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("serviceDuration")]
         public double ServiceDuration { get; set; }
 
         /// <summary>
         /// Duration unit
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("serviceDurationUnit", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("serviceDurationUnit")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<UpdateServiceDTOServiceDurationUnit>))]
         public UpdateServiceDTOServiceDurationUnit ServiceDurationUnit { get; set; }
 
         /// <summary>
         /// Pre-Buffer is additional time that can be added before an appointment, allowing for extra time to get ready
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("preBuffer", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("preBuffer")]
         public double PreBuffer { get; set; }
 
         /// <summary>
         /// Pre-buffer unit
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("preBufferUnit", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("preBufferUnit")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<UpdateServiceDTOPreBufferUnit>))]
         public UpdateServiceDTOPreBufferUnit PreBufferUnit { get; set; }
 
         /// <summary>
         /// Post-buffer: Additional time that can be added after an appointment, allowing for extra time to wrap up
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("postBuffer", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("postBuffer")]
         public double PostBuffer { get; set; }
 
         /// <summary>
         /// Post-buffer unit
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("postBufferUnit", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("postBufferUnit")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<UpdateServiceDTOPostBufferUnit>))]
         public UpdateServiceDTOPostBufferUnit PostBufferUnit { get; set; }
 
         /// <summary>
         /// Whether service is private (not shown publicly)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("isPrivate", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("isPrivate")]
         public bool IsPrivate { get; set; }
 
         /// <summary>
         /// Custom form ID (will be used to display the custom form on the booking page, if only one service is selected)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("formId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("formId")]
         public string FormId { get; set; }
 
         /// <summary>
         /// Assigned staff members
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("staff", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("staff")]
         public System.Collections.Generic.ICollection<StaffDTO> Staff { get; set; }
 
         /// <summary>
         /// Service variations (an empty array removes all variations). Include an id to update an existing variation; omit the id to create a new one.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("variations", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("variations")]
         public System.Collections.Generic.ICollection<UpdateServiceVariationDTO> Variations { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -11191,18 +11188,18 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// Success
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("success", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("success")]
         public bool Success { get; set; }
 
         /// <summary>
         /// Success message
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         public string Message { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -11218,71 +11215,71 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// Service Location ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Id { get; set; }
 
         /// <summary>
         /// Location ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string LocationId { get; set; }
 
         /// <summary>
         /// Location name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Name { get; set; }
 
         /// <summary>
         /// Unique URL-friendly identifier for the service location
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("slug", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("slug")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Slug { get; set; }
 
         /// <summary>
         /// Whether location is active
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("isActive", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("isActive")]
         public bool IsActive { get; set; } = true;
 
         /// <summary>
         /// Whether location is private (not shown publicly)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("isPrivate", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("isPrivate")]
         public bool IsPrivate { get; set; } = false;
 
         /// <summary>
         /// URL of the cover image displayed for this location
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("coverImage", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("coverImage")]
         public string CoverImage { get; set; }
 
         /// <summary>
         /// Location type
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationType", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("locationType")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<ServiceLocationResponseDTOLocationType>))]
         public ServiceLocationResponseDTOLocationType LocationType { get; set; }
 
         /// <summary>
         /// Use a full street address when locationType is offline. Use a user-facing label when locationType is ask_booker.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("address", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("address")]
         public string Address { get; set; }
 
         /// <summary>
         /// Contact phone number for the service location
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("phone", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("phone")]
         public string Phone { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -11298,13 +11295,13 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// List of service locations
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("serviceLocations", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("serviceLocations")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<ServiceLocationResponseDTO> ServiceLocations { get; set; } = new System.Collections.ObjectModel.Collection<ServiceLocationResponseDTO>();
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -11320,52 +11317,52 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// Location ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string LocationId { get; set; }
 
         /// <summary>
         /// Location name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Name { get; set; }
 
         /// <summary>
         /// URL-friendly slug identifier
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("slug", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("slug")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Slug { get; set; }
 
         /// <summary>
         /// Phone number
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("phone", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("phone")]
         public string Phone { get; set; }
 
         /// <summary>
         /// Use a full street address when locationType is offline. Use a user-facing label when locationType is ask_booker.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("address", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("address")]
         public string Address { get; set; }
 
         /// <summary>
         /// URL of the cover image for this service location
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("coverImage", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("coverImage")]
         public string CoverImage { get; set; }
 
         /// <summary>
         /// Location type
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationType", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("locationType")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<CreateServiceLocationDTOLocationType>))]
         public CreateServiceLocationDTOLocationType LocationType { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -11381,43 +11378,43 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// Location name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         public string Name { get; set; }
 
         /// <summary>
         /// Updated URL-friendly slug identifier
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("slug", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("slug")]
         public string Slug { get; set; }
 
         /// <summary>
         /// Updated contact phone number
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("phone", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("phone")]
         public string Phone { get; set; }
 
         /// <summary>
         /// Use a full street address when locationType is offline. Use a user-facing label when locationType is ask_booker.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("address", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("address")]
         public string Address { get; set; }
 
         /// <summary>
         /// Updated URL of the cover image
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("coverImage", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("coverImage")]
         public string CoverImage { get; set; }
 
         /// <summary>
         /// Location type
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationType", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("locationType")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<UpdateServiceLocationDTOLocationType>))]
         public UpdateServiceLocationDTOLocationType LocationType { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -11433,18 +11430,18 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// Success
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("success", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("success")]
         public bool Success { get; set; }
 
         /// <summary>
         /// Success message
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         public string Message { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -11460,22 +11457,22 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// Title
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("title", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("title")]
         public string Title { get; set; }
 
         /// <summary>
         /// Meeting location type. 
         /// <br/>- If `address` is provided in the request body, the `meetingLocationType` defaults to **custom**.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("meetingLocationType", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("meetingLocationType")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<AppointmentCreateSchemaMeetingLocationType>))]
         public AppointmentCreateSchemaMeetingLocationType MeetingLocationType { get; set; }
 
         /// <summary>
         /// The unique identifier for the meeting location.
         /// <br/>- This value can be found in `calendar.locationConfigurations`or `calendar.teamMembers[].locationConfigurations`
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("meetingLocationId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("meetingLocationId")]
         public string MeetingLocationId { get; set; } = "default";
 
         /// <summary>
@@ -11484,95 +11481,95 @@ namespace GHL.NET.V3.Calendars
         /// <br/>- **true** - If only `meetingLocationType` is provided
         /// <br/>
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("overrideLocationConfig", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("overrideLocationConfig")]
         public bool OverrideLocationConfig { get; set; }
 
         /// <summary>
         /// Appointment status: new (unconfirmed), confirmed, cancelled, showed, noshow or invalid (completed and active are also accepted). On update, a change of status alone skips the free-slot check.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("appointmentStatus", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("appointmentStatus")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<AppointmentCreateSchemaAppointmentStatus>))]
         public AppointmentCreateSchemaAppointmentStatus AppointmentStatus { get; set; }
 
         /// <summary>
         /// The host (user id). Must be on the calendar's team (not checked for collective or event calendars). On update, a new host reassigns the appointment and must be free at that time unless ignoreFreeSlotValidation is true. Event calendars ignore it.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("assignedUserId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("assignedUserId")]
         public string AssignedUserId { get; set; }
 
         /// <summary>
         /// Appointment Description
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("description", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("description")]
         public string Description { get; set; }
 
         /// <summary>
         /// Appointment Address
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("address", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("address")]
         public string Address { get; set; }
 
         /// <summary>
         /// If set to true, the minimum scheduling notice and date range would be ignored
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("ignoreDateRange", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("ignoreDateRange")]
         public bool IgnoreDateRange { get; set; }
 
         /// <summary>
         /// If set to false, the automations will not run. Defaults to true
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("toNotify", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("toNotify")]
         public bool ToNotify { get; set; } = true;
 
         /// <summary>
         /// If true the time slot validation would be avoided for any appointment creation (even the ignoreDateRange)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("ignoreFreeSlotValidation", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("ignoreFreeSlotValidation")]
         public bool IgnoreFreeSlotValidation { get; set; }
 
         /// <summary>
         /// RRULE as per the iCalendar (RFC 5545) specification for recurring events. DTSTART is not required, instance ids are calculated on the basis of startTime of the event. The rrule only be applied if ignoreFreeSlotValidation is true.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("rrule", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("rrule")]
         public string Rrule { get; set; }
 
         /// <summary>
         /// Calendar Id
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("calendarId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("calendarId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string CalendarId { get; set; }
 
         /// <summary>
         /// Location Id
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string LocationId { get; set; }
 
         /// <summary>
         /// Contact Id
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("contactId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("contactId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string ContactId { get; set; }
 
         /// <summary>
         /// Start Time
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("startTime", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("startTime")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string StartTime { get; set; }
 
         /// <summary>
         /// End Time
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("endTime", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("endTime")]
         public string EndTime { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -11588,109 +11585,109 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// Calendar Id
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("calendarId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("calendarId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string CalendarId { get; set; }
 
         /// <summary>
         /// Location Id
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string LocationId { get; set; }
 
         /// <summary>
         /// Contact Id
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("contactId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("contactId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string ContactId { get; set; }
 
         /// <summary>
         /// Start Time
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("startTime", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("startTime")]
         public string StartTime { get; set; }
 
         /// <summary>
         /// End Time
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("endTime", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("endTime")]
         public string EndTime { get; set; }
 
         /// <summary>
         /// Title
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("title", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("title")]
         public string Title { get; set; }
 
         /// <summary>
         /// Meeting Location Type
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("meetingLocationType", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("meetingLocationType")]
         public string MeetingLocationType { get; set; } = "default";
 
         /// <summary>
         /// Appointment status
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("appointmentStatus", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("appointmentStatus")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<AppointmentSchemaResponseAppointmentStatus>))]
         public AppointmentSchemaResponseAppointmentStatus AppointmentStatus { get; set; }
 
         /// <summary>
         /// Assigned User Id
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("assignedUserId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("assignedUserId")]
         public string AssignedUserId { get; set; }
 
         /// <summary>
         /// Appointment Address
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("address", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("address")]
         public string Address { get; set; }
 
         /// <summary>
         /// true if the event is recurring otherwise false
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("isRecurring", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("isRecurring")]
         public bool IsRecurring { get; set; }
 
         /// <summary>
         /// RRULE as per the iCalendar (RFC 5545) specification for recurring events
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("rrule", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("rrule")]
         public string Rrule { get; set; }
 
         /// <summary>
         /// Date Added
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("dateAdded", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("dateAdded")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string DateAdded { get; set; }
 
         /// <summary>
         /// Date Updated
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("dateUpdated", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("dateUpdated")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string DateUpdated { get; set; }
 
         /// <summary>
         /// Id
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Id { get; set; }
 
         /// <summary>
         /// Who booked the appointment and from where.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("createdBy", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("createdBy")]
         public CreatedOrUpdatedBy CreatedBy { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -11706,22 +11703,22 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// Title
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("title", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("title")]
         public string Title { get; set; }
 
         /// <summary>
         /// Meeting location type. 
         /// <br/>- If `address` is provided in the request body, the `meetingLocationType` defaults to **custom**.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("meetingLocationType", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("meetingLocationType")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<AppointmentEditSchemaMeetingLocationType>))]
         public AppointmentEditSchemaMeetingLocationType MeetingLocationType { get; set; }
 
         /// <summary>
         /// The unique identifier for the meeting location.
         /// <br/>- This value can be found in `calendar.locationConfigurations`or `calendar.teamMembers[].locationConfigurations`
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("meetingLocationId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("meetingLocationId")]
         public string MeetingLocationId { get; set; } = "default";
 
         /// <summary>
@@ -11730,79 +11727,79 @@ namespace GHL.NET.V3.Calendars
         /// <br/>- **true** - If only `meetingLocationType` is provided
         /// <br/>
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("overrideLocationConfig", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("overrideLocationConfig")]
         public bool OverrideLocationConfig { get; set; }
 
         /// <summary>
         /// Appointment status: new (unconfirmed), confirmed, cancelled, showed, noshow or invalid (completed and active are also accepted). On update, a change of status alone skips the free-slot check.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("appointmentStatus", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("appointmentStatus")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<AppointmentEditSchemaAppointmentStatus>))]
         public AppointmentEditSchemaAppointmentStatus AppointmentStatus { get; set; }
 
         /// <summary>
         /// The host (user id). Must be on the calendar's team (not checked for collective or event calendars). On update, a new host reassigns the appointment and must be free at that time unless ignoreFreeSlotValidation is true. Event calendars ignore it.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("assignedUserId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("assignedUserId")]
         public string AssignedUserId { get; set; }
 
         /// <summary>
         /// Appointment Description
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("description", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("description")]
         public string Description { get; set; }
 
         /// <summary>
         /// Appointment Address
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("address", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("address")]
         public string Address { get; set; }
 
         /// <summary>
         /// If set to true, the minimum scheduling notice and date range would be ignored
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("ignoreDateRange", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("ignoreDateRange")]
         public bool IgnoreDateRange { get; set; }
 
         /// <summary>
         /// If set to false, the automations will not run. Defaults to true
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("toNotify", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("toNotify")]
         public bool ToNotify { get; set; } = true;
 
         /// <summary>
         /// If true the time slot validation would be avoided for any appointment creation (even the ignoreDateRange)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("ignoreFreeSlotValidation", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("ignoreFreeSlotValidation")]
         public bool IgnoreFreeSlotValidation { get; set; }
 
         /// <summary>
         /// RRULE as per the iCalendar (RFC 5545) specification for recurring events. DTSTART is not required, instance ids are calculated on the basis of startTime of the event. The rrule only be applied if ignoreFreeSlotValidation is true.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("rrule", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("rrule")]
         public string Rrule { get; set; }
 
         /// <summary>
         /// Move the appointment to another calendar. Leave out to keep it on its calendar.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("calendarId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("calendarId")]
         public string CalendarId { get; set; }
 
         /// <summary>
         /// New start time, ISO 8601 with the UTC offset. Sent without endTime, the appointment keeps its current length (the calendar's slot duration is used when the appointment moves to another calendar). The new time must be an open slot on the calendar (for the host, on team calendars) unless ignoreFreeSlotValidation is true.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("startTime", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("startTime")]
         public string StartTime { get; set; }
 
         /// <summary>
         /// New end time, ISO 8601 with the UTC offset. Ignored unless startTime is sent too.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("endTime", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("endTime")]
         public string EndTime { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -11818,19 +11815,19 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// The ID of the user who created or updated the appointment
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("userId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("userId")]
         public string UserId { get; set; }
 
         /// <summary>
         /// Where it was booked or last changed, e.g. third_party (an app using the public API), booking_widget, calendar_page, appointments_page, mobile_app, workflow, google_calendar.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("source", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("source")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Source { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -11846,157 +11843,157 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// Event Id or Instance id for a recurring event
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Id { get; set; }
 
         /// <summary>
         /// Calendar Event address
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("address", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("address")]
         public string Address { get; set; }
 
         /// <summary>
         /// Calendar Event title
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("title", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("title")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Title { get; set; }
 
         /// <summary>
         /// Calendar ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("calendarId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("calendarId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string CalendarId { get; set; }
 
         /// <summary>
         /// Location ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string LocationId { get; set; }
 
         /// <summary>
         /// Contact ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("contactId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("contactId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string ContactId { get; set; }
 
         /// <summary>
         /// Group ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("groupId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("groupId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string GroupId { get; set; }
 
         /// <summary>
         /// Appointment Status
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("appointmentStatus", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("appointmentStatus")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string AppointmentStatus { get; set; }
 
         /// <summary>
         /// AssignedUser - the primary owner of an appointment
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("assignedUserId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("assignedUserId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string AssignedUserId { get; set; }
 
         /// <summary>
         /// Users - the secondary owners of an appointment.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("users", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("users")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<string> Users { get; set; } = new System.Collections.ObjectModel.Collection<string>();
 
         /// <summary>
         /// Notes
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("notes", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("notes")]
         public string Notes { get; set; }
 
         /// <summary>
         /// Description
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("description", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("description")]
         public string Description { get; set; }
 
         /// <summary>
         /// true if the event is recurring otherwise false
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("isRecurring", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("isRecurring")]
         public bool IsRecurring { get; set; }
 
         /// <summary>
         /// RRULE as per the iCalendar (RFC 5545) specification for recurring events. DTSTART is not required, instance ids are calculated on the basis of startTime of the event.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("rrule", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("rrule")]
         public string Rrule { get; set; }
 
         /// <summary>
         /// Tells if a calendar event has been deleted
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("deleted", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("deleted")]
         public bool Deleted { get; set; }
 
         /// <summary>
         /// Start Time
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("startTime", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("startTime")]
         [System.ComponentModel.DataAnnotations.Required]
         public object StartTime { get; set; } = new object();
 
         /// <summary>
         /// End Time
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("endTime", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("endTime")]
         [System.ComponentModel.DataAnnotations.Required]
         public object EndTime { get; set; } = new object();
 
         /// <summary>
         /// Date Added
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("dateAdded", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("dateAdded")]
         [System.ComponentModel.DataAnnotations.Required]
         public object DateAdded { get; set; } = new object();
 
         /// <summary>
         /// Date Updated
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("dateUpdated", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("dateUpdated")]
         [System.ComponentModel.DataAnnotations.Required]
         public object DateUpdated { get; set; } = new object();
 
         /// <summary>
         /// Ids of associated resources rooms and/or equipments
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("assignedResources", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("assignedResources")]
         public System.Collections.Generic.ICollection<string> AssignedResources { get; set; }
 
         /// <summary>
         /// Appointment booked by metadata
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("createdBy", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("createdBy")]
         public CreatedOrUpdatedBy CreatedBy { get; set; }
 
         /// <summary>
         /// Master event id for a recurring instance
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("masterEventId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("masterEventId")]
         public string MasterEventId { get; set; }
 
         /// <summary>
         /// Timestamp of when the appointment was last rescheduled. Only present for rescheduled appointments.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("rescheduledAt", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("rescheduledAt")]
         public System.DateTimeOffset RescheduledAt { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -12012,12 +12009,12 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// List of calendar events
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("events", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("events")]
         public System.Collections.Generic.ICollection<CalendarEventDTO> Events { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -12033,43 +12030,43 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// Title
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("title", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("title")]
         public string Title { get; set; }
 
         /// <summary>
         /// Either calendarId or assignedUserId can be set, not both. Event (class) calendars only. To block time on any other calendar type, leave calendarId out and set assignedUserId to the host's user id: that blocks the host on every calendar they host.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("calendarId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("calendarId")]
         public string CalendarId { get; set; }
 
         /// <summary>
         /// Either calendarId or assignedUserId can be set, not both. The user whose time is blocked. Use this, not calendarId, for personal, round robin and collective calendars.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("assignedUserId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("assignedUserId")]
         public string AssignedUserId { get; set; }
 
         /// <summary>
         /// Location Id
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string LocationId { get; set; }
 
         /// <summary>
         /// Start Time. ISO 8601 with the UTC offset, e.g. 2026-11-09T14:00:00+05:30. A time without an offset is read as UTC.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("startTime", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("startTime")]
         public string StartTime { get; set; }
 
         /// <summary>
         /// End Time. ISO 8601 with the UTC offset, e.g. 2026-11-09T14:00:00+05:30. A time without an offset is read as UTC.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("endTime", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("endTime")]
         public string EndTime { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -12085,53 +12082,53 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// Id
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Id { get; set; }
 
         /// <summary>
         /// Location Id
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string LocationId { get; set; }
 
         /// <summary>
         /// Title
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("title", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("title")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Title { get; set; }
 
         /// <summary>
         /// Start Time
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("startTime", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("startTime")]
         [System.ComponentModel.DataAnnotations.Required]
         public object StartTime { get; set; } = new object();
 
         /// <summary>
         /// End Time
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("endTime", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("endTime")]
         [System.ComponentModel.DataAnnotations.Required]
         public object EndTime { get; set; } = new object();
 
         /// <summary>
         /// The event calendar the block is on, for blocks made with calendarId.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("calendarId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("calendarId")]
         public string CalendarId { get; set; }
 
         /// <summary>
         /// The host whose time is blocked on every calendar they host, for blocks made with assignedUserId.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("assignedUserId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("assignedUserId")]
         public string AssignedUserId { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -12147,42 +12144,42 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// Title
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("title", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("title")]
         public string Title { get; set; }
 
         /// <summary>
         /// Either calendarId or assignedUserId can be set, not both. Leave both out to keep the block where it is. Event (class) calendars only. To block time on any other calendar type, leave calendarId out and set assignedUserId to the host's user id: that blocks the host on every calendar they host.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("calendarId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("calendarId")]
         public string CalendarId { get; set; }
 
         /// <summary>
         /// Either calendarId or assignedUserId can be set, not both. The user whose time is blocked. Use this, not calendarId, for personal, round robin and collective calendars.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("assignedUserId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("assignedUserId")]
         public string AssignedUserId { get; set; }
 
         /// <summary>
         /// Location Id
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationId")]
         public string LocationId { get; set; }
 
         /// <summary>
         /// Start Time. ISO 8601 with the UTC offset, e.g. 2026-11-09T14:00:00+05:30. A time without an offset is read as UTC. To move or resize a block, send both startTime and endTime. If you send only one of them, the block's other stored time is used: the start must stay before the end, or the update fails with 422 "Invalid slot range".
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("startTime", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("startTime")]
         public string StartTime { get; set; }
 
         /// <summary>
         /// End Time. ISO 8601 with the UTC offset, e.g. 2026-11-09T14:00:00+05:30. A time without an offset is read as UTC. Must be after the start (the block's stored start when startTime is not sent), or the update fails with 422 "Invalid slot range".
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("endTime", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("endTime")]
         public string EndTime { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -12198,13 +12195,13 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// Available time slots in ISO 8601 format
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("slots", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("slots")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<string> Slots { get; set; } = new System.Collections.ObjectModel.Collection<string>();
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -12220,44 +12217,44 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// Calendar Notification
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("type", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("type")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<CalendarNotificationType>))]
         public CalendarNotificationType Type { get; set; } = GHL.NET.V3.Calendars.CalendarNotificationType.Email;
 
         /// <summary>
         /// Send notification to contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("shouldSendToContact", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("shouldSendToContact")]
         public bool ShouldSendToContact { get; set; }
 
         /// <summary>
         /// Send notification to guest
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("shouldSendToGuest", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("shouldSendToGuest")]
         public bool ShouldSendToGuest { get; set; }
 
         /// <summary>
         /// Send notification to user
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("shouldSendToUser", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("shouldSendToUser")]
         public bool ShouldSendToUser { get; set; }
 
         /// <summary>
         /// Send notification to selected users
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("shouldSendToSelectedUsers", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("shouldSendToSelectedUsers")]
         public bool ShouldSendToSelectedUsers { get; set; }
 
         /// <summary>
         /// Comma separated emails
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("selectedUsers", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("selectedUsers")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string SelectedUsers { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -12273,20 +12270,20 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// Type of meeting location. zoom_conference/google_conference/ms_teams_conference is not supported in event calendar type
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("kind", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("kind")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<LocationConfigurationKind>))]
         public LocationConfigurationKind Kind { get; set; }
 
         /// <summary>
         /// Address for meeting location. Not applicable on "zoom_conference", "google_conference" and "ms_teams_conference" kind
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("location", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("location")]
         public string Location { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -12302,35 +12299,35 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// User ID of the team member
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("userId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("userId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string UserId { get; set; }
 
         /// <summary>
         /// Priority of the team member for round robin
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("priority", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("priority")]
         public double Priority { get; set; }
 
         /// <summary>
         /// 🚨 Deprecated! Use `locationConfigurations.kind` instead.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("meetingLocationType", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("meetingLocationType")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<TeamMemberMeetingLocationType>))]
         [System.Obsolete]
         public TeamMemberMeetingLocationType MeetingLocationType { get; set; } = GHL.NET.V3.Calendars.TeamMemberMeetingLocationType.Custom;
 
         /// <summary>
         /// 🚨 Deprecated! Use `locationConfigurations.location` instead.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("meetingLocation", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("meetingLocation")]
         [System.Obsolete]
         public string MeetingLocation { get; set; }
 
         /// <summary>
         /// Marks a user as primary. This property is required in case of collective booking calendars. Only one user can be primary.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("isPrimary", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("isPrimary")]
         public bool IsPrimary { get; set; }
 
         /// <summary>
@@ -12338,12 +12335,12 @@ namespace GHL.NET.V3.Calendars
         /// <br/>- *Multiple locations are allowed only when one team member is selected.*
         /// <br/>- *For **Class booking** and **Collective** calendars, only one location configuration is allowed for each team member.*
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationConfigurations", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationConfigurations")]
         public System.Collections.Generic.ICollection<LocationConfiguration> LocationConfigurations { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -12359,34 +12356,34 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// Opening hour (0-23)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("openHour", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("openHour")]
         [System.ComponentModel.DataAnnotations.Range(0D, 23D)]
         public double OpenHour { get; set; }
 
         /// <summary>
         /// Opening minute (0-59)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("openMinute", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("openMinute")]
         [System.ComponentModel.DataAnnotations.Range(0D, 60D)]
         public double OpenMinute { get; set; }
 
         /// <summary>
         /// Closing hour (0-23)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("closeHour", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("closeHour")]
         [System.ComponentModel.DataAnnotations.Range(0D, 23D)]
         public double CloseHour { get; set; }
 
         /// <summary>
         /// Closing minute (0-59)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("closeMinute", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("closeMinute")]
         [System.ComponentModel.DataAnnotations.Range(0D, 60D)]
         public double CloseMinute { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -12402,20 +12399,20 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// Days of the week (0=Sun, 6=Sat)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("daysOfTheWeek", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("daysOfTheWeek")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<double> DaysOfTheWeek { get; set; } = new System.Collections.ObjectModel.Collection<double>();
 
         /// <summary>
         /// Open hours for the specified days
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("hours", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("hours")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<Hour> Hours { get; set; } = new System.Collections.ObjectModel.Collection<Hour>();
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -12431,34 +12428,34 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// Frequency of recurrence
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("freq", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("freq")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<RecurringFreq>))]
         public RecurringFreq Freq { get; set; }
 
         /// <summary>
         /// Number of recurrences
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("count", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("count")]
         [System.ComponentModel.DataAnnotations.Range(double.MinValue, 24D)]
         public double Count { get; set; }
 
         /// <summary>
         /// This setting contols what to do incase a recurring slot is unavailable
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("bookingOption", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("bookingOption")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<RecurringBookingOption>))]
         public RecurringBookingOption BookingOption { get; set; }
 
         /// <summary>
         /// This setting contols what to do incase a recurring slot is unavailable
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("bookingOverlapDefaultStatus", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("bookingOverlapDefaultStatus")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<RecurringBookingOverlapDefaultStatus>))]
         public RecurringBookingOverlapDefaultStatus BookingOverlapDefaultStatus { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -12474,26 +12471,26 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// Formulate the date string in the format of `&lt;YYYY-MM-DD in local timezone&gt;T00:00:00.000Z`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("date", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("date")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Date { get; set; }
 
         /// <summary>
         /// Available hours for the date
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("hours", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("hours")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<Hour> Hours { get; set; } = new System.Collections.ObjectModel.Collection<Hour>();
 
         /// <summary>
         /// Whether this availability is deleted
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("deleted", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("deleted")]
         public bool Deleted { get; set; } = false;
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -12509,12 +12506,12 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// Apply Look Busy
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("enabled", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("enabled")]
         public bool Enabled { get; set; } = false;
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -12530,32 +12527,32 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// Duration value in minutes
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("duration", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("duration")]
         public double Duration { get; set; }
 
         /// <summary>
         /// Unit for the duration
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("durationUnit", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("durationUnit")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<DurationOptionDtoDurationUnit>))]
         public DurationOptionDtoDurationUnit DurationUnit { get; set; }
 
         /// <summary>
         /// Whether this is the default (pre-selected) duration
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("isDefault", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("isDefault")]
         public bool IsDefault { get; set; }
 
         /// <summary>
         /// Display order of the duration pill (1-based)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("order", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("order")]
         public double Order { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -12571,382 +12568,382 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// Should the created calendar be active or draft
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("isActive", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("isActive")]
         public bool IsActive { get; set; } = true;
 
         /// <summary>
         /// 🚨 Deprecated! Please use 'Calendar Notifications APIs' instead.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("notifications", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("notifications")]
         [System.Obsolete]
         public System.Collections.Generic.ICollection<CalendarNotification> Notifications { get; set; }
 
         /// <summary>
         /// Location ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string LocationId { get; set; }
 
         /// <summary>
         /// Group Id
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("groupId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("groupId")]
         public string GroupId { get; set; }
 
         /// <summary>
         /// Team members are required for calendars of type: Round Robin, Collective, Class, Service. Personal calendar must have exactly one team member.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("teamMembers", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("teamMembers")]
         public System.Collections.Generic.ICollection<TeamMember> TeamMembers { get; set; }
 
         /// <summary>
         /// Event type for round robin distribution
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("eventType", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("eventType")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<CalendarCreateDTOEventType>))]
         public CalendarCreateDTOEventType EventType { get; set; } = GHL.NET.V3.Calendars.CalendarCreateDTOEventType.RoundRobin_OptimizeForAvailability;
 
         /// <summary>
         /// Calendar name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Name { get; set; }
 
         /// <summary>
         /// Calendar description
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("description", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("description")]
         public string Description { get; set; }
 
         /// <summary>
         /// Legacy calendar slug. The booking page does not read it: set widgetSlug to change the booking link.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("slug", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("slug")]
         public string Slug { get; set; }
 
         /// <summary>
         /// Booking link slug: the booking page URL ends with /widget/bookings/{widgetSlug}. Must be unique.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("widgetSlug", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("widgetSlug")]
         public string WidgetSlug { get; set; }
 
         /// <summary>
         /// Calendar type
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("calendarType", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("calendarType")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<CalendarCreateDTOCalendarType>))]
         public CalendarCreateDTOCalendarType CalendarType { get; set; }
 
         /// <summary>
         /// Calendar widget type. Choose "default" for "neo" and "classic" for "classic" layout.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("widgetType", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("widgetType")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<CalendarCreateDTOWidgetType>))]
         public CalendarCreateDTOWidgetType WidgetType { get; set; } = GHL.NET.V3.Calendars.CalendarCreateDTOWidgetType.Classic;
 
         /// <summary>
         /// Title for calendar events
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("eventTitle", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("eventTitle")]
         public string EventTitle { get; set; } = "{{contact.name}}";
 
         /// <summary>
         /// Color for calendar events in hex format
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("eventColor", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("eventColor")]
         public string EventColor { get; set; } = "#039be5";
 
         /// <summary>
         /// 🚨 Deprecated! Use `locationConfigurations.location` or `teamMembers[].locationConfigurations.location` instead.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("meetingLocation", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("meetingLocation")]
         [System.Obsolete]
         public string MeetingLocation { get; set; }
 
         /// <summary>
         /// Meeting location configuration for event calendar
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationConfigurations", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationConfigurations")]
         public System.Collections.Generic.ICollection<LocationConfiguration> LocationConfigurations { get; set; }
 
         /// <summary>
         /// This controls the duration of the meeting
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("slotDuration", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("slotDuration")]
         [System.ComponentModel.DataAnnotations.Range(1D, double.MaxValue)]
         public double SlotDuration { get; set; }
 
         /// <summary>
         /// Unit for slot duration.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("slotDurationUnit", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("slotDurationUnit")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<CalendarCreateDTOSlotDurationUnit>))]
         public CalendarCreateDTOSlotDurationUnit SlotDurationUnit { get; set; }
 
         /// <summary>
         /// Multiple duration options for the calendar. Bookers can select their preferred meeting length. Max 3 options. Exactly one must be marked as default.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("durationOptions", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("durationOptions")]
         public System.Collections.Generic.ICollection<DurationOptionDto> DurationOptions { get; set; }
 
         /// <summary>
         /// Slot interval reflects the amount of time the between booking slots that will be shown in the calendar.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("slotInterval", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("slotInterval")]
         [System.ComponentModel.DataAnnotations.Range(1D, double.MaxValue)]
         public double SlotInterval { get; set; }
 
         /// <summary>
         /// Unit for slot interval.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("slotIntervalUnit", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("slotIntervalUnit")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<CalendarCreateDTOSlotIntervalUnit>))]
         public CalendarCreateDTOSlotIntervalUnit SlotIntervalUnit { get; set; }
 
         /// <summary>
         /// Buffer after each meeting: extra time blocked after an appointment, to wrap up. Unit: slotBufferUnit.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("slotBuffer", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("slotBuffer")]
         public double SlotBuffer { get; set; }
 
         /// <summary>
         /// Unit for slot buffer.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("slotBufferUnit", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("slotBufferUnit")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<CalendarCreateDTOSlotBufferUnit>))]
         public CalendarCreateDTOSlotBufferUnit SlotBufferUnit { get; set; }
 
         /// <summary>
         /// Buffer before each meeting: extra time blocked before an appointment, to get ready. Unit: preBufferUnit.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("preBuffer", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("preBuffer")]
         public double PreBuffer { get; set; }
 
         /// <summary>
         /// Unit for pre-buffer.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("preBufferUnit", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("preBufferUnit")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<CalendarCreateDTOPreBufferUnit>))]
         public CalendarCreateDTOPreBufferUnit PreBufferUnit { get; set; }
 
         /// <summary>
         /// Deprecated: use appointmentPerSlot instead. Maximum bookings per slot (per user). Maximum seats per slot in case of Class Booking Calendar.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("appoinmentPerSlot", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("appoinmentPerSlot")]
         [System.Obsolete]
         public double AppoinmentPerSlot { get; set; }
 
         /// <summary>
         /// Deprecated: use appointmentPerDay instead. Daily booking limit (unset = no limit).
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("appoinmentPerDay", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("appoinmentPerDay")]
         [System.Obsolete]
         public double AppoinmentPerDay { get; set; }
 
         /// <summary>
         /// Minimum scheduling notice before a booking (unit: allowBookingAfterUnit). 0 = no minimum.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("allowBookingAfter", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("allowBookingAfter")]
         public double AllowBookingAfter { get; set; }
 
         /// <summary>
         /// Unit for minimum scheduling notice
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("allowBookingAfterUnit", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("allowBookingAfterUnit")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<CalendarCreateDTOAllowBookingAfterUnit>))]
         public CalendarCreateDTOAllowBookingAfterUnit AllowBookingAfterUnit { get; set; }
 
         /// <summary>
         /// Booking window: how far ahead bookings are allowed (unit: allowBookingForUnit). 0 = no limit.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("allowBookingFor", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("allowBookingFor")]
         public double AllowBookingFor { get; set; }
 
         /// <summary>
         /// Unit for controlling the duration for which booking would be allowed for
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("allowBookingForUnit", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("allowBookingForUnit")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<CalendarCreateDTOAllowBookingForUnit>))]
         public CalendarCreateDTOAllowBookingForUnit AllowBookingForUnit { get; set; }
 
         /// <summary>
         /// When true, only days with configured availability count toward the date range booking window
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("countAvailableDaysOnly", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("countAvailableDaysOnly")]
         public bool CountAvailableDaysOnly { get; set; } = false;
 
         /// <summary>
         /// While we will support this property for backward compatibility, it is recommended to use 'Availability' APIs instead. When no open hours are set, GET returns an empty object ({}). Leave the field out when sending a calendar read with GET back to create, or create rejects it.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("openHours", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("openHours")]
         [System.Obsolete]
         public System.Collections.Generic.ICollection<OpenHour> OpenHours { get; set; }
 
         /// <summary>
         /// Enable recurring appointments for the calendars. Please note that only one member should be added in the calendar to enable this
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("enableRecurring", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("enableRecurring")]
         public bool EnableRecurring { get; set; } = false;
 
         /// <summary>
         /// Recurring appointment configuration
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("recurring", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("recurring")]
         public Recurring Recurring { get; set; }
 
         /// <summary>
         /// Form ID to be used for booking
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("formId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("formId")]
         public string FormId { get; set; }
 
         /// <summary>
         /// Enable sticky contact assignment
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("stickyContact", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("stickyContact")]
         public bool StickyContact { get; set; }
 
         /// <summary>
         /// Whether payment mode is live
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("isLivePaymentMode", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("isLivePaymentMode")]
         public bool IsLivePaymentMode { get; set; }
 
         /// <summary>
         /// Auto-confirm appointments
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("autoConfirm", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("autoConfirm")]
         public bool AutoConfirm { get; set; } = true;
 
         /// <summary>
         /// Send alert emails to assigned team member
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("shouldSendAlertEmailsToAssignedMember", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("shouldSendAlertEmailsToAssignedMember")]
         public bool ShouldSendAlertEmailsToAssignedMember { get; set; }
 
         /// <summary>
         /// Alert email address
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("alertEmail", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("alertEmail")]
         public string AlertEmail { get; set; }
 
         /// <summary>
         /// Send Google invitation emails
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("googleInvitationEmails", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("googleInvitationEmails")]
         public bool GoogleInvitationEmails { get; set; } = false;
 
         /// <summary>
         /// Allow rescheduling of appointments
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("allowReschedule", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("allowReschedule")]
         public bool AllowReschedule { get; set; } = true;
 
         /// <summary>
         /// Allow cancellation of appointments
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("allowCancellation", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("allowCancellation")]
         public bool AllowCancellation { get; set; } = true;
 
         /// <summary>
         /// Assign contact to team member on booking
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("shouldAssignContactToTeamMember", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("shouldAssignContactToTeamMember")]
         public bool ShouldAssignContactToTeamMember { get; set; }
 
         /// <summary>
         /// Skip assigning contact if contact already exists
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("shouldSkipAssigningContactForExisting", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("shouldSkipAssigningContactForExisting")]
         public bool ShouldSkipAssigningContactForExisting { get; set; }
 
         /// <summary>
         /// Notes for the calendar
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("notes", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("notes")]
         public string Notes { get; set; }
 
         /// <summary>
         /// Facebook Pixel ID for tracking
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("pixelId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("pixelId")]
         public string PixelId { get; set; }
 
         /// <summary>
         /// Action after form submission
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("formSubmitType", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("formSubmitType")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<CalendarCreateDTOFormSubmitType>))]
         public CalendarCreateDTOFormSubmitType FormSubmitType { get; set; } = GHL.NET.V3.Calendars.CalendarCreateDTOFormSubmitType.ThankYouMessage;
 
         /// <summary>
         /// Redirect URL after form submission
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("formSubmitRedirectURL", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("formSubmitRedirectURL")]
         public string FormSubmitRedirectURL { get; set; }
 
         /// <summary>
         /// Thank you message displayed after form submission
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("formSubmitThanksMessage", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("formSubmitThanksMessage")]
         public string FormSubmitThanksMessage { get; set; }
 
         /// <summary>
         /// While we will support this property for backward compatibility, it is not required anymore.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("availabilityType", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("availabilityType")]
         [System.Obsolete]
         public double AvailabilityType { get; set; }
 
         /// <summary>
         /// While we will support this property for backward compatibility, it is recommended to use 'Availability' APIs instead.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("availabilities", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("availabilities")]
         [System.Obsolete]
         public System.Collections.Generic.ICollection<Availability> Availabilities { get; set; }
 
         /// <summary>
         /// Type of guest allowed
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("guestType", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("guestType")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<CalendarCreateDTOGuestType>))]
         public CalendarCreateDTOGuestType GuestType { get; set; }
 
         /// <summary>
         /// Consent label text
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("consentLabel", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("consentLabel")]
         public string ConsentLabel { get; set; }
 
         /// <summary>
         /// Calendar cover image URL
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("calendarCoverImage", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("calendarCoverImage")]
         public string CalendarCoverImage { get; set; }
 
         /// <summary>
         /// Look Busy Configuration
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("lookBusyConfig", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("lookBusyConfig")]
         public LookBusyConfiguration LookBusyConfig { get; set; }
 
         /// <summary>
         /// Maximum bookings per slot (per user). Maximum seats per slot in case of Class Booking Calendar.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("appointmentPerSlot", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("appointmentPerSlot")]
         public double AppointmentPerSlot { get; set; }
 
         /// <summary>
         /// Daily booking limit: appointments that can be booked per day. Unset = no limit; 0 allows none.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("appointmentPerDay", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("appointmentPerDay")]
         public double AppointmentPerDay { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -12962,26 +12959,26 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// Type of meeting location. zoom_conference/google_conference/ms_teams_conference is not supported in event calendar type
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("kind", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("kind")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<LocationConfigurationResponseKind>))]
         public LocationConfigurationResponseKind Kind { get; set; }
 
         /// <summary>
         /// Address for meeting location. Not applicable on "zoom_conference", "google_conference" and "ms_teams_conference" kind
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("location", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("location")]
         public string Location { get; set; }
 
         /// <summary>
         /// Unique ID used to select a specific meeting location
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("meetingId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("meetingId")]
         public string MeetingId { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -12997,46 +12994,46 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// User ID of the team member
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("userId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("userId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string UserId { get; set; }
 
         /// <summary>
         /// Priority of the team member for round robin
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("priority", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("priority")]
         public double Priority { get; set; }
 
         /// <summary>
         /// 🚨 Deprecated! Use `locationConfigurations.kind` instead.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("meetingLocationType", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("meetingLocationType")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<TeamMemberResponseMeetingLocationType>))]
         [System.Obsolete]
         public TeamMemberResponseMeetingLocationType MeetingLocationType { get; set; } = GHL.NET.V3.Calendars.TeamMemberResponseMeetingLocationType.Custom;
 
         /// <summary>
         /// 🚨 Deprecated! Use `locationConfigurations.location` instead.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("meetingLocation", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("meetingLocation")]
         [System.Obsolete]
         public string MeetingLocation { get; set; }
 
         /// <summary>
         /// Marks a user as primary. This property is required in case of collective booking calendars. Only one user can be primary.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("isPrimary", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("isPrimary")]
         public bool IsPrimary { get; set; }
 
         /// <summary>
         /// Meeting location configurations
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationConfigurations", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationConfigurations")]
         public System.Collections.Generic.ICollection<LocationConfigurationResponse> LocationConfigurations { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -13052,389 +13049,389 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// Should the created calendar be active or draft
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("isActive", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("isActive")]
         public bool IsActive { get; set; } = true;
 
         /// <summary>
         /// 🚨 Deprecated! Please use 'Calendar Notifications APIs' instead.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("notifications", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("notifications")]
         [System.Obsolete]
         public System.Collections.Generic.ICollection<CalendarNotification> Notifications { get; set; }
 
         /// <summary>
         /// Location ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string LocationId { get; set; }
 
         /// <summary>
         /// Group Id
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("groupId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("groupId")]
         public string GroupId { get; set; }
 
         /// <summary>
         /// Team members are for calendars of type: Round Robin, Collective, Class, Service. Personal calendar must have exactly one team member.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("teamMembers", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("teamMembers")]
         public System.Collections.Generic.ICollection<TeamMemberResponse> TeamMembers { get; set; }
 
         /// <summary>
         /// Event type for round robin distribution
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("eventType", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("eventType")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<CalendarDTOEventType>))]
         public CalendarDTOEventType EventType { get; set; } = GHL.NET.V3.Calendars.CalendarDTOEventType.RoundRobin_OptimizeForAvailability;
 
         /// <summary>
         /// Calendar name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Name { get; set; }
 
         /// <summary>
         /// Calendar description
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("description", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("description")]
         public string Description { get; set; }
 
         /// <summary>
         /// Legacy calendar slug. The booking page does not read it: set widgetSlug to change the booking link.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("slug", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("slug")]
         public string Slug { get; set; }
 
         /// <summary>
         /// Booking link slug: the booking page URL ends with /widget/bookings/{widgetSlug}. Must be unique.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("widgetSlug", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("widgetSlug")]
         public string WidgetSlug { get; set; }
 
         /// <summary>
         /// Calendar type
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("calendarType", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("calendarType")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<CalendarDTOCalendarType>))]
         public CalendarDTOCalendarType CalendarType { get; set; }
 
         /// <summary>
         /// Calendar widget type. Choose "default" for "neo" and "classic" for "classic" layout.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("widgetType", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("widgetType")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<CalendarDTOWidgetType>))]
         public CalendarDTOWidgetType WidgetType { get; set; } = GHL.NET.V3.Calendars.CalendarDTOWidgetType.Classic;
 
         /// <summary>
         /// Title for calendar events
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("eventTitle", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("eventTitle")]
         public string EventTitle { get; set; } = "{{contact.name}}";
 
         /// <summary>
         /// Color for calendar events in hex format
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("eventColor", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("eventColor")]
         public string EventColor { get; set; } = "#039be5";
 
         /// <summary>
         /// 🚨 Deprecated! Use `locationConfigurations.location` or `teamMembers[].locationConfigurations.location` instead.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("meetingLocation", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("meetingLocation")]
         [System.Obsolete]
         public string MeetingLocation { get; set; }
 
         /// <summary>
         /// Meeting location configuration for event calendar
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationConfigurations", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationConfigurations")]
         public System.Collections.Generic.ICollection<LocationConfigurationResponse> LocationConfigurations { get; set; }
 
         /// <summary>
         /// This controls the duration of the meeting
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("slotDuration", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("slotDuration")]
         [System.ComponentModel.DataAnnotations.Range(1D, double.MaxValue)]
         public double SlotDuration { get; set; }
 
         /// <summary>
         /// Unit for slot duration.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("slotDurationUnit", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("slotDurationUnit")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<CalendarDTOSlotDurationUnit>))]
         public CalendarDTOSlotDurationUnit SlotDurationUnit { get; set; }
 
         /// <summary>
         /// Multiple duration options for the calendar. Bookers can select their preferred meeting length. Max 3 options. Exactly one must be marked as default.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("durationOptions", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("durationOptions")]
         public System.Collections.Generic.ICollection<DurationOptionDto> DurationOptions { get; set; }
 
         /// <summary>
         /// Slot interval reflects the amount of time the between booking slots that will be shown in the calendar.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("slotInterval", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("slotInterval")]
         [System.ComponentModel.DataAnnotations.Range(1D, double.MaxValue)]
         public double SlotInterval { get; set; }
 
         /// <summary>
         /// Unit for slot interval.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("slotIntervalUnit", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("slotIntervalUnit")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<CalendarDTOSlotIntervalUnit>))]
         public CalendarDTOSlotIntervalUnit SlotIntervalUnit { get; set; }
 
         /// <summary>
         /// Buffer after each meeting: extra time blocked after an appointment, to wrap up. Unit: slotBufferUnit.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("slotBuffer", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("slotBuffer")]
         public double SlotBuffer { get; set; }
 
         /// <summary>
         /// Unit for slot buffer.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("slotBufferUnit", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("slotBufferUnit")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<CalendarDTOSlotBufferUnit>))]
         public CalendarDTOSlotBufferUnit SlotBufferUnit { get; set; }
 
         /// <summary>
         /// Buffer before each meeting: extra time blocked before an appointment, to get ready. Unit: preBufferUnit.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("preBuffer", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("preBuffer")]
         public double PreBuffer { get; set; }
 
         /// <summary>
         /// Unit for pre-buffer.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("preBufferUnit", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("preBufferUnit")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<CalendarDTOPreBufferUnit>))]
         public CalendarDTOPreBufferUnit PreBufferUnit { get; set; }
 
         /// <summary>
         /// Deprecated: use appointmentPerSlot instead. Maximum bookings per slot (per user). Maximum seats per slot in case of Class Booking Calendar.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("appoinmentPerSlot", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("appoinmentPerSlot")]
         [System.Obsolete]
         public double AppoinmentPerSlot { get; set; }
 
         /// <summary>
         /// Deprecated: use appointmentPerDay instead. Daily booking limit (unset = no limit).
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("appoinmentPerDay", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("appoinmentPerDay")]
         [System.Obsolete]
         public double AppoinmentPerDay { get; set; }
 
         /// <summary>
         /// Minimum scheduling notice before a booking (unit: allowBookingAfterUnit). 0 = no minimum.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("allowBookingAfter", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("allowBookingAfter")]
         public double AllowBookingAfter { get; set; }
 
         /// <summary>
         /// Unit for minimum scheduling notice
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("allowBookingAfterUnit", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("allowBookingAfterUnit")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<CalendarDTOAllowBookingAfterUnit>))]
         public CalendarDTOAllowBookingAfterUnit AllowBookingAfterUnit { get; set; }
 
         /// <summary>
         /// Booking window: how far ahead bookings are allowed (unit: allowBookingForUnit). 0 = no limit.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("allowBookingFor", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("allowBookingFor")]
         public double AllowBookingFor { get; set; }
 
         /// <summary>
         /// Unit for controlling the duration for which booking would be allowed for
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("allowBookingForUnit", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("allowBookingForUnit")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<CalendarDTOAllowBookingForUnit>))]
         public CalendarDTOAllowBookingForUnit AllowBookingForUnit { get; set; }
 
         /// <summary>
         /// When true, only days with configured availability count toward the date range booking window
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("countAvailableDaysOnly", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("countAvailableDaysOnly")]
         public bool CountAvailableDaysOnly { get; set; } = false;
 
         /// <summary>
         /// While we will support this property for backward compatibility, it is recommended to use 'Availability' APIs instead. When no open hours are set, GET returns an empty object ({}). Leave the field out when sending a calendar read with GET back to create, or create rejects it.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("openHours", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("openHours")]
         [System.Obsolete]
         public System.Collections.Generic.ICollection<OpenHour> OpenHours { get; set; }
 
         /// <summary>
         /// Enable recurring appointments for the calendars. Please note that only one member should be added in the calendar to enable this
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("enableRecurring", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("enableRecurring")]
         public bool EnableRecurring { get; set; } = false;
 
         /// <summary>
         /// Recurring appointment configuration
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("recurring", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("recurring")]
         public Recurring Recurring { get; set; }
 
         /// <summary>
         /// Form ID to be used for booking
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("formId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("formId")]
         public string FormId { get; set; }
 
         /// <summary>
         /// Enable sticky contact assignment
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("stickyContact", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("stickyContact")]
         public bool StickyContact { get; set; }
 
         /// <summary>
         /// Whether payment mode is live
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("isLivePaymentMode", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("isLivePaymentMode")]
         public bool IsLivePaymentMode { get; set; }
 
         /// <summary>
         /// Auto-confirm appointments
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("autoConfirm", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("autoConfirm")]
         public bool AutoConfirm { get; set; } = true;
 
         /// <summary>
         /// Send alert emails to assigned team member
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("shouldSendAlertEmailsToAssignedMember", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("shouldSendAlertEmailsToAssignedMember")]
         public bool ShouldSendAlertEmailsToAssignedMember { get; set; }
 
         /// <summary>
         /// Alert email address
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("alertEmail", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("alertEmail")]
         public string AlertEmail { get; set; }
 
         /// <summary>
         /// Send Google invitation emails
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("googleInvitationEmails", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("googleInvitationEmails")]
         public bool GoogleInvitationEmails { get; set; } = false;
 
         /// <summary>
         /// Allow rescheduling of appointments
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("allowReschedule", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("allowReschedule")]
         public bool AllowReschedule { get; set; } = true;
 
         /// <summary>
         /// Allow cancellation of appointments
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("allowCancellation", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("allowCancellation")]
         public bool AllowCancellation { get; set; } = true;
 
         /// <summary>
         /// Assign contact to team member on booking
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("shouldAssignContactToTeamMember", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("shouldAssignContactToTeamMember")]
         public bool ShouldAssignContactToTeamMember { get; set; }
 
         /// <summary>
         /// Skip assigning contact if contact already exists
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("shouldSkipAssigningContactForExisting", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("shouldSkipAssigningContactForExisting")]
         public bool ShouldSkipAssigningContactForExisting { get; set; }
 
         /// <summary>
         /// Notes for the calendar
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("notes", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("notes")]
         public string Notes { get; set; }
 
         /// <summary>
         /// Facebook Pixel ID for tracking
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("pixelId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("pixelId")]
         public string PixelId { get; set; }
 
         /// <summary>
         /// Action after form submission
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("formSubmitType", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("formSubmitType")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<CalendarDTOFormSubmitType>))]
         public CalendarDTOFormSubmitType FormSubmitType { get; set; } = GHL.NET.V3.Calendars.CalendarDTOFormSubmitType.ThankYouMessage;
 
         /// <summary>
         /// Redirect URL after form submission
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("formSubmitRedirectURL", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("formSubmitRedirectURL")]
         public string FormSubmitRedirectURL { get; set; }
 
         /// <summary>
         /// Thank you message displayed after form submission
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("formSubmitThanksMessage", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("formSubmitThanksMessage")]
         public string FormSubmitThanksMessage { get; set; }
 
         /// <summary>
         /// While we will support this property for backward compatibility, it is not required anymore.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("availabilityType", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("availabilityType")]
         [System.Obsolete]
         public double AvailabilityType { get; set; }
 
         /// <summary>
         /// While we will support this property for backward compatibility, it is recommended to use 'Availability' APIs instead.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("availabilities", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("availabilities")]
         [System.Obsolete]
         public System.Collections.Generic.ICollection<Availability> Availabilities { get; set; }
 
         /// <summary>
         /// Type of guest allowed
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("guestType", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("guestType")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<CalendarDTOGuestType>))]
         public CalendarDTOGuestType GuestType { get; set; }
 
         /// <summary>
         /// Consent label text
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("consentLabel", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("consentLabel")]
         public string ConsentLabel { get; set; }
 
         /// <summary>
         /// Calendar cover image URL
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("calendarCoverImage", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("calendarCoverImage")]
         public string CalendarCoverImage { get; set; }
 
         /// <summary>
         /// Look Busy Configuration
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("lookBusyConfig", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("lookBusyConfig")]
         public LookBusyConfiguration LookBusyConfig { get; set; }
 
         /// <summary>
         /// Calendar ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Id { get; set; }
 
         /// <summary>
         /// Maximum bookings per slot (per user). Maximum seats per slot in case of Class Booking Calendar.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("appointmentPerSlot", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("appointmentPerSlot")]
         public double AppointmentPerSlot { get; set; }
 
         /// <summary>
         /// Daily booking limit: appointments that can be booked per day. Unset = no limit; 0 allows none.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("appointmentPerDay", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("appointmentPerDay")]
         public double AppointmentPerDay { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -13450,12 +13447,12 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// List of calendars
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("calendars", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("calendars")]
         public System.Collections.Generic.ICollection<CalendarDTO> Calendars { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -13471,13 +13468,13 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// Calendar details
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("calendar", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("calendar")]
         [System.ComponentModel.DataAnnotations.Required]
         public CalendarDTO Calendar { get; set; } = new CalendarDTO();
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -13493,32 +13490,32 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// Formulate the date string in the format of `&lt;YYYY-MM-DD in local timezone&gt;T00:00:00.000Z`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("date", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("date")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Date { get; set; }
 
         /// <summary>
         /// Available hours for the date
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("hours", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("hours")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<Hour> Hours { get; set; } = new System.Collections.ObjectModel.Collection<Hour>();
 
         /// <summary>
         /// Whether this availability is deleted
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("deleted", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("deleted")]
         public bool Deleted { get; set; } = false;
 
         /// <summary>
         /// The ID of the custom availability object. It is required while updating or deleting the existing custom date availability
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         public string Id { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -13534,360 +13531,360 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// 🚨 Deprecated! Please use 'Calendar Notifications APIs' instead.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("notifications", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("notifications")]
         [System.Obsolete]
         public System.Collections.Generic.ICollection<CalendarNotification> Notifications { get; set; }
 
         /// <summary>
         /// Group Id
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("groupId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("groupId")]
         public string GroupId { get; set; }
 
         /// <summary>
         /// Team members are required for calendars of type: Round Robin, Collective, Class, Service. Personal calendar must have exactly one team member. On update this replaces the whole list. Collective calendars: every update must include teamMembers, with at least one host isPrimary: true.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("teamMembers", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("teamMembers")]
         public System.Collections.Generic.ICollection<TeamMember> TeamMembers { get; set; }
 
         /// <summary>
         /// Event type for round robin distribution
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("eventType", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("eventType")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<CalendarUpdateDTOEventType>))]
         public CalendarUpdateDTOEventType EventType { get; set; }
 
         /// <summary>
         /// Calendar name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         public string Name { get; set; }
 
         /// <summary>
         /// Calendar description
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("description", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("description")]
         public string Description { get; set; }
 
         /// <summary>
         /// Legacy calendar slug. The booking page does not read it: set widgetSlug to change the booking link.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("slug", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("slug")]
         public string Slug { get; set; }
 
         /// <summary>
         /// Booking link slug: the booking page URL ends with /widget/bookings/{widgetSlug}. Must be unique.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("widgetSlug", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("widgetSlug")]
         public string WidgetSlug { get; set; }
 
         /// <summary>
         /// Calendar widget type. Choose "default" for "neo" and "classic" for "classic" layout.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("widgetType", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("widgetType")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<CalendarUpdateDTOWidgetType>))]
         public CalendarUpdateDTOWidgetType WidgetType { get; set; } = GHL.NET.V3.Calendars.CalendarUpdateDTOWidgetType.Classic;
 
         /// <summary>
         /// Title for calendar events
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("eventTitle", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("eventTitle")]
         public string EventTitle { get; set; }
 
         /// <summary>
         /// Color for calendar events in hex format
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("eventColor", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("eventColor")]
         public string EventColor { get; set; } = "#039be5";
 
         /// <summary>
         /// Meeting location configuration for event calendar
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationConfigurations", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationConfigurations")]
         public System.Collections.Generic.ICollection<LocationConfiguration> LocationConfigurations { get; set; }
 
         /// <summary>
         /// 🚨 Deprecated! Use `locationConfigurations.location` or `teamMembers[].locationConfigurations.location` instead.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("meetingLocation", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("meetingLocation")]
         [System.Obsolete]
         public string MeetingLocation { get; set; }
 
         /// <summary>
         /// This controls the duration of the meeting
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("slotDuration", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("slotDuration")]
         [System.ComponentModel.DataAnnotations.Range(1D, double.MaxValue)]
         public double SlotDuration { get; set; }
 
         /// <summary>
         /// Unit for slot duration.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("slotDurationUnit", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("slotDurationUnit")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<CalendarUpdateDTOSlotDurationUnit>))]
         public CalendarUpdateDTOSlotDurationUnit SlotDurationUnit { get; set; }
 
         /// <summary>
         /// Multiple duration options for the calendar. Bookers can select their preferred meeting length. Max 3 options. Exactly one must be marked as default.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("durationOptions", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("durationOptions")]
         public System.Collections.Generic.ICollection<DurationOptionDto> DurationOptions { get; set; }
 
         /// <summary>
         /// Unit for pre-buffer.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("preBufferUnit", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("preBufferUnit")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<CalendarUpdateDTOPreBufferUnit>))]
         public CalendarUpdateDTOPreBufferUnit PreBufferUnit { get; set; }
 
         /// <summary>
         /// Slot interval reflects the amount of time the between booking slots that will be shown in the calendar.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("slotInterval", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("slotInterval")]
         [System.ComponentModel.DataAnnotations.Range(1D, double.MaxValue)]
         public double SlotInterval { get; set; }
 
         /// <summary>
         /// Unit for slot interval.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("slotIntervalUnit", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("slotIntervalUnit")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<CalendarUpdateDTOSlotIntervalUnit>))]
         public CalendarUpdateDTOSlotIntervalUnit SlotIntervalUnit { get; set; }
 
         /// <summary>
         /// Buffer after each meeting: extra time blocked after an appointment, to wrap up. Unit: slotBufferUnit.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("slotBuffer", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("slotBuffer")]
         public double SlotBuffer { get; set; }
 
         /// <summary>
         /// Buffer before each meeting: extra time blocked before an appointment, to get ready. Unit: preBufferUnit.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("preBuffer", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("preBuffer")]
         public double PreBuffer { get; set; }
 
         /// <summary>
         /// Deprecated: use appointmentPerSlot instead. Maximum bookings per slot (per user)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("appoinmentPerSlot", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("appoinmentPerSlot")]
         [System.Obsolete]
         public double AppoinmentPerSlot { get; set; }
 
         /// <summary>
         /// Deprecated: use appointmentPerDay instead. Daily booking limit (unset = no limit).
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("appoinmentPerDay", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("appoinmentPerDay")]
         [System.Obsolete]
         public double AppoinmentPerDay { get; set; }
 
         /// <summary>
         /// Minimum scheduling notice before a booking (unit: allowBookingAfterUnit). 0 = no minimum.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("allowBookingAfter", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("allowBookingAfter")]
         public double AllowBookingAfter { get; set; }
 
         /// <summary>
         /// Unit for minimum scheduling notice
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("allowBookingAfterUnit", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("allowBookingAfterUnit")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<CalendarUpdateDTOAllowBookingAfterUnit>))]
         public CalendarUpdateDTOAllowBookingAfterUnit AllowBookingAfterUnit { get; set; }
 
         /// <summary>
         /// Booking window: how far ahead bookings are allowed (unit: allowBookingForUnit). 0 = no limit.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("allowBookingFor", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("allowBookingFor")]
         public double AllowBookingFor { get; set; }
 
         /// <summary>
         /// Unit for controlling the duration for which booking would be allowed for
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("allowBookingForUnit", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("allowBookingForUnit")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<CalendarUpdateDTOAllowBookingForUnit>))]
         public CalendarUpdateDTOAllowBookingForUnit AllowBookingForUnit { get; set; }
 
         /// <summary>
         /// When true, only days with configured availability count toward the date range booking window
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("countAvailableDaysOnly", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("countAvailableDaysOnly")]
         public bool CountAvailableDaysOnly { get; set; } = false;
 
         /// <summary>
         /// While we will support this property for backward compatibility, it is recommended to use 'Availability' APIs instead.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("openHours", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("openHours")]
         [System.Obsolete]
         public System.Collections.Generic.ICollection<OpenHour> OpenHours { get; set; }
 
         /// <summary>
         /// Enable recurring appointments for the calendars. Please note that only one member should be added in the calendar to enable this
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("enableRecurring", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("enableRecurring")]
         public bool EnableRecurring { get; set; } = false;
 
         /// <summary>
         /// Recurring appointment configuration
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("recurring", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("recurring")]
         public Recurring Recurring { get; set; }
 
         /// <summary>
         /// Form ID to be used for booking
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("formId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("formId")]
         public string FormId { get; set; }
 
         /// <summary>
         /// Enable sticky contact assignment
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("stickyContact", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("stickyContact")]
         public bool StickyContact { get; set; }
 
         /// <summary>
         /// Whether payment mode is live
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("isLivePaymentMode", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("isLivePaymentMode")]
         public bool IsLivePaymentMode { get; set; }
 
         /// <summary>
         /// Auto-confirm appointments
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("autoConfirm", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("autoConfirm")]
         public bool AutoConfirm { get; set; }
 
         /// <summary>
         /// Send alert emails to assigned team member
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("shouldSendAlertEmailsToAssignedMember", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("shouldSendAlertEmailsToAssignedMember")]
         public bool ShouldSendAlertEmailsToAssignedMember { get; set; }
 
         /// <summary>
         /// Alert email address
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("alertEmail", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("alertEmail")]
         public string AlertEmail { get; set; }
 
         /// <summary>
         /// Send Google invitation emails
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("googleInvitationEmails", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("googleInvitationEmails")]
         public bool GoogleInvitationEmails { get; set; }
 
         /// <summary>
         /// Allow rescheduling of appointments
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("allowReschedule", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("allowReschedule")]
         public bool AllowReschedule { get; set; }
 
         /// <summary>
         /// Allow cancellation of appointments
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("allowCancellation", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("allowCancellation")]
         public bool AllowCancellation { get; set; }
 
         /// <summary>
         /// Assign contact to team member on booking
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("shouldAssignContactToTeamMember", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("shouldAssignContactToTeamMember")]
         public bool ShouldAssignContactToTeamMember { get; set; }
 
         /// <summary>
         /// Skip assigning contact if contact already exists
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("shouldSkipAssigningContactForExisting", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("shouldSkipAssigningContactForExisting")]
         public bool ShouldSkipAssigningContactForExisting { get; set; }
 
         /// <summary>
         /// Notes for the calendar
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("notes", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("notes")]
         public string Notes { get; set; }
 
         /// <summary>
         /// Facebook Pixel ID for tracking
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("pixelId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("pixelId")]
         public string PixelId { get; set; }
 
         /// <summary>
         /// Action after form submission
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("formSubmitType", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("formSubmitType")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<CalendarUpdateDTOFormSubmitType>))]
         public CalendarUpdateDTOFormSubmitType FormSubmitType { get; set; } = GHL.NET.V3.Calendars.CalendarUpdateDTOFormSubmitType.ThankYouMessage;
 
         /// <summary>
         /// Redirect URL after form submission
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("formSubmitRedirectURL", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("formSubmitRedirectURL")]
         public string FormSubmitRedirectURL { get; set; }
 
         /// <summary>
         /// Thank you message displayed after form submission
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("formSubmitThanksMessage", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("formSubmitThanksMessage")]
         public string FormSubmitThanksMessage { get; set; }
 
         /// <summary>
         /// While we will support this property for backward compatibility, it is not required anymore.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("availabilityType", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("availabilityType")]
         [System.Obsolete]
         public double AvailabilityType { get; set; }
 
         /// <summary>
         /// While we will support this property for backward compatibility, it is recommended to use 'Availability' APIs instead.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("availabilities", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("availabilities")]
         [System.Obsolete]
         public System.Collections.Generic.ICollection<UpdateAvailability> Availabilities { get; set; }
 
         /// <summary>
         /// Type of guest allowed
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("guestType", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("guestType")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<CalendarUpdateDTOGuestType>))]
         public CalendarUpdateDTOGuestType GuestType { get; set; }
 
         /// <summary>
         /// Consent label text
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("consentLabel", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("consentLabel")]
         public string ConsentLabel { get; set; }
 
         /// <summary>
         /// Calendar cover image URL
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("calendarCoverImage", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("calendarCoverImage")]
         public string CalendarCoverImage { get; set; }
 
         /// <summary>
         /// Look Busy Configuration
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("lookBusyConfig", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("lookBusyConfig")]
         public LookBusyConfiguration LookBusyConfig { get; set; }
 
         /// <summary>
         /// Whether the calendar is active
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("isActive", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("isActive")]
         public bool IsActive { get; set; }
 
         /// <summary>
         /// Maximum bookings per slot (per user)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("appointmentPerSlot", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("appointmentPerSlot")]
         public double AppointmentPerSlot { get; set; }
 
         /// <summary>
         /// Daily booking limit: appointments that can be booked per day. Unset = no limit; 0 allows none.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("appointmentPerDay", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("appointmentPerDay")]
         public double AppointmentPerDay { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -13903,12 +13900,12 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// Success
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("success", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("success")]
         public bool Success { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -13924,12 +13921,12 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// Calendar event object
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("event", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("event")]
         public CalendarEventDTO Event { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -13944,7 +13941,7 @@ namespace GHL.NET.V3.Calendars
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -13960,12 +13957,12 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// Whether the event was successfully deleted
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("succeeded", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("succeeded")]
         public bool Succeeded { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -13981,18 +13978,18 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// ID of the user who created the note
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         public string Id { get; set; }
 
         /// <summary>
         /// Name of the user who created the note
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         public string Name { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -14008,42 +14005,42 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// Note ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         public string Id { get; set; }
 
         /// <summary>
         /// Note body content
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("body", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("body")]
         public string Body { get; set; }
 
         /// <summary>
         /// User ID of the note author
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("userId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("userId")]
         public string UserId { get; set; }
 
         /// <summary>
         /// Date the note was added
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("dateAdded", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("dateAdded")]
         public string DateAdded { get; set; }
 
         /// <summary>
         /// Contact ID associated with the note
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("contactId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("contactId")]
         public string ContactId { get; set; }
 
         /// <summary>
         /// User who created the note
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("createdBy", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("createdBy")]
         public NoteCreatedBySchema CreatedBy { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -14059,18 +14056,18 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// List of appointment notes
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("notes", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("notes")]
         public System.Collections.Generic.ICollection<GetNoteSchema> Notes { get; set; }
 
         /// <summary>
         /// Whether more notes are available
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("hasMore", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("hasMore")]
         public bool HasMore { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -14086,20 +14083,20 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// User ID of the note author. Send it to attribute the note: public API tokens carry no user, so without it the note has no author.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("userId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("userId")]
         public string UserId { get; set; }
 
         /// <summary>
         /// Note body
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("body", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("body")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         [System.ComponentModel.DataAnnotations.StringLength(5000)]
         public string Body { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -14115,12 +14112,12 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// The created or updated note
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("note", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("note")]
         public GetNoteSchema Note { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -14136,12 +14133,12 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// Whether the note was successfully deleted
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("success", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("success")]
         public bool Success { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -14157,65 +14154,65 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// Location ID of the resource
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string LocationId { get; set; }
 
         /// <summary>
         /// Name of the resource
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Name { get; set; }
 
         /// <summary>
         /// Type of the calendar resource
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("resourceType", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("resourceType")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<CalendarResourceByIdResponseDTOResourceType>))]
         public CalendarResourceByIdResponseDTOResourceType ResourceType { get; set; }
 
         /// <summary>
         /// Whether the resource is active
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("isActive", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("isActive")]
         public bool IsActive { get; set; }
 
         /// <summary>
         /// Description of the resource
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("description", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("description")]
         public string Description { get; set; }
 
         /// <summary>
         /// Quantity of the resource
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("quantity", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("quantity")]
         public double Quantity { get; set; }
 
         /// <summary>
         /// Indicates if the resource is out of service
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("outOfService", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("outOfService")]
         public double OutOfService { get; set; }
 
         /// <summary>
         /// Capacity of the resource
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("capacity", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("capacity")]
         public double Capacity { get; set; }
 
         /// <summary>
         /// Calendar IDs
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("calendarIds", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("calendarIds")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<string> CalendarIds { get; set; } = new System.Collections.ObjectModel.Collection<string>();
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -14231,37 +14228,37 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// Location ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationId")]
         public string LocationId { get; set; }
 
         /// <summary>
         /// Name of the calendar resource
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         public string Name { get; set; }
 
         /// <summary>
         /// Description of the calendar resource
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("description", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("description")]
         public string Description { get; set; }
 
         /// <summary>
         /// Quantity of the equipment.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("quantity", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("quantity")]
         public double Quantity { get; set; }
 
         /// <summary>
         /// Quantity of the out of service equipment.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("outOfService", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("outOfService")]
         public double OutOfService { get; set; }
 
         /// <summary>
         /// Capacity of the room.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("capacity", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("capacity")]
         public double Capacity { get; set; }
 
         /// <summary>
@@ -14271,16 +14268,16 @@ namespace GHL.NET.V3.Calendars
         /// <br/>    
         /// <br/>One room can be mapped with multiple service calendars.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("calendarIds", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("calendarIds")]
         [System.ComponentModel.DataAnnotations.MaxLength(100)]
         public System.Collections.Generic.ICollection<string> CalendarIds { get; set; }
 
-        [Newtonsoft.Json.JsonProperty("isActive", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("isActive")]
         public bool IsActive { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -14296,58 +14293,58 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// Location ID of the resource
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string LocationId { get; set; }
 
         /// <summary>
         /// Name of the resource
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Name { get; set; }
 
         /// <summary>
         /// Type of the calendar resource
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("resourceType", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("resourceType")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<CalendarResourceResponseDTOResourceType>))]
         public CalendarResourceResponseDTOResourceType ResourceType { get; set; }
 
         /// <summary>
         /// Whether the resource is active
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("isActive", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("isActive")]
         public bool IsActive { get; set; }
 
         /// <summary>
         /// Description of the resource
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("description", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("description")]
         public string Description { get; set; }
 
         /// <summary>
         /// Quantity of the resource
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("quantity", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("quantity")]
         public double Quantity { get; set; }
 
         /// <summary>
         /// Indicates if the resource is out of service
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("outOfService", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("outOfService")]
         public double OutOfService { get; set; }
 
         /// <summary>
         /// Capacity of the resource
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("capacity", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("capacity")]
         public double Capacity { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -14363,12 +14360,12 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// Success
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("success", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("success")]
         public bool Success { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -14384,40 +14381,40 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// Location ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string LocationId { get; set; }
 
         /// <summary>
         /// Name of the calendar resource
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Name { get; set; }
 
         /// <summary>
         /// Description of the calendar resource
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("description", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("description")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Description { get; set; }
 
         /// <summary>
         /// Quantity of the equipment.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("quantity", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("quantity")]
         public double Quantity { get; set; }
 
         /// <summary>
         /// Quantity of the out of service equipment.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("outOfService", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("outOfService")]
         public double OutOfService { get; set; }
 
         /// <summary>
         /// Capacity of the room.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("capacity", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("capacity")]
         public double Capacity { get; set; }
 
         /// <summary>
@@ -14427,14 +14424,14 @@ namespace GHL.NET.V3.Calendars
         /// <br/>    
         /// <br/>One room can be mapped with multiple service calendars.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("calendarIds", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("calendarIds")]
         [System.ComponentModel.DataAnnotations.Required]
         [System.ComponentModel.DataAnnotations.MaxLength(100)]
         public System.Collections.Generic.ICollection<string> CalendarIds { get; set; } = new System.Collections.ObjectModel.Collection<string>();
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -14450,19 +14447,19 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// How long before (reminder) or after (followup) the appointment; at least 1
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("timeOffset", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("timeOffset")]
         public double TimeOffset { get; set; }
 
         /// <summary>
         /// Unit of timeOffset
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("unit", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("unit")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<SchedulesDTOUnit>))]
         public SchedulesDTOUnit Unit { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -14478,99 +14475,99 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// Notification ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("_id", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("_id")]
         public string _id { get; set; }
 
         /// <summary>
         /// Who receives it. contact: the booked contact. guest: the appointment's guests. assignedUser: the appointment's host. emails: the addresses in additionalEmailIds. phoneNumbers: the numbers in additionalPhoneNumbers (SMS or WhatsApp). business: service and rental notifications only. In-app notifications go to selectedUsers.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("receiverType", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("receiverType")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<CalendarNotificationResponseDTOReceiverType>))]
         public CalendarNotificationResponseDTOReceiverType ReceiverType { get; set; }
 
         /// <summary>
         /// Additional email addresses to receive notifications
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("additionalEmailIds", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("additionalEmailIds")]
         public System.Collections.Generic.ICollection<string> AdditionalEmailIds { get; set; }
 
         /// <summary>
         /// Additional phone numbers to receive notifications
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("additionalPhoneNumbers", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("additionalPhoneNumbers")]
         public System.Collections.Generic.ICollection<string> AdditionalPhoneNumbers { get; set; }
 
         /// <summary>
         /// Channel: email, sms, whatsapp or inApp (in-app notification for users)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("channel", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("channel")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<CalendarNotificationResponseDTOChannel>))]
         public CalendarNotificationResponseDTOChannel Channel { get; set; }
 
         /// <summary>
         /// When it is sent. booked: an appointment becomes unconfirmed (new). confirmation: it becomes confirmed. cancellation: it is cancelled or marked invalid or no-show. reschedule: its time changes. reminder: before the appointment (beforeTime). followup: after it (afterTime). The visit-* types are for Field Services only.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("notificationType", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("notificationType")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<CalendarNotificationResponseDTONotificationType>))]
         public CalendarNotificationResponseDTONotificationType NotificationType { get; set; }
 
         /// <summary>
         /// Whether the notification is active
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("isActive", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("isActive")]
         public bool IsActive { get; set; }
 
         /// <summary>
         /// Additional WhatsApp numbers to receive notifications
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("additionalWhatsappNumbers", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("additionalWhatsappNumbers")]
         public System.Collections.Generic.ICollection<string> AdditionalWhatsappNumbers { get; set; }
 
         /// <summary>
         /// Template ID for the notification
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("templateId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("templateId")]
         public string TemplateId { get; set; }
 
         /// <summary>
         /// Notification body content
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("body", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("body")]
         public string Body { get; set; }
 
         /// <summary>
         /// Notification subject line
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("subject", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("subject")]
         public string Subject { get; set; }
 
         /// <summary>
         /// Time schedules after which follow-up notifications are sent
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("afterTime", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("afterTime")]
         public System.Collections.Generic.ICollection<SchedulesDTO> AfterTime { get; set; }
 
         /// <summary>
         /// Time schedules before which reminder notifications are sent
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("beforeTime", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("beforeTime")]
         public System.Collections.Generic.ICollection<SchedulesDTO> BeforeTime { get; set; }
 
         /// <summary>
         /// Selected user IDs for the notification
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("selectedUsers", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("selectedUsers")]
         public System.Collections.Generic.ICollection<string> SelectedUsers { get; set; }
 
         /// <summary>
         /// Whether the notification is deleted
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("deleted", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("deleted")]
         public bool Deleted { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -14586,102 +14583,102 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// Who receives it. contact: the booked contact. guest: the appointment's guests. assignedUser: the appointment's host. emails: the addresses in additionalEmailIds. phoneNumbers: the numbers in additionalPhoneNumbers (SMS or WhatsApp). business: service and rental notifications only. In-app notifications go to selectedUsers.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("receiverType", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("receiverType")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<CreateCalendarNotificationDTOReceiverType>))]
         public CreateCalendarNotificationDTOReceiverType ReceiverType { get; set; }
 
         /// <summary>
         /// Channel: email, sms, whatsapp or inApp (in-app notification for users)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("channel", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("channel")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<CreateCalendarNotificationDTOChannel>))]
         public CreateCalendarNotificationDTOChannel Channel { get; set; }
 
         /// <summary>
         /// When it is sent. booked: an appointment becomes unconfirmed (new). confirmation: it becomes confirmed. cancellation: it is cancelled or marked invalid or no-show. reschedule: its time changes. reminder: before the appointment (beforeTime). followup: after it (afterTime). The visit-* types are for Field Services only.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("notificationType", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("notificationType")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<CreateCalendarNotificationDTONotificationType>))]
         public CreateCalendarNotificationDTONotificationType NotificationType { get; set; }
 
         /// <summary>
         /// Is the notification active
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("isActive", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("isActive")]
         public bool IsActive { get; set; } = true;
 
         /// <summary>
         /// Template id: an email template (used instead of subject and body), or the WhatsApp template for whatsapp.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("templateId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("templateId")]
         public string TemplateId { get; set; }
 
         /// <summary>
         /// Message body for email or SMS. Not used for WhatsApp (templateId) or in-app notifications.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("body", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("body")]
         public string Body { get; set; }
 
         /// <summary>
         /// Email subject. Used only when body is set too: an email with a subject but no body sends the default subject and body. Not used for SMS, WhatsApp or in-app notifications.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("subject", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("subject")]
         public string Subject { get; set; }
 
         /// <summary>
         /// When to send a followup: up to 3 entries, each a separate send after the appointment ends. Only for notificationType followup.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("afterTime", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("afterTime")]
         public System.Collections.Generic.ICollection<SchedulesDTO> AfterTime { get; set; }
 
         /// <summary>
         /// When to send a reminder: up to 3 entries, each a separate send before the appointment starts. Only for notificationType reminder.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("beforeTime", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("beforeTime")]
         public System.Collections.Generic.ICollection<SchedulesDTO> BeforeTime { get; set; }
 
         /// <summary>
         /// Additional email addresses to receive notifications.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("additionalEmailIds", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("additionalEmailIds")]
         public System.Collections.Generic.ICollection<string> AdditionalEmailIds { get; set; }
 
         /// <summary>
         /// Additional phone numbers to receive notifications.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("additionalPhoneNumbers", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("additionalPhoneNumbers")]
         public System.Collections.Generic.ICollection<string> AdditionalPhoneNumbers { get; set; }
 
         /// <summary>
         /// Selected users for in-App and business email notifications. Supports user IDs and special keyword "sub_account_admin"
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("selectedUsers", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("selectedUsers")]
         public System.Collections.Generic.ICollection<string> SelectedUsers { get; set; }
 
         /// <summary>
         /// from address for email notification
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("fromAddress", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("fromAddress")]
         public string FromAddress { get; set; }
 
         /// <summary>
         /// from name for email/sms notification
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("fromName", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("fromName")]
         public string FromName { get; set; }
 
         /// <summary>
         /// from number for sms notification
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("fromNumber", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("fromNumber")]
         public string FromNumber { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -14697,105 +14694,105 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// Who receives it. contact: the booked contact. guest: the appointment's guests. assignedUser: the appointment's host. emails: the addresses in additionalEmailIds. phoneNumbers: the numbers in additionalPhoneNumbers (SMS or WhatsApp). business: service and rental notifications only. In-app notifications go to selectedUsers.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("receiverType", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("receiverType")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<UpdateCalendarNotificationsDTOReceiverType>))]
         public UpdateCalendarNotificationsDTOReceiverType ReceiverType { get; set; }
 
         /// <summary>
         /// Additional email addresses to receive notifications.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("additionalEmailIds", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("additionalEmailIds")]
         public System.Collections.Generic.ICollection<string> AdditionalEmailIds { get; set; }
 
         /// <summary>
         /// Additional phone numbers to receive notifications.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("additionalPhoneNumbers", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("additionalPhoneNumbers")]
         public System.Collections.Generic.ICollection<string> AdditionalPhoneNumbers { get; set; }
 
         /// <summary>
         /// Selected users for in-App and business email notifications. Supports user IDs and special keyword "sub_account_admin"
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("selectedUsers", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("selectedUsers")]
         public System.Collections.Generic.ICollection<string> SelectedUsers { get; set; }
 
         /// <summary>
         /// Channel: email, sms, whatsapp or inApp (in-app notification for users)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("channel", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("channel")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<UpdateCalendarNotificationsDTOChannel>))]
         public UpdateCalendarNotificationsDTOChannel Channel { get; set; }
 
         /// <summary>
         /// When it is sent. booked: an appointment becomes unconfirmed (new). confirmation: it becomes confirmed. cancellation: it is cancelled or marked invalid or no-show. reschedule: its time changes. reminder: before the appointment (beforeTime). followup: after it (afterTime). The visit-* types are for Field Services only.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("notificationType", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("notificationType")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<UpdateCalendarNotificationsDTONotificationType>))]
         public UpdateCalendarNotificationsDTONotificationType NotificationType { get; set; }
 
         /// <summary>
         /// Is the notification active
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("isActive", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("isActive")]
         public bool IsActive { get; set; } = true;
 
         /// <summary>
         /// true deletes the notification (soft delete). Leave out to keep it.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("deleted", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("deleted")]
         public bool Deleted { get; set; } = false;
 
         /// <summary>
         /// Template id: an email template (used instead of subject and body), or the WhatsApp template for whatsapp.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("templateId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("templateId")]
         public string TemplateId { get; set; }
 
         /// <summary>
         /// Message body for email or SMS. Not used for WhatsApp (templateId) or in-app notifications.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("body", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("body")]
         public string Body { get; set; }
 
         /// <summary>
         /// Email subject. Used only when body is set too: an email with a subject but no body sends the default subject and body. Not used for SMS, WhatsApp or in-app notifications.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("subject", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("subject")]
         public string Subject { get; set; }
 
         /// <summary>
         /// When to send a followup: up to 3 entries, each a separate send after the appointment ends. Only for notificationType followup.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("afterTime", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("afterTime")]
         public System.Collections.Generic.ICollection<SchedulesDTO> AfterTime { get; set; }
 
         /// <summary>
         /// When to send a reminder: up to 3 entries, each a separate send before the appointment starts. Only for notificationType reminder.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("beforeTime", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("beforeTime")]
         public System.Collections.Generic.ICollection<SchedulesDTO> BeforeTime { get; set; }
 
         /// <summary>
         /// From address for email notification
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("fromAddress", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("fromAddress")]
         public string FromAddress { get; set; }
 
         /// <summary>
         /// from number for sms notification
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("fromNumber", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("fromNumber")]
         public string FromNumber { get; set; }
 
         /// <summary>
         /// From name for email/sms notification
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("fromName", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("fromName")]
         public string FromName { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -14811,13 +14808,13 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// Result of delete/update operation
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -14833,7 +14830,7 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// Start time, HH:MM 24-hour, in the schedule timezone
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("from", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("from")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         [System.ComponentModel.DataAnnotations.RegularExpression(@"^([01]?[0-9]|2[0-3]):[0-5][0-9]$")]
         public string From { get; set; }
@@ -14841,14 +14838,14 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// End time, HH:MM 24-hour, in the schedule timezone; after the start (00:00 = midnight)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("to", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("to")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         [System.ComponentModel.DataAnnotations.RegularExpression(@"^([01]?[0-9]|2[0-3]):[0-5][0-9]$")]
         public string To { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -14864,34 +14861,34 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// wday: weekly hours for one day of the week (set day). date: hours for one date (set date); they replace that weekday's hours on that date.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("type", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("type")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<ScheduleRuleDTOType>))]
         public ScheduleRuleDTOType Type { get; set; }
 
         /// <summary>
         /// Time ranges for that day, e.g. 09:00-12:00 and 13:00-17:00. Empty on a date rule: unavailable that date (a holiday or day off).
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("intervals", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("intervals")]
         public System.Collections.Generic.ICollection<ScheduleIntervalDTO> Intervals { get; set; }
 
         /// <summary>
         /// The date, YYYY-MM-DD (date rules only). At most one rule per date.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("date", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("date")]
         [System.ComponentModel.DataAnnotations.RegularExpression(@"^\d{4}-\d{2}-\d{2}$")]
         public string Date { get; set; }
 
         /// <summary>
         /// Day of the week (wday rules only). At most one rule per day.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("day", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("day")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<ScheduleRuleDTODay>))]
         public ScheduleRuleDTODay Day { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -14907,74 +14904,74 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// Unique identifier for the schedule
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Id { get; set; }
 
         /// <summary>
         /// Human-readable name for the schedule
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Name { get; set; }
 
         /// <summary>
         /// Location ID where this schedule applies
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string LocationId { get; set; }
 
         /// <summary>
         /// The full set of rules: one wday rule per working day, plus date rules for dates that differ. A weekday with no rule is unavailable.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("rules", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("rules")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<ScheduleRuleDTO> Rules { get; set; } = new System.Collections.ObjectModel.Collection<ScheduleRuleDTO>();
 
         /// <summary>
         /// Timezone for the schedule (IANA timezone identifier)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("timezone", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("timezone")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Timezone { get; set; }
 
         /// <summary>
         /// ISO date string when the schedule was created
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("dateAdded", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("dateAdded")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string DateAdded { get; set; }
 
         /// <summary>
         /// ISO date string when the schedule was last updated
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("dateUpdated", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("dateUpdated")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string DateUpdated { get; set; }
 
         /// <summary>
         /// The user whose working hours these are (a host of the calendars in calendarIds)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("userId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("userId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string UserId { get; set; }
 
         /// <summary>
         /// Calendars these hours apply to. Each must be a non-event calendar with this user on its team. One schedule can apply to several calendars: changing it changes all of them.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("calendarIds", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("calendarIds")]
         public System.Collections.Generic.ICollection<string> CalendarIds { get; set; }
 
         /// <summary>
         /// Whether the schedule has been deleted
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("deleted", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("deleted")]
         public bool Deleted { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -14990,13 +14987,13 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// Array of schedules
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("schedules", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("schedules")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<ScheduleObjectResponseDTO> Schedules { get; set; } = new System.Collections.ObjectModel.Collection<ScheduleObjectResponseDTO>();
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -15012,13 +15009,13 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// Schedule
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("schedule", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("schedule")]
         [System.ComponentModel.DataAnnotations.Required]
         public ScheduleObjectResponseDTO Schedule { get; set; } = new ScheduleObjectResponseDTO();
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -15034,46 +15031,46 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// The full set of rules: one wday rule per working day, plus date rules for dates that differ. A weekday with no rule is unavailable.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("rules", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("rules")]
         public System.Collections.Generic.ICollection<ScheduleRuleDTO> Rules { get; set; }
 
         /// <summary>
         /// Timezone for the schedule (IANA timezone identifier)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("timezone", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("timezone")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Timezone { get; set; }
 
         /// <summary>
         /// Location ID where this schedule applies
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string LocationId { get; set; }
 
         /// <summary>
         /// Human-readable name for the schedule
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Name { get; set; }
 
         /// <summary>
         /// The user whose working hours these are (a host of the calendars in calendarIds)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("userId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("userId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string UserId { get; set; }
 
         /// <summary>
         /// Calendars these hours apply to. Each must be a non-event calendar with this user on its team. One schedule can apply to several calendars: changing it changes all of them.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("calendarIds", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("calendarIds")]
         public System.Collections.Generic.ICollection<string> CalendarIds { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -15089,24 +15086,24 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// Human-readable name for the schedule
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         public string Name { get; set; }
 
         /// <summary>
         /// Replaces the whole list of rules: to change one day, read the schedule and send every rule with that change. One wday rule per working day, plus date rules for dates that differ.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("rules", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("rules")]
         public System.Collections.Generic.ICollection<ScheduleRuleDTO> Rules { get; set; }
 
         /// <summary>
         /// Updated timezone for the schedule (IANA timezone identifier)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("timezone", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("timezone")]
         public string Timezone { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -15122,20 +15119,20 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// The full set of rules: one wday rule per working day, plus date rules for dates that differ. A weekday with no rule is unavailable.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("rules", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("rules")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<ScheduleRuleDTO> Rules { get; set; } = new System.Collections.ObjectModel.Collection<ScheduleRuleDTO>();
 
         /// <summary>
         /// Timezone for the schedule (IANA timezone identifier)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("timezone", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("timezone")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Timezone { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -15151,39 +15148,39 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// Timezone for the schedule (IANA timezone identifier)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("timezone", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("timezone")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Timezone { get; set; }
 
         /// <summary>
         /// The full set of rules: one wday rule per working day, plus date rules for dates that differ. A weekday with no rule is unavailable.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("rules", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("rules")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<ScheduleRuleDTO> Rules { get; set; } = new System.Collections.ObjectModel.Collection<ScheduleRuleDTO>();
 
         /// <summary>
         /// Calendar ID associated with the schedule
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("calendarId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("calendarId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string CalendarId { get; set; }
 
         /// <summary>
         /// Information about who created the schedule
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("dateAdded", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("dateAdded")]
         public string DateAdded { get; set; }
 
         /// <summary>
         /// Information about who last updated the schedule
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("dateUpdated", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("dateUpdated")]
         public string DateUpdated { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -15199,13 +15196,13 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// The event calendar schedule
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("schedule", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("schedule")]
         [System.ComponentModel.DataAnnotations.Required]
         public EventCalendarScheduleResponseDTO Schedule { get; set; } = new EventCalendarScheduleResponseDTO();
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -15221,18 +15218,18 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// Replaces the whole list of rules: to change one day, read the schedule and send every rule with that change. One wday rule per working day, plus date rules for dates that differ.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("rules", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("rules")]
         public System.Collections.Generic.ICollection<ScheduleRuleDTO> Rules { get; set; }
 
         /// <summary>
         /// Updated timezone for the schedule (IANA timezone identifier)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("timezone", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("timezone")]
         public string Timezone { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -15245,15 +15242,15 @@ namespace GHL.NET.V3.Calendars
     public partial class BadRequestDTO
     {
 
-        [Newtonsoft.Json.JsonProperty("statusCode", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("statusCode")]
         public double StatusCode { get; set; }
 
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         public string Message { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -15266,18 +15263,18 @@ namespace GHL.NET.V3.Calendars
     public partial class UnauthorizedDTO
     {
 
-        [Newtonsoft.Json.JsonProperty("statusCode", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("statusCode")]
         public double StatusCode { get; set; }
 
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         public string Message { get; set; }
 
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         public string Error { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -15290,18 +15287,18 @@ namespace GHL.NET.V3.Calendars
     public partial class UnprocessableDTO
     {
 
-        [Newtonsoft.Json.JsonProperty("statusCode", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("statusCode")]
         public double StatusCode { get; set; }
 
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         public System.Collections.Generic.ICollection<string> Message { get; set; }
 
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         public string Error { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -15908,12 +15905,12 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// Whether the deletion was successful
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("success", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("success")]
         public bool Success { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -15929,12 +15926,12 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// Whether the operation was successful
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("success", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("success")]
         public bool Success { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -15950,12 +15947,12 @@ namespace GHL.NET.V3.Calendars
         /// <summary>
         /// Whether the operation was successful
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("success", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("success")]
         public bool Success { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }

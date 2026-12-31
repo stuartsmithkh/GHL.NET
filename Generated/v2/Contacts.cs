@@ -996,8 +996,8 @@ namespace GHL.NET.V2.Contacts
         #pragma warning restore 8618
 
         private System.Net.Http.HttpClient _httpClient;
-        private static System.Lazy<Newtonsoft.Json.JsonSerializerSettings> _settings = new System.Lazy<Newtonsoft.Json.JsonSerializerSettings>(CreateSerializerSettings, true);
-        private Newtonsoft.Json.JsonSerializerSettings _instanceSettings;
+        private static System.Lazy<System.Text.Json.JsonSerializerOptions> _settings = new System.Lazy<System.Text.Json.JsonSerializerOptions>(CreateSerializerSettings, true);
+        private System.Text.Json.JsonSerializerOptions _instanceSettings;
 
     #pragma warning disable CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider declaring as nullable.
         public ContactsClient(System.Net.Http.HttpClient httpClient)
@@ -1008,9 +1008,9 @@ namespace GHL.NET.V2.Contacts
             Initialize();
         }
 
-        private static Newtonsoft.Json.JsonSerializerSettings CreateSerializerSettings()
+        private static System.Text.Json.JsonSerializerOptions CreateSerializerSettings()
         {
-            var settings = new Newtonsoft.Json.JsonSerializerSettings();
+            var settings = new System.Text.Json.JsonSerializerOptions();
             UpdateJsonSerializerSettings(settings);
             return settings;
         }
@@ -1026,9 +1026,9 @@ namespace GHL.NET.V2.Contacts
             }
         }
 
-        protected Newtonsoft.Json.JsonSerializerSettings JsonSerializerSettings { get { return _instanceSettings ?? _settings.Value; } }
+        protected System.Text.Json.JsonSerializerOptions JsonSerializerSettings { get { return _instanceSettings ?? _settings.Value; } }
 
-        static partial void UpdateJsonSerializerSettings(Newtonsoft.Json.JsonSerializerSettings settings);
+        static partial void UpdateJsonSerializerSettings(System.Text.Json.JsonSerializerOptions settings);
 
         partial void Initialize();
 
@@ -1075,8 +1075,8 @@ namespace GHL.NET.V2.Contacts
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("POST");
@@ -1334,8 +1334,8 @@ namespace GHL.NET.V2.Contacts
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("POST");
@@ -1605,8 +1605,8 @@ namespace GHL.NET.V2.Contacts
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("POST");
@@ -1879,8 +1879,8 @@ namespace GHL.NET.V2.Contacts
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("PUT");
@@ -2162,8 +2162,8 @@ namespace GHL.NET.V2.Contacts
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("PUT");
@@ -2437,8 +2437,8 @@ namespace GHL.NET.V2.Contacts
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("POST");
@@ -2577,8 +2577,8 @@ namespace GHL.NET.V2.Contacts
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("DELETE");
@@ -2848,8 +2848,8 @@ namespace GHL.NET.V2.Contacts
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("POST");
@@ -3136,8 +3136,8 @@ namespace GHL.NET.V2.Contacts
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("PUT");
@@ -3422,8 +3422,8 @@ namespace GHL.NET.V2.Contacts
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("POST");
@@ -3546,8 +3546,8 @@ namespace GHL.NET.V2.Contacts
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("POST");
@@ -3842,8 +3842,8 @@ namespace GHL.NET.V2.Contacts
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("PUT");
@@ -4164,8 +4164,8 @@ namespace GHL.NET.V2.Contacts
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("POST");
@@ -4524,8 +4524,8 @@ namespace GHL.NET.V2.Contacts
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("POST");
@@ -4664,8 +4664,8 @@ namespace GHL.NET.V2.Contacts
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("DELETE");
@@ -5223,8 +5223,8 @@ namespace GHL.NET.V2.Contacts
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("POST");
@@ -5369,8 +5369,8 @@ namespace GHL.NET.V2.Contacts
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("DELETE");
@@ -5509,8 +5509,8 @@ namespace GHL.NET.V2.Contacts
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("POST");
@@ -5854,10 +5854,10 @@ namespace GHL.NET.V2.Contacts
                 var responseText = await ReadAsStringAsync(response.Content, cancellationToken).ConfigureAwait(false);
                 try
                 {
-                    var typedBody = Newtonsoft.Json.JsonConvert.DeserializeObject<T>(responseText, JsonSerializerSettings);
+                    var typedBody = System.Text.Json.JsonSerializer.Deserialize<T>(responseText, JsonSerializerSettings);
                     return new ObjectResponseResult<T>(typedBody, responseText);
                 }
-                catch (Newtonsoft.Json.JsonException exception)
+                catch (System.Text.Json.JsonException exception)
                 {
                     var message = "Could not deserialize the response body string as " + typeof(T).FullName + ".";
                     throw new ApiException(message, (int)response.StatusCode, responseText, headers, exception);
@@ -5868,15 +5868,12 @@ namespace GHL.NET.V2.Contacts
                 try
                 {
                     using (var responseStream = await ReadAsStreamAsync(response.Content, cancellationToken).ConfigureAwait(false))
-                    using (var streamReader = new System.IO.StreamReader(responseStream))
-                    using (var jsonTextReader = new Newtonsoft.Json.JsonTextReader(streamReader))
                     {
-                        var serializer = Newtonsoft.Json.JsonSerializer.Create(JsonSerializerSettings);
-                        var typedBody = serializer.Deserialize<T>(jsonTextReader);
+                        var typedBody = await System.Text.Json.JsonSerializer.DeserializeAsync<T>(responseStream, JsonSerializerSettings, cancellationToken).ConfigureAwait(false);
                         return new ObjectResponseResult<T>(typedBody, string.Empty);
                     }
                 }
-                catch (Newtonsoft.Json.JsonException exception)
+                catch (System.Text.Json.JsonException exception)
                 {
                     var message = "Could not deserialize the response body stream as " + typeof(T).FullName + ".";
                     throw new ApiException(message, (int)response.StatusCode, string.Empty, headers, exception);
@@ -5946,13 +5943,13 @@ namespace GHL.NET.V2.Contacts
         /// <summary>
         /// Location Id to search in. **Required.**
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationId")]
         public string LocationId { get; set; }
 
         /// <summary>
         /// Number of contacts per page. **Required.** Maximum 500.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("pageLimit", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("pageLimit")]
         [System.ComponentModel.DataAnnotations.Range(double.MinValue, 500D)]
         public double PageLimit { get; set; }
 
@@ -5962,7 +5959,7 @@ namespace GHL.NET.V2.Contacts
         /// <br/>- To go past 10,000 records, use `searchAfter`.
         /// <br/>- ⚠️ `page` is ignored when `searchAfter` is a non-empty array: results start right after the cursor. Send one or the other.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("page", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("page")]
         public double Page { get; set; }
 
         /// <summary>
@@ -5978,13 +5975,13 @@ namespace GHL.NET.V2.Contacts
         /// <br/>
         /// <br/>• If the response has no contacts, you have reached the end.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("searchAfter", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("searchAfter")]
         public System.Collections.Generic.ICollection<string> SearchAfter { get; set; }
 
         /// <summary>
         /// Text to search for. It is matched against the contact fields marked searchable in the location's Custom Fields Settings. For email and phone, it also matches additional emails and phone numbers. Maximum 75 characters.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("query", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("query")]
         [System.ComponentModel.DataAnnotations.StringLength(75)]
         public string Query { get; set; }
 
@@ -6041,19 +6038,19 @@ namespace GHL.NET.V2.Contacts
         /// <br/>- **Pagination:** To get the next page, pass the `searchAfter` value of the last returned contact unchanged. Results are not a snapshot, so contacts updated during pagination may appear more than once. To resume a later sync, filter by `dateUpdated` again instead of reusing an old `searchAfter`.
         /// <br/>- **Deletions:** Deleted contacts are excluded from results. Use the [ContactDelete](/docs/webhook/ContactDelete) webhook to track deletions. If a deleted contact is restored, its `dateUpdated` changes and the next sync returns it.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("filters", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("filters")]
         public System.Collections.Generic.ICollection<Filters> Filters { get; set; }
 
         /// <summary>
         /// Sort order, applied in the order given. Contacts that tie are ordered by id, so `searchAfter` paging is stable.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("sort", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("sort")]
         public System.Collections.Generic.ICollection<Sort> Sort { get; set; }
 
         /// <summary>
         /// Only contacts assigned to this user. The same as a `filters` item on `assignedTo` with operator `eq`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("assignedTo", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("assignedTo")]
         public string AssignedTo { get; set; }
 
         /// <summary>
@@ -6096,12 +6093,12 @@ namespace GHL.NET.V2.Contacts
         /// <br/>}
         /// <br/>```
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("fastPagination", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("fastPagination")]
         public bool FastPagination { get; set; } = false;
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -6117,7 +6114,7 @@ namespace GHL.NET.V2.Contacts
         /// <summary>
         /// Unique identifier of the custom field
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         public string Id { get; set; }
 
         /// <summary>
@@ -6129,12 +6126,12 @@ namespace GHL.NET.V2.Contacts
         /// <br/>- **Object:** File upload (see the file upload format in the request), and textbox list (option identifier to text).
         /// <br/>- **Signature:** the image URL as a string, or an object with the image URL in `url`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("value", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("value")]
         public string Value { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -6150,12 +6147,12 @@ namespace GHL.NET.V2.Contacts
         /// <summary>
         /// Additional email address
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("email", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("email")]
         public string Email { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -6171,18 +6168,18 @@ namespace GHL.NET.V2.Contacts
         /// <summary>
         /// Additional phone number
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("phone", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("phone")]
         public string Phone { get; set; }
 
         /// <summary>
         /// Label for the additional phone (e.g. Home, Work)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("phoneLabel", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("phoneLabel")]
         public string PhoneLabel { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -6198,246 +6195,246 @@ namespace GHL.NET.V2.Contacts
         /// <summary>
         /// Unique identifier of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         public string Id { get; set; }
 
         /// <summary>
         /// Label for the phone number type
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("phoneLabel", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("phoneLabel")]
         public string PhoneLabel { get; set; }
 
         /// <summary>
         /// Country of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("country", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("country")]
         public string Country { get; set; }
 
         /// <summary>
         /// Street address of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("address", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("address")]
         public string Address { get; set; }
 
         /// <summary>
         /// Source from which the contact was created
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("source", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("source")]
         public string Source { get; set; }
 
         /// <summary>
         /// Contact type classification
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("type", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("type")]
         public string Type { get; set; }
 
         /// <summary>
         /// Location Id the contact belongs to
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationId")]
         public string LocationId { get; set; }
 
         /// <summary>
         /// Global Do Not Disturb switch for all channels; always returned, `false` when never set, and when `true` every channel is blocked irrespective of current `dndSettings`
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("dnd", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("dnd")]
         public bool Dnd { get; set; }
 
         /// <summary>
         /// State of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("state", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("state")]
         public string State { get; set; }
 
         /// <summary>
         /// Business name associated with the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("businessName", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("businessName")]
         public string BusinessName { get; set; }
 
         /// <summary>
         /// List of custom field values for the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("customFields", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("customFields")]
         public System.Collections.Generic.ICollection<CustomFieldSchema> CustomFields { get; set; }
 
         /// <summary>
         /// List of tags associated with the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("tags", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("tags")]
         public System.Collections.Generic.ICollection<string> Tags { get; set; }
 
         /// <summary>
         /// Date and time the contact was added (ISO 8601)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("dateAdded", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("dateAdded")]
         public string DateAdded { get; set; }
 
         /// <summary>
         /// Additional email addresses of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("additionalEmails", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("additionalEmails")]
         public System.Collections.Generic.ICollection<ContactAdditionalEmail> AdditionalEmails { get; set; }
 
         /// <summary>
         /// Phone number of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("phone", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("phone")]
         public string Phone { get; set; }
 
         /// <summary>
         /// Company name of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("companyName", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("companyName")]
         public string CompanyName { get; set; }
 
         /// <summary>
         /// Additional phone numbers of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("additionalPhones", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("additionalPhones")]
         public System.Collections.Generic.ICollection<ContactAdditionalPhone> AdditionalPhones { get; set; }
 
         /// <summary>
         /// Date and time the contact was last updated (ISO 8601)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("dateUpdated", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("dateUpdated")]
         public string DateUpdated { get; set; }
 
         /// <summary>
         /// Date and time of the last conversation activity on the contact (ISO 8601)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("lastActivity", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("lastActivity")]
         public string LastActivity { get; set; }
 
         /// <summary>
         /// City of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("city", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("city")]
         public string City { get; set; }
 
         /// <summary>
         /// Date of birth of the contact (ISO 8601)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("dateOfBirth", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("dateOfBirth")]
         public string DateOfBirth { get; set; }
 
         /// <summary>
         /// First name of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("firstName", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("firstName")]
         public string FirstName { get; set; }
 
         /// <summary>
         /// Last name of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("lastName", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("lastName")]
         public string LastName { get; set; }
 
         /// <summary>
         /// Lowercase version of the contact first name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("firstNameLowerCase", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("firstNameLowerCase")]
         public string FirstNameLowerCase { get; set; }
 
         /// <summary>
         /// Lowercase version of the contact last name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("lastNameLowerCase", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("lastNameLowerCase")]
         public string LastNameLowerCase { get; set; }
 
         /// <summary>
         /// Email address of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("email", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("email")]
         public string Email { get; set; }
 
         /// <summary>
         /// User Id assigned to the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("assignedTo", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("assignedTo")]
         public string AssignedTo { get; set; }
 
         /// <summary>
         /// List of user Ids following this contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("followers", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("followers")]
         public System.Collections.Generic.ICollection<string> Followers { get; set; }
 
         /// <summary>
         /// Whether the contact email is valid
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("validEmail", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("validEmail")]
         public bool ValidEmail { get; set; }
 
         /// <summary>
         /// Per-channel DND settings, keyed by channel (`Call`, `Email`, `SMS`, `WhatsApp`, `GMB`, `FB`, `RCS`) on every Version, each with `status`, `message` and `code`; an empty object when never set, and a missing channel means `inactive`
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("dndSettings", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("dndSettings")]
         public object DndSettings { get; set; }
 
         /// <summary>
         /// Do Not Disturb for inbound communication from the contact, independent of `dnd` and `dndSettings`; an empty object when never set, and when `all` is `active` inbound calls and SMS from the contact are blocked
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("inboundDndSettings", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("inboundDndSettings")]
         public object InboundDndSettings { get; set; }
 
         /// <summary>
         /// Website URL of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("website", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("website")]
         public string Website { get; set; }
 
         /// <summary>
         /// Full name of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("contactName", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("contactName")]
         public string ContactName { get; set; }
 
         /// <summary>
         /// Timezone of the contact (IANA time zone name)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("timezone", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("timezone")]
         public string Timezone { get; set; }
 
         /// <summary>
         /// First-touch attribution source details for the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("attributionSource", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("attributionSource")]
         public AttributionSource2 AttributionSource { get; set; }
 
         /// <summary>
         /// Last-touch attribution source details for the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("lastAttributionSource", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("lastAttributionSource")]
         public LastAttributionSource LastAttributionSource { get; set; }
 
         /// <summary>
         /// List of opportunities associated with the contact, each with `id`, `pipeline_id`, `pipeline_stage_id`, `monetary_value` and `status`
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("opportunities", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("opportunities")]
         public System.Collections.Generic.ICollection<object> Opportunities { get; set; }
 
         /// <summary>
         /// Postal code of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("postalCode", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("postalCode")]
         public string PostalCode { get; set; }
 
         /// <summary>
         /// Business Id the contact is associated with
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("businessId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("businessId")]
         public string BusinessId { get; set; }
 
         /// <summary>
         /// Cursor values for Elasticsearch search-after pagination
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("searchAfter", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("searchAfter")]
         public System.Collections.Generic.ICollection<string> SearchAfter { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -6453,24 +6450,24 @@ namespace GHL.NET.V2.Contacts
         /// <summary>
         /// List of contacts matching the search criteria. Omitted when `pageLimit` is 0.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("contacts", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("contacts")]
         public System.Collections.Generic.ICollection<Contact> Contacts { get; set; }
 
         /// <summary>
         /// Total number of contacts matching the search criteria. Not returned when `fastPagination` is true; for the exact count, send the same filters without `fastPagination`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("total", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("total")]
         public double Total { get; set; }
 
         /// <summary>
         /// Returned only when `fastPagination` is true, in place of `total`. `true` when another page exists, `false` on the last page.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("hasMore", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("hasMore")]
         public bool HasMore { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -6486,115 +6483,115 @@ namespace GHL.NET.V2.Contacts
         /// <summary>
         /// Attribution source type
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("url", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("url")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Url { get; set; }
 
         /// <summary>
         /// Campaign name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("campaign", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("campaign")]
         public string Campaign { get; set; }
 
         /// <summary>
         /// UTM source parameter
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("utmSource", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("utmSource")]
         public string UtmSource { get; set; }
 
         /// <summary>
         /// UTM medium parameter
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("utmMedium", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("utmMedium")]
         public string UtmMedium { get; set; }
 
         /// <summary>
         /// UTM content parameter
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("utmContent", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("utmContent")]
         public string UtmContent { get; set; }
 
         /// <summary>
         /// Referrer URL
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("referrer", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("referrer")]
         public string Referrer { get; set; }
 
         /// <summary>
         /// Campaign Id
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("campaignId", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("campaignId")]
         public string CampaignId { get; set; }
 
         /// <summary>
         /// Facebook click identifier (the `fbclid` URL parameter)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("fbclid", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("fbclid")]
         public string Fbclid { get; set; }
 
         /// <summary>
         /// Google click Id
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("gclid", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("gclid")]
         public string Gclid { get; set; }
 
         /// <summary>
         /// Microsoft click Id
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("msclikid", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("msclikid")]
         public string Msclikid { get; set; }
 
         /// <summary>
         /// DoubleClick click Id
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("dclid", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("dclid")]
         public string Dclid { get; set; }
 
         /// <summary>
         /// Facebook click cookie (`_fbc`), in the form `fb.1.&lt;creation time in milliseconds&gt;.&lt;fbclid&gt;`
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("fbc", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("fbc")]
         public string Fbc { get; set; }
 
         /// <summary>
         /// Facebook browser cookie (`_fbp`), in the form `fb.1.&lt;creation time in milliseconds&gt;.&lt;random number&gt;`
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("fbp", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("fbp")]
         public string Fbp { get; set; }
 
         /// <summary>
         /// Identifier of the Facebook Pixel or Conversions API event, used to deduplicate the same event sent from the browser and the server
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("fbEventId", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("fbEventId")]
         public string FbEventId { get; set; }
 
         /// <summary>
         /// Browser user agent string
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("userAgent", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("userAgent")]
         public string UserAgent { get; set; }
 
         /// <summary>
         /// IP address of the visitor
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("ip", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("ip")]
         public string Ip { get; set; }
 
         /// <summary>
         /// Attribution medium (e.g. survey, funnel)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("medium", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("medium")]
         public string Medium { get; set; }
 
         /// <summary>
         /// Id of the attribution medium
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("mediumId", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("mediumId")]
         public string MediumId { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -6610,13 +6607,13 @@ namespace GHL.NET.V2.Contacts
         /// <summary>
         /// Additional Email
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("email", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("email")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Email { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -6632,20 +6629,20 @@ namespace GHL.NET.V2.Contacts
         /// <summary>
         /// Additional phone number of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("phone", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("phone")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Phone { get; set; }
 
         /// <summary>
         /// Label
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("phoneLabel", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("phoneLabel")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<ContactsAdditionalPhonesPayloadDtoPhoneLabel>))]
         public ContactsAdditionalPhonesPayloadDtoPhoneLabel PhoneLabel { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -6661,20 +6658,20 @@ namespace GHL.NET.V2.Contacts
         /// <summary>
         /// Inbound DND status for this channel
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("status", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("status")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<InboundDndSettingSchemaStatus>))]
         public InboundDndSettingSchemaStatus Status { get; set; }
 
         /// <summary>
         /// Custom message associated with the inbound DND setting
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         public string Message { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -6690,12 +6687,12 @@ namespace GHL.NET.V2.Contacts
         /// <summary>
         /// Inbound DND settings applied to all channels
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("all", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("all")]
         public InboundDndSettingSchema All { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -6711,18 +6708,18 @@ namespace GHL.NET.V2.Contacts
         /// <summary>
         /// Number of review request emails sent to the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("reviewEmailSent", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("reviewEmailSent")]
         public double ReviewEmailSent { get; set; }
 
         /// <summary>
         /// Number of review request SMS sent to the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("reviewSmsSent", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("reviewSmsSent")]
         public double ReviewSmsSent { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -6738,295 +6735,295 @@ namespace GHL.NET.V2.Contacts
         /// <summary>
         /// Unique identifier of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Id { get; set; }
 
         /// <summary>
         /// Full name of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         public string Name { get; set; }
 
         /// <summary>
         /// Identifier of the location the contact belongs to
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string LocationId { get; set; }
 
         /// <summary>
         /// First name of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("firstName", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("firstName")]
         public string FirstName { get; set; }
 
         /// <summary>
         /// Last name of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("lastName", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("lastName")]
         public string LastName { get; set; }
 
         /// <summary>
         /// Email address of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("email", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("email")]
         public string Email { get; set; }
 
         /// <summary>
         /// Lowercase version of the contact email
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("emailLowerCase", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("emailLowerCase")]
         public string EmailLowerCase { get; set; }
 
         /// <summary>
         /// Timezone of the contact (IANA time zone name)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("timezone", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("timezone")]
         public string Timezone { get; set; }
 
         /// <summary>
         /// Company name of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("companyName", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("companyName")]
         public string CompanyName { get; set; }
 
         /// <summary>
         /// Phone number of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("phone", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("phone")]
         public string Phone { get; set; }
 
         /// <summary>
         /// Global Do Not Disturb switch for all channels; omitted when never set (treat as `false`), and when `true` every channel is blocked irrespective of current `dndSettings`
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("dnd", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("dnd")]
         public bool Dnd { get; set; }
 
         /// <summary>
         /// Contact type. One of the options of the location's Contact Type field, `lead` or `customer` by default. A contact created without a matching type gets the first option, which is `lead` by default.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("type", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("type")]
         public string Type { get; set; }
 
         /// <summary>
         /// Source from which the contact was created
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("source", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("source")]
         public string Source { get; set; }
 
         /// <summary>
         /// User Id the contact is assigned to
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("assignedTo", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("assignedTo")]
         public string AssignedTo { get; set; }
 
         /// <summary>
         /// Street address of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("address1", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("address1")]
         public string Address1 { get; set; }
 
         /// <summary>
         /// City of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("city", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("city")]
         public string City { get; set; }
 
         /// <summary>
         /// State of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("state", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("state")]
         public string State { get; set; }
 
         /// <summary>
         /// Country of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("country", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("country")]
         public string Country { get; set; }
 
         /// <summary>
         /// Postal code of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("postalCode", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("postalCode")]
         public string PostalCode { get; set; }
 
         /// <summary>
         /// Website URL of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("website", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("website")]
         public string Website { get; set; }
 
         /// <summary>
         /// List of tags associated with the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("tags", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("tags")]
         public System.Collections.Generic.ICollection<string> Tags { get; set; }
 
         /// <summary>
         /// Date of birth of the contact (YYYY-MM-DD)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("dateOfBirth", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("dateOfBirth")]
         public string DateOfBirth { get; set; }
 
         /// <summary>
         /// Date and time the contact was added (ISO 8601)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("dateAdded", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("dateAdded")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string DateAdded { get; set; }
 
         /// <summary>
         /// Date and time the contact was last updated (ISO 8601)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("dateUpdated", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("dateUpdated")]
         public string DateUpdated { get; set; }
 
         /// <summary>
         /// Deprecated: leftover field, not populated. Contact files are stored as documents on the contact, not here, so this is empty or absent (older records may still carry stale values). It is not part of the documented contact webhook payloads, but stale values on older records can still appear there. Do not rely on this field.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("attachments", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("attachments")]
         [System.Obsolete]
         public System.Collections.Generic.ICollection<string> Attachments { get; set; }
 
         /// <summary>
         /// Social Security Number (if applicable)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("ssn", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("ssn")]
         public string Ssn { get; set; }
 
         /// <summary>
         /// Gender of the contact. Before v4, Create, Update and Upsert accept it, and the contact returned by Get, lookup, duplicate search and the write responses includes it; Search results do not. Deprecated: from v4 on it is neither accepted nor returned, so store gender in a contact custom field instead.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("gender", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("gender")]
         [System.Obsolete]
         public string Gender { get; set; }
 
         /// <summary>
         /// Search keyword associated with the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("keyword", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("keyword")]
         public string Keyword { get; set; }
 
         /// <summary>
         /// Lowercase version of the contact first name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("firstNameLowerCase", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("firstNameLowerCase")]
         public string FirstNameLowerCase { get; set; }
 
         /// <summary>
         /// Lowercase version of the contact full name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("fullNameLowerCase", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("fullNameLowerCase")]
         public string FullNameLowerCase { get; set; }
 
         /// <summary>
         /// Lowercase version of the contact last name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("lastNameLowerCase", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("lastNameLowerCase")]
         public string LastNameLowerCase { get; set; }
 
         /// <summary>
         /// Date and time of last activity on this contact (ISO 8601)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("lastActivity", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("lastActivity")]
         public string LastActivity { get; set; }
 
         /// <summary>
         /// Custom field values of the contact. Always returned; an empty array when the contact has no custom field values.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("customFields", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("customFields")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<CustomFieldSchema> CustomFields { get; set; } = new System.Collections.ObjectModel.Collection<CustomFieldSchema>();
 
         /// <summary>
         /// Business Id the contact is associated with
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("businessId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("businessId")]
         public string BusinessId { get; set; }
 
         /// <summary>
         /// First-touch attribution source details for the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("attributionSource", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("attributionSource")]
         public AttributionSource AttributionSource { get; set; }
 
         /// <summary>
         /// Last-touch attribution source details for the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("lastAttributionSource", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("lastAttributionSource")]
         public AttributionSource LastAttributionSource { get; set; }
 
         /// <summary>
         /// Additional emails associated with the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("additionalEmails", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("additionalEmails")]
         public System.Collections.Generic.ICollection<ContactsAddtionalEmailsResponseDto> AdditionalEmails { get; set; }
 
         /// <summary>
         /// Additional phone numbers associated with the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("additionalPhones", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("additionalPhones")]
         public System.Collections.Generic.ICollection<ContactsAdditionalPhonesPayloadDto> AdditionalPhones { get; set; }
 
         /// <summary>
         /// visitorId is the Unique ID assigned to each Live chat visitor.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("visitorId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("visitorId")]
         public string VisitorId { get; set; }
 
         /// <summary>
         /// Label for the primary phone number
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("phoneLabel", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("phoneLabel")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<DuplicateContactSchemaPhoneLabel>))]
         public DuplicateContactSchemaPhoneLabel PhoneLabel { get; set; }
 
         /// <summary>
         /// Do Not Disturb for inbound communication from the contact, independent of `dnd` and `dndSettings`; omitted when never set (treat as `inactive`), and when `all` is `active` inbound calls and SMS from the contact are blocked
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("inboundDndSettings", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("inboundDndSettings")]
         public InboundDndSettingsSchema InboundDndSettings { get; set; }
 
         /// <summary>
         /// Review request counters for the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("review", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("review")]
         public ReviewObjectDto Review { get; set; }
 
         /// <summary>
         /// Scores of the contact, one per score profile. Each key is the identifier of a score profile in the location, and each value is the contact's current score for it. Scores change when workflows or score profile rules add or subtract points, so a score can be negative. Absent when the contact has never been scored.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("scoring", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("scoring")]
         public System.Collections.Generic.IDictionary<string, double> Scoring { get; set; }
 
         /// <summary>
         /// URL of the contact profile photo
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("profilePhoto", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("profilePhoto")]
         public string ProfilePhoto { get; set; }
 
         /// <summary>
         /// Where the contact came from when it was created by an import from another system: the import request, the app that ran it and the user who started it. Absent for contacts that were not imported. Treat it as read-only. Other keys can appear on contacts created before this format.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("externalImportMetaData", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("externalImportMetaData")]
         public ExternalImportMetaDataSchema ExternalImportMetaData { get; set; }
 
         /// <summary>
         /// Whether email verification was skipped for this contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("skipEmailVerification", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("skipEmailVerification")]
         public bool SkipEmailVerification { get; set; }
 
         /// <summary>
         /// Per-channel DND settings for the contact, keyed by channel (`Call`, `Email`, `SMS`, `WhatsApp`, `GMB`, `FB`, `RCS`), each with `status`, `message` and `code`
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("dndSettings", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("dndSettings")]
         public object DndSettings { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -7042,19 +7039,19 @@ namespace GHL.NET.V2.Contacts
         /// <summary>
         /// The matching contact in the same shape as the Get Contact response, or `null` when no duplicate was found
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("contact", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("contact")]
         public DuplicateContactSchema Contact { get; set; }
 
         /// <summary>
         /// Field the duplicate was matched on. Absent when no duplicate was found. A match on `email` is reported as `contactId` (historical naming).
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("matchingField", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("matchingField")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<DuplicateContactResponseDtoMatchingField>))]
         public DuplicateContactResponseDtoMatchingField MatchingField { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -7070,12 +7067,12 @@ namespace GHL.NET.V2.Contacts
         /// <summary>
         /// Number of contacts that match the request. `null` when the count did not finish in time; retry.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("count", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("count")]
         public double? Count { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -7091,48 +7088,48 @@ namespace GHL.NET.V2.Contacts
         /// <summary>
         /// Unique identifier of the task
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         public string Id { get; set; }
 
         /// <summary>
         /// Title of the task
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("title", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("title")]
         public string Title { get; set; }
 
         /// <summary>
         /// Body or description of the task
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("body", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("body")]
         public string Body { get; set; }
 
         /// <summary>
         /// User Id to whom the task is assigned
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("assignedTo", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("assignedTo")]
         public string AssignedTo { get; set; }
 
         /// <summary>
         /// Due date of the task (ISO 8601 format)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("dueDate", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("dueDate")]
         public string DueDate { get; set; }
 
         /// <summary>
         /// Whether the task is completed
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("completed", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("completed")]
         public bool Completed { get; set; }
 
         /// <summary>
         /// Contact Id associated with the task
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("contactId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("contactId")]
         public string ContactId { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -7148,12 +7145,12 @@ namespace GHL.NET.V2.Contacts
         /// <summary>
         /// List of tasks
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("tasks", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("tasks")]
         public System.Collections.Generic.ICollection<TaskSchema> Tasks { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -7169,12 +7166,12 @@ namespace GHL.NET.V2.Contacts
         /// <summary>
         /// Task details
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("task", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("task")]
         public TaskSchema Task { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -7190,38 +7187,38 @@ namespace GHL.NET.V2.Contacts
         /// <summary>
         /// Title of the task
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("title", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("title")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Title { get; set; }
 
         /// <summary>
         /// Body or description of the task
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("body", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("body")]
         public string Body { get; set; }
 
         /// <summary>
         /// Due date of the task (ISO 8601 format)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("dueDate", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("dueDate")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string DueDate { get; set; }
 
         /// <summary>
         /// Whether the task is completed
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("completed", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("completed")]
         public bool Completed { get; set; }
 
         /// <summary>
         /// User Id to whom the task is assigned
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("assignedTo", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("assignedTo")]
         public string AssignedTo { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -7237,36 +7234,36 @@ namespace GHL.NET.V2.Contacts
         /// <summary>
         /// Title of the task
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("title", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("title")]
         public string Title { get; set; }
 
         /// <summary>
         /// Body or description of the task
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("body", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("body")]
         public string Body { get; set; }
 
         /// <summary>
         /// Due date of the task (ISO 8601 format)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("dueDate", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("dueDate")]
         public string DueDate { get; set; }
 
         /// <summary>
         /// Whether the task is completed
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("completed", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("completed")]
         public bool Completed { get; set; }
 
         /// <summary>
         /// User Id to whom the task is assigned
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("assignedTo", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("assignedTo")]
         public string AssignedTo { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -7282,12 +7279,12 @@ namespace GHL.NET.V2.Contacts
         /// <summary>
         /// Whether the task is completed
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("completed", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("completed")]
         public bool Completed { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -7303,19 +7300,19 @@ namespace GHL.NET.V2.Contacts
         /// <summary>
         /// Whether the task was successfully deleted
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("succeeded", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("succeeded")]
         public bool Succeeded { get; set; }
 
         /// <summary>
         /// Legacy misspelling of `succeeded`. Deprecated; use `succeeded`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("succeded", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("succeded")]
         [System.Obsolete]
         public bool Succeded { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -7331,108 +7328,108 @@ namespace GHL.NET.V2.Contacts
         /// <summary>
         /// Unique identifier of the appointment
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         public string Id { get; set; }
 
         /// <summary>
         /// Calendar Id associated with the appointment
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("calendarId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("calendarId")]
         public string CalendarId { get; set; }
 
         /// <summary>
         /// Status of the appointment
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("status", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("status")]
         public string Status { get; set; }
 
         /// <summary>
         /// Title of the appointment
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("title", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("title")]
         public string Title { get; set; }
 
         /// <summary>
         /// User Id assigned to the appointment
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("assignedUserId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("assignedUserId")]
         public string AssignedUserId { get; set; }
 
         /// <summary>
         /// Notes for the appointment
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("notes", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("notes")]
         public string Notes { get; set; }
 
         /// <summary>
         /// Start time of the appointment
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("startTime", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("startTime")]
         public string StartTime { get; set; }
 
         /// <summary>
         /// End time of the appointment
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("endTime", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("endTime")]
         public string EndTime { get; set; }
 
         /// <summary>
         /// Address for the appointment
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("address", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("address")]
         public string Address { get; set; }
 
         /// <summary>
         /// Location Id of the appointment
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationId")]
         public string LocationId { get; set; }
 
         /// <summary>
         /// Contact Id associated with the appointment
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("contactId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("contactId")]
         public string ContactId { get; set; }
 
         /// <summary>
         /// Group Id of the appointment
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("groupId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("groupId")]
         public string GroupId { get; set; }
 
         /// <summary>
         /// Appointment status
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("appointmentStatus", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("appointmentStatus")]
         public string AppointmentStatus { get; set; }
 
         /// <summary>
         /// List of user Ids assigned to the appointment
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("users", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("users")]
         public System.Collections.Generic.ICollection<string> Users { get; set; }
 
         /// <summary>
         /// Date the appointment was created
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("dateAdded", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("dateAdded")]
         public string DateAdded { get; set; }
 
         /// <summary>
         /// Date the appointment was last updated
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("dateUpdated", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("dateUpdated")]
         public string DateUpdated { get; set; }
 
         /// <summary>
         /// List of resource Ids assigned to the appointment
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("assignedResources", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("assignedResources")]
         public System.Collections.Generic.ICollection<string> AssignedResources { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -7448,12 +7445,12 @@ namespace GHL.NET.V2.Contacts
         /// <summary>
         /// List of appointments
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("events", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("events")]
         public System.Collections.Generic.ICollection<GetEventSchema> Events { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -7469,13 +7466,13 @@ namespace GHL.NET.V2.Contacts
         /// <summary>
         /// List of tags to add or remove
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("tags", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("tags")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<string> Tags { get; set; } = new System.Collections.ObjectModel.Collection<string>();
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -7491,20 +7488,20 @@ namespace GHL.NET.V2.Contacts
         /// <summary>
         /// All tags on the contact after the operation
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("tags", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("tags")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<string> Tags { get; set; } = new System.Collections.ObjectModel.Collection<string>();
 
         /// <summary>
         /// Tags from the request that were not on the contact and were added by this request. Tags the contact already had are left out, so this is empty when nothing changed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("tagsAdded", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("tagsAdded")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<string> TagsAdded { get; set; } = new System.Collections.ObjectModel.Collection<string>();
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -7520,20 +7517,20 @@ namespace GHL.NET.V2.Contacts
         /// <summary>
         /// Tags left on the contact after the operation
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("tags", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("tags")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<string> Tags { get; set; } = new System.Collections.ObjectModel.Collection<string>();
 
         /// <summary>
         /// Tags from the request that were on the contact and were removed by this request. Tags that were not on the contact are left out, so this is empty when nothing changed. The tags stay on the location.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("tagsRemoved", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("tagsRemoved")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<string> TagsRemoved { get; set; } = new System.Collections.ObjectModel.Collection<string>();
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -7549,18 +7546,18 @@ namespace GHL.NET.V2.Contacts
         /// <summary>
         /// Object the record belongs to: a standard object key such as "contact", "business" or "opportunity", or a custom object key such as "custom_objects.pet".
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("objectKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("objectKey")]
         public string ObjectKey { get; set; }
 
         /// <summary>
         /// Id of the record the note is attached to
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("recordId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("recordId")]
         public string RecordId { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -7576,72 +7573,72 @@ namespace GHL.NET.V2.Contacts
         /// <summary>
         /// Unique identifier of the note
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         public string Id { get; set; }
 
         /// <summary>
         /// Body content of the note
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("body", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("body")]
         public string Body { get; set; }
 
         /// <summary>
         /// Plain-text version of the note body, with HTML tags removed and entities decoded
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("bodyText", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("bodyText")]
         public string BodyText { get; set; }
 
         /// <summary>
         /// User Id of the note author
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("userId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("userId")]
         public string UserId { get; set; }
 
         /// <summary>
         /// Date the note was added (ISO 8601 format)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("dateAdded", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("dateAdded")]
         public string DateAdded { get; set; }
 
         /// <summary>
         /// Contact Id associated with the note
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("contactId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("contactId")]
         public string ContactId { get; set; }
 
         /// <summary>
         /// Title of the note
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("title", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("title")]
         public string Title { get; set; }
 
         /// <summary>
         /// Hex color code for the note
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("color", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("color")]
         public string Color { get; set; }
 
         /// <summary>
         /// Whether the note is pinned
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("pinned", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("pinned")]
         public bool Pinned { get; set; }
 
         /// <summary>
         /// Business Id associated with the note. Present only when the note is attached to a business.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("businessId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("businessId")]
         public string BusinessId { get; set; }
 
         /// <summary>
         /// Every record the note is attached to, such as contacts, businesses, opportunities and custom object records.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("relations", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("relations")]
         public System.Collections.Generic.ICollection<NoteRelationResponseSchema> Relations { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -7657,12 +7654,12 @@ namespace GHL.NET.V2.Contacts
         /// <summary>
         /// List of notes
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("notes", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("notes")]
         public System.Collections.Generic.ICollection<GetNoteSchema> Notes { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -7678,37 +7675,37 @@ namespace GHL.NET.V2.Contacts
         /// <summary>
         /// User Id of the note author
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("userId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("userId")]
         public string UserId { get; set; }
 
         /// <summary>
         /// Body content of the note
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("body", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("body")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Body { get; set; }
 
         /// <summary>
         /// Title of the note
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("title", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("title")]
         public string Title { get; set; }
 
         /// <summary>
         /// Hex color code for the note
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("color", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("color")]
         public string Color { get; set; }
 
         /// <summary>
         /// Whether the note is pinned
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("pinned", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("pinned")]
         public bool Pinned { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -7724,12 +7721,12 @@ namespace GHL.NET.V2.Contacts
         /// <summary>
         /// Note details
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("note", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("note")]
         public GetNoteSchema Note { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -7745,36 +7742,36 @@ namespace GHL.NET.V2.Contacts
         /// <summary>
         /// User Id of the note author
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("userId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("userId")]
         public string UserId { get; set; }
 
         /// <summary>
         /// Body content of the note
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("body", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("body")]
         public string Body { get; set; }
 
         /// <summary>
         /// Title of the note
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("title", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("title")]
         public string Title { get; set; }
 
         /// <summary>
         /// Hex color code for the note
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("color", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("color")]
         public string Color { get; set; }
 
         /// <summary>
         /// Whether the note is pinned
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("pinned", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("pinned")]
         public bool Pinned { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -7790,19 +7787,19 @@ namespace GHL.NET.V2.Contacts
         /// <summary>
         /// Whether the note was successfully deleted
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("succeeded", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("succeeded")]
         public bool Succeeded { get; set; }
 
         /// <summary>
         /// Legacy misspelling of `succeeded`. Deprecated; use `succeeded`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("succeded", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("succeded")]
         [System.Obsolete]
         public bool Succeded { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -7818,7 +7815,7 @@ namespace GHL.NET.V2.Contacts
         /// <summary>
         /// list of contact ids to be processed. Minimum 1, maximum 500 per request.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("contacts", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("contacts")]
         [System.ComponentModel.DataAnnotations.Required]
         [System.ComponentModel.DataAnnotations.MinLength(1)]
         [System.ComponentModel.DataAnnotations.MaxLength(500)]
@@ -7827,7 +7824,7 @@ namespace GHL.NET.V2.Contacts
         /// <summary>
         /// list of tags to be added or removed. Minimum 1, maximum 50 per request. Can be empty only when removeAllTags is true.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("tags", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("tags")]
         [System.ComponentModel.DataAnnotations.Required]
         [System.ComponentModel.DataAnnotations.MaxLength(50)]
         public System.Collections.Generic.ICollection<string> Tags { get; set; } = new System.Collections.ObjectModel.Collection<string>();
@@ -7835,19 +7832,19 @@ namespace GHL.NET.V2.Contacts
         /// <summary>
         /// location id from where the bulk request is executed
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string LocationId { get; set; }
 
         /// <summary>
         /// Optional. If `true`, removes all tags from the contacts, and `tags` can be empty. Can only be used with the `remove` type. Defaults to `false`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("removeAllTags", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("removeAllTags")]
         public bool RemoveAllTags { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -7863,32 +7860,32 @@ namespace GHL.NET.V2.Contacts
         /// <summary>
         /// Indicates if the operation was successful
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("succeeded", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("succeeded")]
         public bool Succeeded { get; set; }
 
         /// <summary>
         /// Legacy misspelling of `succeeded`. Deprecated; use `succeeded`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("succeded", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("succeded")]
         [System.Obsolete]
         public bool Succeded { get; set; }
 
         /// <summary>
         /// Number of errors encountered during the operation
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("errorCount", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("errorCount")]
         public double ErrorCount { get; set; }
 
         /// <summary>
         /// Responses for each contact processed
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("responses", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("responses")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<string> Responses { get; set; } = new System.Collections.ObjectModel.Collection<string>();
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -7904,26 +7901,26 @@ namespace GHL.NET.V2.Contacts
         /// <summary>
         /// Location Id
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string LocationId { get; set; }
 
         /// <summary>
         /// List of contact Ids to update (maximum 50)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("ids", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("ids")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<string> Ids { get; set; } = new System.Collections.ObjectModel.Collection<string>();
 
         /// <summary>
         /// Business Id to assign to contacts. Pass null to remove business association.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("businessId", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("businessId")]
         public string BusinessId { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -7939,19 +7936,19 @@ namespace GHL.NET.V2.Contacts
         /// <summary>
         /// Whether the bulk update was successful
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("success", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("success")]
         public bool Success { get; set; }
 
         /// <summary>
         /// List of contact Ids that were updated
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("ids", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("ids")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<string> Ids { get; set; } = new System.Collections.ObjectModel.Collection<string>();
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -7967,24 +7964,24 @@ namespace GHL.NET.V2.Contacts
         /// <summary>
         /// HTTP status code
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("statusCode", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("statusCode")]
         public double StatusCode { get; set; }
 
         /// <summary>
         /// Error message
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         public string Message { get; set; }
 
         /// <summary>
         /// HTTP error name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         public string Error { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -8000,26 +7997,26 @@ namespace GHL.NET.V2.Contacts
         /// <summary>
         /// Do Not Disturb status for this channel
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("status", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("status")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<DndSettingSchemaStatus>))]
         public DndSettingSchemaStatus Status { get; set; }
 
         /// <summary>
         /// Custom message associated with the DND setting
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         public string Message { get; set; }
 
         /// <summary>
         /// DND code or reason
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         public string Code { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -8035,42 +8032,42 @@ namespace GHL.NET.V2.Contacts
         /// <summary>
         /// DND settings for phone calls
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("Call", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("Call")]
         public DndSettingSchema Call { get; set; }
 
         /// <summary>
         /// DND settings for email
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("Email", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("Email")]
         public DndSettingSchema Email { get; set; }
 
         /// <summary>
         /// DND settings for SMS
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("SMS", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("SMS")]
         public DndSettingSchema SMS { get; set; }
 
         /// <summary>
         /// DND settings for WhatsApp
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("WhatsApp", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("WhatsApp")]
         public DndSettingSchema WhatsApp { get; set; }
 
         /// <summary>
         /// DND settings for Google My Business
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("GMB", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("GMB")]
         public DndSettingSchema GMB { get; set; }
 
         /// <summary>
         /// DND settings for Facebook
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("FB", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("FB")]
         public DndSettingSchema FB { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -8086,295 +8083,295 @@ namespace GHL.NET.V2.Contacts
         /// <summary>
         /// Unique identifier of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Id { get; set; }
 
         /// <summary>
         /// Full name of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         public string Name { get; set; }
 
         /// <summary>
         /// Identifier of the location the contact belongs to
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string LocationId { get; set; }
 
         /// <summary>
         /// First name of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("firstName", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("firstName")]
         public string FirstName { get; set; }
 
         /// <summary>
         /// Last name of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("lastName", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("lastName")]
         public string LastName { get; set; }
 
         /// <summary>
         /// Email address of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("email", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("email")]
         public string Email { get; set; }
 
         /// <summary>
         /// Lowercase version of the contact email
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("emailLowerCase", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("emailLowerCase")]
         public string EmailLowerCase { get; set; }
 
         /// <summary>
         /// Timezone of the contact (IANA time zone name)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("timezone", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("timezone")]
         public string Timezone { get; set; }
 
         /// <summary>
         /// Company name of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("companyName", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("companyName")]
         public string CompanyName { get; set; }
 
         /// <summary>
         /// Phone number of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("phone", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("phone")]
         public string Phone { get; set; }
 
         /// <summary>
         /// Global Do Not Disturb switch for all channels; omitted when never set (treat as `false`), and when `true` every channel is blocked irrespective of current `dndSettings`
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("dnd", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("dnd")]
         public bool Dnd { get; set; }
 
         /// <summary>
         /// Per-channel DND settings; the object or a channel is omitted when never set (treat as `inactive`), and a channel is blocked when its status is `active` or `permanent`, or when `dnd` is `true`
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("dndSettings", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("dndSettings")]
         public DndSettingsSchema DndSettings { get; set; }
 
         /// <summary>
         /// Contact type. One of the options of the location's Contact Type field, `lead` or `customer` by default. A contact created without a matching type gets the first option, which is `lead` by default.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("type", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("type")]
         public string Type { get; set; }
 
         /// <summary>
         /// Source from which the contact was created
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("source", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("source")]
         public string Source { get; set; }
 
         /// <summary>
         /// User Id the contact is assigned to
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("assignedTo", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("assignedTo")]
         public string AssignedTo { get; set; }
 
         /// <summary>
         /// Street address of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("address1", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("address1")]
         public string Address1 { get; set; }
 
         /// <summary>
         /// City of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("city", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("city")]
         public string City { get; set; }
 
         /// <summary>
         /// State of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("state", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("state")]
         public string State { get; set; }
 
         /// <summary>
         /// Country of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("country", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("country")]
         public string Country { get; set; }
 
         /// <summary>
         /// Postal code of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("postalCode", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("postalCode")]
         public string PostalCode { get; set; }
 
         /// <summary>
         /// Website URL of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("website", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("website")]
         public string Website { get; set; }
 
         /// <summary>
         /// List of tags associated with the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("tags", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("tags")]
         public System.Collections.Generic.ICollection<string> Tags { get; set; }
 
         /// <summary>
         /// Date of birth of the contact (YYYY-MM-DD)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("dateOfBirth", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("dateOfBirth")]
         public string DateOfBirth { get; set; }
 
         /// <summary>
         /// Date and time the contact was added (ISO 8601)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("dateAdded", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("dateAdded")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string DateAdded { get; set; }
 
         /// <summary>
         /// Date and time the contact was last updated (ISO 8601)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("dateUpdated", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("dateUpdated")]
         public string DateUpdated { get; set; }
 
         /// <summary>
         /// Deprecated: leftover field, not populated. Contact files are stored as documents on the contact, not here, so this is empty or absent (older records may still carry stale values). It is not part of the documented contact webhook payloads, but stale values on older records can still appear there. Do not rely on this field.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("attachments", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("attachments")]
         [System.Obsolete]
         public System.Collections.Generic.ICollection<string> Attachments { get; set; }
 
         /// <summary>
         /// Social Security Number (if applicable)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("ssn", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("ssn")]
         public string Ssn { get; set; }
 
         /// <summary>
         /// Gender of the contact. Before v4, Create, Update and Upsert accept it, and the contact returned by Get, lookup, duplicate search and the write responses includes it; Search results do not. Deprecated: from v4 on it is neither accepted nor returned, so store gender in a contact custom field instead.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("gender", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("gender")]
         [System.Obsolete]
         public string Gender { get; set; }
 
         /// <summary>
         /// Search keyword associated with the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("keyword", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("keyword")]
         public string Keyword { get; set; }
 
         /// <summary>
         /// Lowercase version of the contact first name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("firstNameLowerCase", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("firstNameLowerCase")]
         public string FirstNameLowerCase { get; set; }
 
         /// <summary>
         /// Lowercase version of the contact full name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("fullNameLowerCase", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("fullNameLowerCase")]
         public string FullNameLowerCase { get; set; }
 
         /// <summary>
         /// Lowercase version of the contact last name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("lastNameLowerCase", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("lastNameLowerCase")]
         public string LastNameLowerCase { get; set; }
 
         /// <summary>
         /// Date and time of last activity on this contact (ISO 8601)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("lastActivity", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("lastActivity")]
         public string LastActivity { get; set; }
 
         /// <summary>
         /// Custom field values of the contact. Always returned; an empty array when the contact has no custom field values.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("customFields", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("customFields")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<CustomFieldSchema> CustomFields { get; set; } = new System.Collections.ObjectModel.Collection<CustomFieldSchema>();
 
         /// <summary>
         /// Business Id the contact is associated with
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("businessId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("businessId")]
         public string BusinessId { get; set; }
 
         /// <summary>
         /// First-touch attribution source details for the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("attributionSource", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("attributionSource")]
         public AttributionSource AttributionSource { get; set; }
 
         /// <summary>
         /// Last-touch attribution source details for the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("lastAttributionSource", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("lastAttributionSource")]
         public AttributionSource LastAttributionSource { get; set; }
 
         /// <summary>
         /// Additional emails associated with the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("additionalEmails", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("additionalEmails")]
         public System.Collections.Generic.ICollection<ContactsAddtionalEmailsResponseDto> AdditionalEmails { get; set; }
 
         /// <summary>
         /// Additional phone numbers associated with the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("additionalPhones", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("additionalPhones")]
         public System.Collections.Generic.ICollection<ContactsAdditionalPhonesPayloadDto> AdditionalPhones { get; set; }
 
         /// <summary>
         /// visitorId is the Unique ID assigned to each Live chat visitor.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("visitorId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("visitorId")]
         public string VisitorId { get; set; }
 
         /// <summary>
         /// Label for the primary phone number
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("phoneLabel", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("phoneLabel")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<GetContectByIdSchemaPhoneLabel>))]
         public GetContectByIdSchemaPhoneLabel PhoneLabel { get; set; }
 
         /// <summary>
         /// Do Not Disturb for inbound communication from the contact, independent of `dnd` and `dndSettings`; omitted when never set (treat as `inactive`), and when `all` is `active` inbound calls and SMS from the contact are blocked
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("inboundDndSettings", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("inboundDndSettings")]
         public InboundDndSettingsSchema InboundDndSettings { get; set; }
 
         /// <summary>
         /// Review request counters for the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("review", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("review")]
         public ReviewObjectDto Review { get; set; }
 
         /// <summary>
         /// Scores of the contact, one per score profile. Each key is the identifier of a score profile in the location, and each value is the contact's current score for it. Scores change when workflows or score profile rules add or subtract points, so a score can be negative. Absent when the contact has never been scored.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("scoring", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("scoring")]
         public System.Collections.Generic.IDictionary<string, double> Scoring { get; set; }
 
         /// <summary>
         /// URL of the contact profile photo
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("profilePhoto", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("profilePhoto")]
         public string ProfilePhoto { get; set; }
 
         /// <summary>
         /// Where the contact came from when it was created by an import from another system: the import request, the app that ran it and the user who started it. Absent for contacts that were not imported. Treat it as read-only. Other keys can appear on contacts created before this format.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("externalImportMetaData", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("externalImportMetaData")]
         public ExternalImportMetaDataSchema ExternalImportMetaData { get; set; }
 
         /// <summary>
         /// Whether email verification was skipped for this contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("skipEmailVerification", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("skipEmailVerification")]
         public bool SkipEmailVerification { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -8390,13 +8387,13 @@ namespace GHL.NET.V2.Contacts
         /// <summary>
         /// Contact details
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("contact", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("contact")]
         [System.ComponentModel.DataAnnotations.Required]
         public GetContectByIdSchema Contact { get; set; } = new GetContectByIdSchema();
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -8412,31 +8409,31 @@ namespace GHL.NET.V2.Contacts
         /// <summary>
         /// Identifier of the custom field. Send `id` or `key`; when both are sent, `id` is used. On API version v4 and later an entry with neither returns 422; earlier versions skip that entry.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         public string Id { get; set; }
 
         /// <summary>
         /// Key of the custom field (its `fieldKey`), used when `id` is not sent. Send `id` or `key`; when both are sent, `id` is used.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("key", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("key")]
         public string Key { get; set; }
 
         /// <summary>
         /// Text value for the custom field (preferred format).
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("fieldValue", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("fieldValue")]
         public string FieldValue { get; set; }
 
         /// <summary>
         /// Deprecated. Use `fieldValue` instead.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field_value", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field_value")]
         [System.Obsolete]
         public string Field_value { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -8452,31 +8449,31 @@ namespace GHL.NET.V2.Contacts
         /// <summary>
         /// Identifier of the custom field. Send `id` or `key`; when both are sent, `id` is used. On API version v4 and later an entry with neither returns 422; earlier versions skip that entry.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         public string Id { get; set; }
 
         /// <summary>
         /// Key of the custom field (its `fieldKey`), used when `id` is not sent. Send `id` or `key`; when both are sent, `id` is used.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("key", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("key")]
         public string Key { get; set; }
 
         /// <summary>
         /// Large text value for the custom field (preferred format).
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("fieldValue", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("fieldValue")]
         public string FieldValue { get; set; }
 
         /// <summary>
         /// Deprecated. Use `fieldValue` instead.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field_value", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field_value")]
         [System.Obsolete]
         public string Field_value { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -8492,31 +8489,31 @@ namespace GHL.NET.V2.Contacts
         /// <summary>
         /// Identifier of the custom field. Send `id` or `key`; when both are sent, `id` is used. On API version v4 and later an entry with neither returns 422; earlier versions skip that entry.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         public string Id { get; set; }
 
         /// <summary>
         /// Key of the custom field (its `fieldKey`), used when `id` is not sent. Send `id` or `key`; when both are sent, `id` is used.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("key", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("key")]
         public string Key { get; set; }
 
         /// <summary>
         /// Selected option value for the custom field (preferred format).
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("fieldValue", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("fieldValue")]
         public string FieldValue { get; set; }
 
         /// <summary>
         /// Deprecated. Use `fieldValue` instead.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field_value", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field_value")]
         [System.Obsolete]
         public string Field_value { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -8532,31 +8529,31 @@ namespace GHL.NET.V2.Contacts
         /// <summary>
         /// Identifier of the custom field. Send `id` or `key`; when both are sent, `id` is used. On API version v4 and later an entry with neither returns 422; earlier versions skip that entry.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         public string Id { get; set; }
 
         /// <summary>
         /// Key of the custom field (its `fieldKey`), used when `id` is not sent. Send `id` or `key`; when both are sent, `id` is used.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("key", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("key")]
         public string Key { get; set; }
 
         /// <summary>
         /// Selected radio option value for the custom field (preferred format).
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("fieldValue", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("fieldValue")]
         public string FieldValue { get; set; }
 
         /// <summary>
         /// Deprecated. Use `fieldValue` instead.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field_value", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field_value")]
         [System.Obsolete]
         public string Field_value { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -8572,13 +8569,13 @@ namespace GHL.NET.V2.Contacts
         /// <summary>
         /// Identifier of the custom field. Send `id` or `key`; when both are sent, `id` is used. On API version v4 and later an entry with neither returns 422; earlier versions skip that entry.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         public string Id { get; set; }
 
         /// <summary>
         /// Key of the custom field (its `fieldKey`), used when `id` is not sent. Send `id` or `key`; when both are sent, `id` is used.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("key", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("key")]
         public string Key { get; set; }
 
         /// <summary>
@@ -8586,19 +8583,19 @@ namespace GHL.NET.V2.Contacts
         /// <br/>
         /// <br/>- **Negative values:** on API version v4 and later the sign is kept, for a number (`-5`) and for a string (`"-5"`). Earlier versions keep the sign of a number but drop it from a string, so `"-5"` is saved as `5`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("fieldValue", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("fieldValue")]
         public double FieldValue { get; set; }
 
         /// <summary>
         /// Deprecated. Use `fieldValue` instead.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field_value", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field_value")]
         [System.Obsolete]
         public double Field_value { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -8614,13 +8611,13 @@ namespace GHL.NET.V2.Contacts
         /// <summary>
         /// Identifier of the custom field. Send `id` or `key`; when both are sent, `id` is used. On API version v4 and later an entry with neither returns 422; earlier versions skip that entry.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         public string Id { get; set; }
 
         /// <summary>
         /// Key of the custom field (its `fieldKey`), used when `id` is not sent. Send `id` or `key`; when both are sent, `id` is used.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("key", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("key")]
         public string Key { get; set; }
 
         /// <summary>
@@ -8629,19 +8626,19 @@ namespace GHL.NET.V2.Contacts
         /// <br/>- **Negative values:** on API version v4 and later the sign is kept, for a number (`-12.5`) and for a string (`"-12.5"`). Earlier versions keep the sign of a number but drop it from a string.
         /// <br/>- **Currency:** no currency is saved with the value. It is shown in the currency set for the location. A currency symbol (`$`, `€`, `£`, `₹`, `¥`) or thousands separators in a string are accepted and not saved, and do not convert the amount.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("fieldValue", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("fieldValue")]
         public double FieldValue { get; set; }
 
         /// <summary>
         /// Deprecated. Use `fieldValue` instead.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field_value", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field_value")]
         [System.Obsolete]
         public double Field_value { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -8657,31 +8654,31 @@ namespace GHL.NET.V2.Contacts
         /// <summary>
         /// Identifier of the custom field. Send `id` or `key`; when both are sent, `id` is used. On API version v4 and later an entry with neither returns 422; earlier versions skip that entry.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         public string Id { get; set; }
 
         /// <summary>
         /// Key of the custom field (its `fieldKey`), used when `id` is not sent. Send `id` or `key`; when both are sent, `id` is used.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("key", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("key")]
         public string Key { get; set; }
 
         /// <summary>
         /// Array of selected checkbox values for the custom field (preferred format).
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("fieldValue", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("fieldValue")]
         public System.Collections.Generic.ICollection<string> FieldValue { get; set; }
 
         /// <summary>
         /// Deprecated. Use `fieldValue` instead.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field_value", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field_value")]
         [System.Obsolete]
         public System.Collections.Generic.ICollection<string> Field_value { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -8697,31 +8694,31 @@ namespace GHL.NET.V2.Contacts
         /// <summary>
         /// Identifier of the custom field. Send `id` or `key`; when both are sent, `id` is used. On API version v4 and later an entry with neither returns 422; earlier versions skip that entry.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         public string Id { get; set; }
 
         /// <summary>
         /// Key of the custom field (its `fieldKey`), used when `id` is not sent. Send `id` or `key`; when both are sent, `id` is used.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("key", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("key")]
         public string Key { get; set; }
 
         /// <summary>
         /// Array of selected values for the custom field (preferred format).
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("fieldValue", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("fieldValue")]
         public System.Collections.Generic.ICollection<string> FieldValue { get; set; }
 
         /// <summary>
         /// Deprecated. Use `fieldValue` instead.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field_value", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field_value")]
         [System.Obsolete]
         public System.Collections.Generic.ICollection<string> Field_value { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -8737,13 +8734,13 @@ namespace GHL.NET.V2.Contacts
         /// <summary>
         /// Identifier of the custom field. Send `id` or `key`; when both are sent, `id` is used. On API version v4 and later an entry with neither returns 422; earlier versions skip that entry.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         public string Id { get; set; }
 
         /// <summary>
         /// Key of the custom field (its `fieldKey`), used when `id` is not sent. Send `id` or `key`; when both are sent, `id` is used.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("key", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("key")]
         public string Key { get; set; }
 
         /// <summary>
@@ -8755,19 +8752,19 @@ namespace GHL.NET.V2.Contacts
         /// <br/>- `meta`: File metadata.
         /// <br/>- `url`: File download URL.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("fieldValue", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("fieldValue")]
         public object FieldValue { get; set; }
 
         /// <summary>
         /// Deprecated. Use `fieldValue` instead.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field_value", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field_value")]
         [System.Obsolete]
         public object Field_value { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -8783,13 +8780,13 @@ namespace GHL.NET.V2.Contacts
         /// <summary>
         /// Additional Email
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("email", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("email")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Email { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -8805,38 +8802,38 @@ namespace GHL.NET.V2.Contacts
         /// <summary>
         /// First name of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("firstName", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("firstName")]
         public string FirstName { get; set; }
 
         /// <summary>
         /// Last name of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("lastName", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("lastName")]
         public string LastName { get; set; }
 
         /// <summary>
         /// Full name of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         public string Name { get; set; }
 
         /// <summary>
         /// Email address of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("email", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("email")]
         public string Email { get; set; }
 
         /// <summary>
         /// Location Id the contact should be created under
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string LocationId { get; set; }
 
         /// <summary>
         /// Gender of the contact. Before v4, Create, Update and Upsert accept it, and the contact returned by Get, lookup, duplicate search and the write responses includes it; Search results do not. Deprecated: from v4 on it is neither accepted nor returned, so store gender in a contact custom field instead.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("gender", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("gender")]
         [System.Obsolete]
         public string Gender { get; set; }
 
@@ -8845,49 +8842,49 @@ namespace GHL.NET.V2.Contacts
         /// <br/>
         /// <br/>Phone numbers in `phone` and `additionalPhones` are saved in E.164 format, for example `+14155550123`. Send E.164 when you can. A number without a country code is read as a number in the `country` you send. If you do not send `country`, the contact's saved country is used on update, then the location's country, then US. Spaces, dashes and brackets are removed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("phone", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("phone")]
         public string Phone { get; set; }
 
         /// <summary>
         /// Street address of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("address1", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("address1")]
         public string Address1 { get; set; }
 
         /// <summary>
         /// City of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("city", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("city")]
         public string City { get; set; }
 
         /// <summary>
         /// State of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("state", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("state")]
         public string State { get; set; }
 
         /// <summary>
         /// Postal code of the contact. A number is saved as a string. On update, send `null` to remove it. An empty string leaves it unchanged.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("postalCode", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("postalCode")]
         public string PostalCode { get; set; }
 
         /// <summary>
         /// Website URL of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("website", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("website")]
         public string Website { get; set; }
 
         /// <summary>
         /// Timezone of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("timezone", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("timezone")]
         public string Timezone { get; set; }
 
         /// <summary>
         /// Global Do Not Disturb switch for all channels; `true` blocks every channel irrespective of current `dndSettings`, and it does not add or change any `dndSettings` entry
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("dnd", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("dnd")]
         public bool Dnd { get; set; }
 
         /// <summary>
@@ -8900,55 +8897,55 @@ namespace GHL.NET.V2.Contacts
         /// <br/>- Changing `SMS` or `WhatsApp` to or from `permanent` returns 401. Changing `Call`, `GMB` or `FB` to or from `permanent` returns 400.
         /// <br/>- Sending `permanent` for a channel that is already `permanent` is accepted. The status stays `permanent`, and the `message` and `code` of the channel are replaced with the values you send.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("dndSettings", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("dndSettings")]
         public DndSettingsSchema DndSettings { get; set; }
 
         /// <summary>
         /// Do Not Disturb for inbound communication from the contact, independent of `dnd` and `dndSettings`; only the `all` key is accepted, with status `active` or `inactive`, and any other key is rejected with 422
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("inboundDndSettings", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("inboundDndSettings")]
         public InboundDndSettingsSchema InboundDndSettings { get; set; }
 
         /// <summary>
         /// List of tags to assign to the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("tags", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("tags")]
         public System.Collections.Generic.ICollection<string> Tags { get; set; }
 
         /// <summary>
         /// List of custom field values to assign to the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("customFields", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("customFields")]
         public System.Collections.Generic.ICollection<CustomFields> CustomFields { get; set; }
 
         /// <summary>
         /// Source from which the contact was created
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("source", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("source")]
         public string Source { get; set; }
 
         /// <summary>
         /// The birth date of the contact. Supported formats: YYYY/MM/DD, MM/DD/YYYY, YYYY-MM-DD, MM-DD-YYYY, YYYY.MM.DD, MM.DD.YYYY, YYYY_MM_DD, MM_DD_YYYY
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("dateOfBirth", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("dateOfBirth")]
         public string DateOfBirth { get; set; }
 
         /// <summary>
         /// Country of the contact, as an ISO 3166-1 alpha-2 code, for example `US` or `GB`. The code is not case-sensitive, and the English country name (or `UK`) is also accepted. Either way, the upper-case code is saved. An empty string, or any other value, is rejected with 422. A phone number sent without a country code is read as a number in this country. When a contact is created without a country, the location's country is saved, or the agency's country if the location has none.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("country", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("country")]
         public string Country { get; set; }
 
         /// <summary>
         /// Company name of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("companyName", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("companyName")]
         public string CompanyName { get; set; }
 
         /// <summary>
         /// User's Id
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("assignedTo", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("assignedTo")]
         public string AssignedTo { get; set; }
 
         /// <summary>
@@ -8958,7 +8955,7 @@ namespace GHL.NET.V2.Contacts
         /// <br/>
         /// <br/>If the location has uniqueness check enabled on email and any email you send (primary or additional) already belongs to another contact, the request fails with BadRequest (400) and nothing is saved.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("additionalEmails", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("additionalEmails")]
         [System.ComponentModel.DataAnnotations.MaxLength(10)]
         public System.Collections.Generic.ICollection<ContactsAdditionalEmailsPayloadDto> AdditionalEmails { get; set; }
 
@@ -8969,19 +8966,19 @@ namespace GHL.NET.V2.Contacts
         /// <br/>
         /// <br/>If the location has uniqueness check enabled on phone and any phone number you send (primary or additional) already belongs to another contact, the request fails with BadRequest (400) and nothing is saved.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("additionalPhones", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("additionalPhones")]
         [System.ComponentModel.DataAnnotations.MaxLength(10)]
         public System.Collections.Generic.ICollection<ContactsAdditionalPhonesPayloadDto> AdditionalPhones { get; set; }
 
         /// <summary>
         /// Contact type. One of the options of the location's Contact Type field (`lead` and `customer` by default), matched by option value or option name, ignoring case. When it is not sent, or matches no option, the contact gets the first option.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("type", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("type")]
         public string Type { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -8997,246 +8994,246 @@ namespace GHL.NET.V2.Contacts
         /// <summary>
         /// Unique identifier of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Id { get; set; }
 
         /// <summary>
         /// Gender of the contact. Before v4, Create, Update and Upsert accept it, and the contact returned by Get, lookup, duplicate search and the write responses includes it; Search results do not. Deprecated: from v4 on it is neither accepted nor returned, so store gender in a contact custom field instead.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("gender", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("gender")]
         [System.Obsolete]
         public string Gender { get; set; }
 
         /// <summary>
         /// Date and time the contact was added (ISO 8601)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("dateAdded", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("dateAdded")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string DateAdded { get; set; }
 
         /// <summary>
         /// Date and time the contact was last updated (ISO 8601)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("dateUpdated", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("dateUpdated")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string DateUpdated { get; set; }
 
         /// <summary>
         /// Whether the contact has been deleted
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("deleted", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("deleted")]
         public bool Deleted { get; set; }
 
         /// <summary>
         /// List of tags associated with the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("tags", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("tags")]
         public System.Collections.Generic.ICollection<string> Tags { get; set; }
 
         /// <summary>
         /// Contact type classification if absent then default will be the first value available under contact type options
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("type", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("type")]
         public string Type { get; set; }
 
         /// <summary>
         /// Custom field values of the contact. Always returned; an empty array when the contact has no custom field values.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("customFields", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("customFields")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<CustomFieldSchema> CustomFields { get; set; } = new System.Collections.ObjectModel.Collection<CustomFieldSchema>();
 
         /// <summary>
         /// Identifier of the location the contact belongs to
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string LocationId { get; set; }
 
         /// <summary>
         /// First name of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("firstName", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("firstName")]
         public string FirstName { get; set; }
 
         /// <summary>
         /// Lowercase version of the contact first name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("firstNameLowerCase", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("firstNameLowerCase")]
         public string FirstNameLowerCase { get; set; }
 
         /// <summary>
         /// Lowercase version of the contact full name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("fullNameLowerCase", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("fullNameLowerCase")]
         public string FullNameLowerCase { get; set; }
 
         /// <summary>
         /// Last name of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("lastName", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("lastName")]
         public string LastName { get; set; }
 
         /// <summary>
         /// Lowercase version of the contact last name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("lastNameLowerCase", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("lastNameLowerCase")]
         public string LastNameLowerCase { get; set; }
 
         /// <summary>
         /// Email address of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("email", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("email")]
         public string Email { get; set; }
 
         /// <summary>
         /// Lowercase version of the contact email
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("emailLowerCase", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("emailLowerCase")]
         public string EmailLowerCase { get; set; }
 
         /// <summary>
         /// Whether the contact email has bounced
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("bounceEmail", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("bounceEmail")]
         public bool BounceEmail { get; set; }
 
         /// <summary>
         /// Whether the contact has unsubscribed from email
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("unsubscribeEmail", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("unsubscribeEmail")]
         public bool UnsubscribeEmail { get; set; }
 
         /// <summary>
         /// Additional emails associated with the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("additionalEmails", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("additionalEmails")]
         public System.Collections.Generic.ICollection<ContactsAddtionalEmailsResponseDto> AdditionalEmails { get; set; }
 
         /// <summary>
         /// Global Do Not Disturb switch for all channels; omitted when never set (treat as `false`), and when `true` every channel is blocked irrespective of current `dndSettings`
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("dnd", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("dnd")]
         public bool Dnd { get; set; }
 
         /// <summary>
         /// Per-channel DND settings; the object or a channel is omitted when never set (treat as `inactive`), and a channel is blocked when its status is `active` or `permanent`, or when `dnd` is `true`
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("dndSettings", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("dndSettings")]
         public DndSettingsSchema DndSettings { get; set; }
 
         /// <summary>
         /// Phone number of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("phone", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("phone")]
         public string Phone { get; set; }
 
         /// <summary>
         /// Additional phone numbers associated with the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("additionalPhones", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("additionalPhones")]
         public System.Collections.Generic.ICollection<ContactsAdditionalPhonesPayloadDto> AdditionalPhones { get; set; }
 
         /// <summary>
         /// Street address of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("address1", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("address1")]
         public string Address1 { get; set; }
 
         /// <summary>
         /// City of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("city", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("city")]
         public string City { get; set; }
 
         /// <summary>
         /// State of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("state", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("state")]
         public string State { get; set; }
 
         /// <summary>
         /// Country of the contact, as an ISO 3166-1 alpha-2 code, for example `US`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("country", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("country")]
         public string Country { get; set; }
 
         /// <summary>
         /// Postal code of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("postalCode", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("postalCode")]
         public string PostalCode { get; set; }
 
         /// <summary>
         /// Website URL of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("website", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("website")]
         public string Website { get; set; }
 
         /// <summary>
         /// Source from which the contact was created
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("source", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("source")]
         public string Source { get; set; }
 
         /// <summary>
         /// Company name of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("companyName", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("companyName")]
         public string CompanyName { get; set; }
 
         /// <summary>
         /// Date of birth of the contact (ISO 8601 format)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("dateOfBirth", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("dateOfBirth")]
         public string DateOfBirth { get; set; }
 
         /// <summary>
         /// Birth month of the contact (1-12)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("birthMonth", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("birthMonth")]
         public double BirthMonth { get; set; }
 
         /// <summary>
         /// Birth day of the contact (1-31)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("birthDay", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("birthDay")]
         public double BirthDay { get; set; }
 
         /// <summary>
         /// Timestamp of the last session activity (ISO 8601)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("lastSessionActivityAt", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("lastSessionActivityAt")]
         public string LastSessionActivityAt { get; set; }
 
         /// <summary>
         /// List of offer Ids associated with the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("offers", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("offers")]
         public System.Collections.Generic.ICollection<string> Offers { get; set; }
 
         /// <summary>
         /// List of product Ids associated with the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("products", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("products")]
         public System.Collections.Generic.ICollection<string> Products { get; set; }
 
         /// <summary>
         /// Business Id the contact is associated with
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("businessId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("businessId")]
         public string BusinessId { get; set; }
 
         /// <summary>
         /// User's Id
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("assignedTo", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("assignedTo")]
         public string AssignedTo { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -9252,13 +9249,13 @@ namespace GHL.NET.V2.Contacts
         /// <summary>
         /// The newly created contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("contact", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("contact")]
         [System.ComponentModel.DataAnnotations.Required]
         public CreateContactSchema Contact { get; set; } = new CreateContactSchema();
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -9274,25 +9271,25 @@ namespace GHL.NET.V2.Contacts
         /// <summary>
         /// First name of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("firstName", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("firstName")]
         public string FirstName { get; set; }
 
         /// <summary>
         /// Last name of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("lastName", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("lastName")]
         public string LastName { get; set; }
 
         /// <summary>
         /// Full name of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         public string Name { get; set; }
 
         /// <summary>
         /// Email address of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("email", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("email")]
         public string Email { get; set; }
 
         /// <summary>
@@ -9300,49 +9297,49 @@ namespace GHL.NET.V2.Contacts
         /// <br/>
         /// <br/>Phone numbers in `phone` and `additionalPhones` are saved in E.164 format, for example `+14155550123`. Send E.164 when you can. A number without a country code is read as a number in the `country` you send. If you do not send `country`, the contact's saved country is used on update, then the location's country, then US. Spaces, dashes and brackets are removed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("phone", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("phone")]
         public string Phone { get; set; }
 
         /// <summary>
         /// Street address of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("address1", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("address1")]
         public string Address1 { get; set; }
 
         /// <summary>
         /// City of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("city", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("city")]
         public string City { get; set; }
 
         /// <summary>
         /// State of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("state", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("state")]
         public string State { get; set; }
 
         /// <summary>
         /// Postal code of the contact. A number is saved as a string. On update, send `null` to remove it. An empty string leaves it unchanged.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("postalCode", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("postalCode")]
         public string PostalCode { get; set; }
 
         /// <summary>
         /// Website URL of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("website", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("website")]
         public string Website { get; set; }
 
         /// <summary>
         /// Timezone of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("timezone", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("timezone")]
         public string Timezone { get; set; }
 
         /// <summary>
         /// Global Do Not Disturb switch for all channels; `true` blocks every channel irrespective of current `dndSettings`, and it does not add or change any `dndSettings` entry
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("dnd", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("dnd")]
         public bool Dnd { get; set; }
 
         /// <summary>
@@ -9355,13 +9352,13 @@ namespace GHL.NET.V2.Contacts
         /// <br/>- Changing `SMS` or `WhatsApp` to or from `permanent` returns 401. Changing `Call`, `GMB` or `FB` to or from `permanent` returns 400.
         /// <br/>- Sending `permanent` for a channel that is already `permanent` is accepted. The status stays `permanent`, and the `message` and `code` of the channel are replaced with the values you send.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("dndSettings", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("dndSettings")]
         public DndSettingsSchema DndSettings { get; set; }
 
         /// <summary>
         /// Do Not Disturb for inbound communication from the contact, independent of `dnd` and `dndSettings`; only the `all` key is accepted, with status `active` or `inactive`, and any other key is rejected with 422
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("inboundDndSettings", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("inboundDndSettings")]
         public InboundDndSettingsSchema InboundDndSettings { get; set; }
 
         /// <summary>
@@ -9369,50 +9366,50 @@ namespace GHL.NET.V2.Contacts
         /// <br/>
         /// <br/>To add or remove tags without replacing the others, use Add Tags (`POST /contacts/{contactId}/tags`) or Remove Tags (`DELETE /contacts/{contactId}/tags`).
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("tags", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("tags")]
         public System.Collections.Generic.ICollection<string> Tags { get; set; }
 
         /// <summary>
         /// List of custom field values to assign to the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("customFields", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("customFields")]
         public System.Collections.Generic.ICollection<CustomFields2> CustomFields { get; set; }
 
         /// <summary>
         /// Source from which the contact was updated
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("source", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("source")]
         public string Source { get; set; }
 
         /// <summary>
         /// The birth date of the contact. Supported formats: YYYY/MM/DD, MM/DD/YYYY, YYYY-MM-DD, MM-DD-YYYY, YYYY.MM.DD, MM.DD.YYYY, YYYY_MM_DD, MM_DD_YYYY
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("dateOfBirth", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("dateOfBirth")]
         public string DateOfBirth { get; set; }
 
         /// <summary>
         /// Gender of the contact. Before v4, Create, Update and Upsert accept it, and the contact returned by Get, lookup, duplicate search and the write responses includes it; Search results do not. Deprecated: from v4 on it is neither accepted nor returned, so store gender in a contact custom field instead.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("gender", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("gender")]
         [System.Obsolete]
         public string Gender { get; set; }
 
         /// <summary>
         /// Contact type. One of the options of the location's Contact Type field (`lead` and `customer` by default), matched by option value or option name, ignoring case. A value that matches no option does not change the contact's type.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("type", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("type")]
         public string Type { get; set; }
 
         /// <summary>
         /// Country of the contact, as an ISO 3166-1 alpha-2 code, for example `US` or `GB`. The code is not case-sensitive, and the English country name (or `UK`) is also accepted. Either way, the upper-case code is saved. A value that is not recognised is ignored and the current country is kept. An empty string is rejected with 422. A phone number sent without a country code is read as a number in this country. Send `null` to remove it. If the contact has no country and the request does not set one, the location's country is saved, or the agency's country if the location has none.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("country", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("country")]
         public string Country { get; set; }
 
         /// <summary>
         /// User's Id
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("assignedTo", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("assignedTo")]
         public string AssignedTo { get; set; }
 
         /// <summary>
@@ -9422,7 +9419,7 @@ namespace GHL.NET.V2.Contacts
         /// <br/>
         /// <br/>If the location has uniqueness check enabled on email and any email you send (primary or additional) already belongs to another contact, the request fails with BadRequest (400) and nothing is saved.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("additionalEmails", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("additionalEmails")]
         [System.ComponentModel.DataAnnotations.MaxLength(10)]
         public System.Collections.Generic.ICollection<ContactsAdditionalEmailsPayloadDto> AdditionalEmails { get; set; }
 
@@ -9433,13 +9430,13 @@ namespace GHL.NET.V2.Contacts
         /// <br/>
         /// <br/>If the location has uniqueness check enabled on phone and any phone number you send (primary or additional) already belongs to another contact, the request fails with BadRequest (400) and nothing is saved.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("additionalPhones", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("additionalPhones")]
         [System.ComponentModel.DataAnnotations.MaxLength(10)]
         public System.Collections.Generic.ICollection<ContactsAdditionalPhonesPayloadDto> AdditionalPhones { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -9455,26 +9452,26 @@ namespace GHL.NET.V2.Contacts
         /// <summary>
         /// Whether the update operation succeeded
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("succeeded", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("succeeded")]
         public bool Succeeded { get; set; }
 
         /// <summary>
         /// Legacy misspelling of `succeeded`. Deprecated; use `succeeded`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("succeded", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("succeded")]
         [System.Obsolete]
         public bool Succeded { get; set; }
 
         /// <summary>
         /// The updated contact details
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("contact", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("contact")]
         [System.ComponentModel.DataAnnotations.Required]
         public GetContectByIdSchema Contact { get; set; } = new GetContectByIdSchema();
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -9490,38 +9487,38 @@ namespace GHL.NET.V2.Contacts
         /// <summary>
         /// First name of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("firstName", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("firstName")]
         public string FirstName { get; set; }
 
         /// <summary>
         /// Last name of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("lastName", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("lastName")]
         public string LastName { get; set; }
 
         /// <summary>
         /// Full name of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         public string Name { get; set; }
 
         /// <summary>
         /// Email address of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("email", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("email")]
         public string Email { get; set; }
 
         /// <summary>
         /// Location Id the contact should be created under
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string LocationId { get; set; }
 
         /// <summary>
         /// Gender of the contact. Before v4, Create, Update and Upsert accept it, and the contact returned by Get, lookup, duplicate search and the write responses includes it; Search results do not. Deprecated: from v4 on it is neither accepted nor returned, so store gender in a contact custom field instead.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("gender", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("gender")]
         [System.Obsolete]
         public string Gender { get; set; }
 
@@ -9530,49 +9527,49 @@ namespace GHL.NET.V2.Contacts
         /// <br/>
         /// <br/>Phone numbers in `phone` and `additionalPhones` are saved in E.164 format, for example `+14155550123`. Send E.164 when you can. A number without a country code is read as a number in the `country` you send. If you do not send `country`, the contact's saved country is used on update, then the location's country, then US. Spaces, dashes and brackets are removed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("phone", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("phone")]
         public string Phone { get; set; }
 
         /// <summary>
         /// Street address of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("address1", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("address1")]
         public string Address1 { get; set; }
 
         /// <summary>
         /// City of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("city", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("city")]
         public string City { get; set; }
 
         /// <summary>
         /// State of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("state", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("state")]
         public string State { get; set; }
 
         /// <summary>
         /// Postal code of the contact. A number is saved as a string. On update, send `null` to remove it. An empty string leaves it unchanged.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("postalCode", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("postalCode")]
         public string PostalCode { get; set; }
 
         /// <summary>
         /// Website URL of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("website", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("website")]
         public string Website { get; set; }
 
         /// <summary>
         /// Timezone of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("timezone", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("timezone")]
         public string Timezone { get; set; }
 
         /// <summary>
         /// Global Do Not Disturb switch for all channels; `true` blocks every channel irrespective of current `dndSettings`, and it does not add or change any `dndSettings` entry
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("dnd", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("dnd")]
         public bool Dnd { get; set; }
 
         /// <summary>
@@ -9585,13 +9582,13 @@ namespace GHL.NET.V2.Contacts
         /// <br/>- Changing `SMS` or `WhatsApp` to or from `permanent` returns 401. Changing `Call`, `GMB` or `FB` to or from `permanent` returns 400.
         /// <br/>- Sending `permanent` for a channel that is already `permanent` is accepted. The status stays `permanent`, and the `message` and `code` of the channel are replaced with the values you send.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("dndSettings", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("dndSettings")]
         public DndSettingsSchema DndSettings { get; set; }
 
         /// <summary>
         /// Do Not Disturb for inbound communication from the contact, independent of `dnd` and `dndSettings`; only the `all` key is accepted, with status `active` or `inactive`, and any other key is rejected with 422
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("inboundDndSettings", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("inboundDndSettings")]
         public InboundDndSettingsSchema InboundDndSettings { get; set; }
 
         /// <summary>
@@ -9599,43 +9596,43 @@ namespace GHL.NET.V2.Contacts
         /// <br/>
         /// <br/>To add or remove tags without replacing the others, use Add Tags (`POST /contacts/{contactId}/tags`) or Remove Tags (`DELETE /contacts/{contactId}/tags`).
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("tags", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("tags")]
         public System.Collections.Generic.ICollection<string> Tags { get; set; }
 
         /// <summary>
         /// List of custom field values to assign to the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("customFields", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("customFields")]
         public System.Collections.Generic.ICollection<CustomFields3> CustomFields { get; set; }
 
         /// <summary>
         /// Source from which the contact was created
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("source", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("source")]
         public string Source { get; set; }
 
         /// <summary>
         /// The birth date of the contact. Supported formats: YYYY/MM/DD, MM/DD/YYYY, YYYY-MM-DD, MM-DD-YYYY, YYYY.MM.DD, MM.DD.YYYY, YYYY_MM_DD, MM_DD_YYYY
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("dateOfBirth", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("dateOfBirth")]
         public string DateOfBirth { get; set; }
 
         /// <summary>
         /// Country of the contact, as an ISO 3166-1 alpha-2 code, for example `US` or `GB`. The code is not case-sensitive, and the English country name (or `UK`) is also accepted. Either way, the upper-case code is saved. An empty string, or any other value, is rejected with 422. A phone number sent without a country code is read as a number in this country. When a contact is created without a country, the location's country is saved, or the agency's country if the location has none.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("country", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("country")]
         public string Country { get; set; }
 
         /// <summary>
         /// Company name of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("companyName", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("companyName")]
         public string CompanyName { get; set; }
 
         /// <summary>
         /// User's Id
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("assignedTo", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("assignedTo")]
         public string AssignedTo { get; set; }
 
         /// <summary>
@@ -9647,18 +9644,18 @@ namespace GHL.NET.V2.Contacts
         /// <br/>
         /// <br/>See the Upsert Contact description for how a matching contact is found.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("createNewIfDuplicateAllowed", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("createNewIfDuplicateAllowed")]
         public bool CreateNewIfDuplicateAllowed { get; set; } = false;
 
         /// <summary>
         /// Contact type. One of the options of the location's Contact Type field (`lead` and `customer` by default), matched by option value or option name, ignoring case. When Upsert creates the contact, a value that is not sent or matches no option gives the contact the first option. When Upsert updates a contact, a value that matches no option does not change the contact's type.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("type", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("type")]
         public string Type { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -9674,25 +9671,25 @@ namespace GHL.NET.V2.Contacts
         /// <summary>
         /// Whether a new contact was created (true) or an existing one was updated (false)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("new", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("new")]
         public bool New { get; set; }
 
         /// <summary>
         /// The upserted contact details
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("contact", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("contact")]
         [System.ComponentModel.DataAnnotations.Required]
         public GetContectByIdSchema Contact { get; set; } = new GetContectByIdSchema();
 
         /// <summary>
         /// Unique trace identifier for this operation
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("traceId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("traceId")]
         public string TraceId { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -9708,19 +9705,19 @@ namespace GHL.NET.V2.Contacts
         /// <summary>
         /// Whether the delete operation succeeded
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("succeeded", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("succeeded")]
         public bool Succeeded { get; set; }
 
         /// <summary>
         /// Legacy misspelling of `succeeded`. Deprecated; use `succeeded`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("succeded", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("succeded")]
         [System.Obsolete]
         public bool Succeded { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -9736,18 +9733,18 @@ namespace GHL.NET.V2.Contacts
         /// <summary>
         /// Contacts linked to the business for this page, sorted by name.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("contacts", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("contacts")]
         public System.Collections.Generic.ICollection<BusinessContactDto> Contacts { get; set; }
 
         /// <summary>
         /// Total number of contacts that match the request across all pages, not the number of contacts in this page. Not returned by default.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("count", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("count")]
         public double Count { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -9763,13 +9760,13 @@ namespace GHL.NET.V2.Contacts
         /// <summary>
         /// List of user Ids to follow or unfollow the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("followers", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("followers")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<string> Followers { get; set; } = new System.Collections.ObjectModel.Collection<string>();
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -9785,18 +9782,18 @@ namespace GHL.NET.V2.Contacts
         /// <summary>
         /// Current followers after the operation
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("followers", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("followers")]
         public System.Collections.Generic.ICollection<string> Followers { get; set; }
 
         /// <summary>
         /// Followers that were added
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("followersAdded", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("followersAdded")]
         public System.Collections.Generic.ICollection<string> FollowersAdded { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -9812,18 +9809,18 @@ namespace GHL.NET.V2.Contacts
         /// <summary>
         /// Current followers after the operation
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("followers", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("followers")]
         public System.Collections.Generic.ICollection<string> Followers { get; set; }
 
         /// <summary>
         /// Followers that were removed
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("followersRemoved", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("followersRemoved")]
         public System.Collections.Generic.ICollection<string> FollowersRemoved { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -9839,19 +9836,19 @@ namespace GHL.NET.V2.Contacts
         /// <summary>
         /// Whether the campaign operation was successful
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("succeeded", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("succeeded")]
         public bool Succeeded { get; set; }
 
         /// <summary>
         /// Legacy misspelling of `succeeded`. Deprecated; use `succeeded`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("succeded", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("succeded")]
         [System.Obsolete]
         public bool Succeded { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -9867,12 +9864,12 @@ namespace GHL.NET.V2.Contacts
         /// <summary>
         /// Start time of the workflow event (ISO 8601 format)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("eventStartTime", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("eventStartTime")]
         public string EventStartTime { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -9888,19 +9885,19 @@ namespace GHL.NET.V2.Contacts
         /// <summary>
         /// Whether the workflow operation was successful
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("succeeded", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("succeeded")]
         public bool Succeeded { get; set; }
 
         /// <summary>
         /// Legacy misspelling of `succeeded`. Deprecated; use `succeeded`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("succeded", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("succeded")]
         [System.Obsolete]
         public bool Succeded { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -9916,54 +9913,54 @@ namespace GHL.NET.V2.Contacts
         /// <summary>
         /// Unique identifier of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         public string Id { get; set; }
 
         /// <summary>
         /// Unique identifier of the contact, the same value as `id`. Kept for compatibility; use `id`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("_id", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("_id")]
         public string _id { get; set; }
 
         /// <summary>
         /// First name of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("firstName", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("firstName")]
         public string FirstName { get; set; }
 
         /// <summary>
         /// Last name of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("lastName", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("lastName")]
         public string LastName { get; set; }
 
         /// <summary>
         /// Email address of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("email", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("email")]
         public string Email { get; set; }
 
         /// <summary>
         /// Phone number of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("phone", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("phone")]
         public string Phone { get; set; }
 
         /// <summary>
         /// Identifier of the user the contact is assigned to
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("assignedTo", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("assignedTo")]
         public string AssignedTo { get; set; }
 
         /// <summary>
         /// Sort values of this contact: its indexed name and its contact identifier. Send the last contact's value as `startAfter` to get the next page.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("startAfter", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("startAfter")]
         public System.Collections.Generic.ICollection<string> StartAfter { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -9979,30 +9976,30 @@ namespace GHL.NET.V2.Contacts
         /// <summary>
         /// Identifier of the import request that created the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("importRequestId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("importRequestId")]
         public string ImportRequestId { get; set; }
 
         /// <summary>
         /// Identifier of the marketplace app that ran the import
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("appId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("appId")]
         public string AppId { get; set; }
 
         /// <summary>
         /// Name of the app that ran the import
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("appName", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("appName")]
         public string AppName { get; set; }
 
         /// <summary>
         /// Identifier of the user who started the import
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("userId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("userId")]
         public string UserId { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -10015,15 +10012,15 @@ namespace GHL.NET.V2.Contacts
     public partial class BadRequestDTO
     {
 
-        [Newtonsoft.Json.JsonProperty("statusCode", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("statusCode")]
         public double StatusCode { get; set; }
 
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         public string Message { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -10036,18 +10033,18 @@ namespace GHL.NET.V2.Contacts
     public partial class UnauthorizedDTO
     {
 
-        [Newtonsoft.Json.JsonProperty("statusCode", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("statusCode")]
         public double StatusCode { get; set; }
 
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         public string Message { get; set; }
 
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         public string Error { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -10060,18 +10057,18 @@ namespace GHL.NET.V2.Contacts
     public partial class ForbiddenDTO
     {
 
-        [Newtonsoft.Json.JsonProperty("statusCode", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("statusCode")]
         public double StatusCode { get; set; }
 
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         public string Message { get; set; }
 
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         public string Error { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -10084,18 +10081,18 @@ namespace GHL.NET.V2.Contacts
     public partial class UnprocessableDTO
     {
 
-        [Newtonsoft.Json.JsonProperty("statusCode", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("statusCode")]
         public double StatusCode { get; set; }
 
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         public System.Collections.Generic.ICollection<string> Message { get; set; }
 
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         public string Error { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -10138,25 +10135,25 @@ namespace GHL.NET.V2.Contacts
         /// <summary>
         /// Location Id
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string LocationId { get; set; }
 
         /// <summary>
         /// Free-text search, the same as `query` on Search Contacts
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("query", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("query")]
         public string Query { get; set; }
 
         /// <summary>
         /// Filters, or groups of filters, the same as `filters` on Search Contacts. Top-level items are combined with AND.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("filters", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("filters")]
         public System.Collections.Generic.ICollection<Filters2> Filters { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -10549,7 +10546,7 @@ namespace GHL.NET.V2.Contacts
         /// <br/>- CHECKBOX / MULTIPLE_OPTIONS: `value` is an option, or an array of options to match any of them.
         /// <br/>- `email` and `phone` match only the primary email and phone of a contact, not its additional emails or phone numbers. To find a contact by an additional email or phone, use `query` or Get Duplicate Contact.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
@@ -10723,31 +10720,31 @@ namespace GHL.NET.V2.Contacts
         /// <br/>}
         /// <br/>```
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("operator", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("operator")]
         public string Operator { get; set; }
 
         /// <summary>
         /// Value to compare with (filter item). A string, number or boolean for most operators; `{ gte, lte, gt, lt }` for `range`; omitted for `exists` / `not_exists`. Text values can be up to 75 characters. `contains`, `not_contains`, `wildcard` and `not_wildcard` need at least 3, except `contains` / `not_contains` on `tags`, `assigned_to` or `assignedTo`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("value", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("value")]
         public string Value { get; set; }
 
         /// <summary>
         /// Logical group operator for the nested `filters` (group item). Must be either `AND` or `OR`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("group", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("group")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<FiltersGroup>))]
         public FiltersGroup Group { get; set; }
 
         /// <summary>
         /// Array of filters or nested filter groups to be grouped together (group item), in the same form as this item
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("filters", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("filters")]
         public System.Collections.Generic.ICollection<object> Filters1 { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -10899,19 +10896,19 @@ namespace GHL.NET.V2.Contacts
         /// <br/>]
         /// <br/>```
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// Sorting direction: `asc` for ascending, `desc` for descending
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("direction", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("direction")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<SortDirection>))]
         public SortDirection Direction { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -10927,162 +10924,162 @@ namespace GHL.NET.V2.Contacts
         /// <summary>
         /// UTM source parameter
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("utmSource", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("utmSource")]
         public string UtmSource { get; set; }
 
         /// <summary>
         /// UTM keyword parameter
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("utmKeyword", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("utmKeyword")]
         public string UtmKeyword { get; set; }
 
         /// <summary>
         /// UTM term parameter
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("utmTerm", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("utmTerm")]
         public string UtmTerm { get; set; }
 
         /// <summary>
         /// UTM match type parameter
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("utmMatchtype", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("utmMatchtype")]
         public string UtmMatchtype { get; set; }
 
         /// <summary>
         /// Source type of the session that brought the contact, for example `Paid Search`, `Organic Search`, `Direct traffic` or `Referral`
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("sessionSource", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("sessionSource")]
         public string SessionSource { get; set; }
 
         /// <summary>
         /// Medium through which the contact came in, for example `form`, `survey`, `calendar`, `chat_widget`, `csv_import`, `manual`, `api`, `facebook`, `instagram` or `automation`
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("medium", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("medium")]
         public string Medium { get; set; }
 
         /// <summary>
         /// Id of the attribution medium, for example the id of the form, survey or workflow
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("mediumId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("mediumId")]
         public string MediumId { get; set; }
 
         /// <summary>
         /// Campaign name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("campaign", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("campaign")]
         public string Campaign { get; set; }
 
         /// <summary>
         /// UTM medium parameter
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("utmMedium", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("utmMedium")]
         public string UtmMedium { get; set; }
 
         /// <summary>
         /// UTM content parameter
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("utmContent", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("utmContent")]
         public string UtmContent { get; set; }
 
         /// <summary>
         /// Google click identifier (the `gclid` URL parameter)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("gclid", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("gclid")]
         public string Gclid { get; set; }
 
         /// <summary>
         /// Facebook click identifier (the `fbclid` URL parameter)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("fbclid", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("fbclid")]
         public string Fbclid { get; set; }
 
         /// <summary>
         /// Campaign Id
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("campaignId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("campaignId")]
         public string CampaignId { get; set; }
 
         /// <summary>
         /// Ad Id
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("adId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("adId")]
         public string AdId { get; set; }
 
         /// <summary>
         /// Ad group Id
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("adGroupId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("adGroupId")]
         public string AdGroupId { get; set; }
 
         /// <summary>
         /// Referrer URL
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("referrer", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("referrer")]
         public string Referrer { get; set; }
 
         /// <summary>
         /// Facebook click cookie (`_fbc`)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("fbc", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("fbc")]
         public string Fbc { get; set; }
 
         /// <summary>
         /// Facebook browser cookie (`_fbp`)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("fbp", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("fbp")]
         public string Fbp { get; set; }
 
         /// <summary>
         /// User agent of the visitor's browser
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("userAgent", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("userAgent")]
         public string UserAgent { get; set; }
 
         /// <summary>
         /// IP address of the visitor
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("ip", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("ip")]
         public string Ip { get; set; }
 
         /// <summary>
         /// Google Analytics client Id
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("gaClientId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("gaClientId")]
         public string GaClientId { get; set; }
 
         /// <summary>
         /// Ad name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("adName", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("adName")]
         public string AdName { get; set; }
 
         /// <summary>
         /// Google click identifier for web-to-app measurement on iOS (the `gbraid` URL parameter)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("gbraid", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("gbraid")]
         public string Gbraid { get; set; }
 
         /// <summary>
         /// Google click identifier for app-to-web measurement on iOS (the `wbraid` URL parameter)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("wbraid", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("wbraid")]
         public string Wbraid { get; set; }
 
         /// <summary>
         /// Full page URL where the contact was attributed, with its query string when the visit had one
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("url", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("url")]
         public string Url { get; set; }
 
         /// <summary>
         /// Ad platform the contact came from
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("adSource", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("adSource")]
         public string AdSource { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -11098,162 +11095,162 @@ namespace GHL.NET.V2.Contacts
         /// <summary>
         /// UTM source parameter
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("utmSource", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("utmSource")]
         public string UtmSource { get; set; }
 
         /// <summary>
         /// UTM keyword parameter
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("utmKeyword", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("utmKeyword")]
         public string UtmKeyword { get; set; }
 
         /// <summary>
         /// UTM term parameter
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("utmTerm", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("utmTerm")]
         public string UtmTerm { get; set; }
 
         /// <summary>
         /// UTM match type parameter
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("utmMatchtype", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("utmMatchtype")]
         public string UtmMatchtype { get; set; }
 
         /// <summary>
         /// Source type of the session that brought the contact, for example `Paid Search`, `Organic Search`, `Direct traffic` or `Referral`
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("sessionSource", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("sessionSource")]
         public string SessionSource { get; set; }
 
         /// <summary>
         /// Medium through which the contact came in, for example `form`, `survey`, `calendar`, `chat_widget`, `csv_import`, `manual`, `api`, `facebook`, `instagram` or `automation`
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("medium", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("medium")]
         public string Medium { get; set; }
 
         /// <summary>
         /// Id of the attribution medium, for example the id of the form, survey or workflow
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("mediumId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("mediumId")]
         public string MediumId { get; set; }
 
         /// <summary>
         /// Campaign name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("campaign", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("campaign")]
         public string Campaign { get; set; }
 
         /// <summary>
         /// UTM medium parameter
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("utmMedium", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("utmMedium")]
         public string UtmMedium { get; set; }
 
         /// <summary>
         /// UTM content parameter
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("utmContent", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("utmContent")]
         public string UtmContent { get; set; }
 
         /// <summary>
         /// Google click identifier (the `gclid` URL parameter)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("gclid", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("gclid")]
         public string Gclid { get; set; }
 
         /// <summary>
         /// Facebook click identifier (the `fbclid` URL parameter)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("fbclid", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("fbclid")]
         public string Fbclid { get; set; }
 
         /// <summary>
         /// Campaign Id
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("campaignId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("campaignId")]
         public string CampaignId { get; set; }
 
         /// <summary>
         /// Ad Id
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("adId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("adId")]
         public string AdId { get; set; }
 
         /// <summary>
         /// Ad group Id
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("adGroupId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("adGroupId")]
         public string AdGroupId { get; set; }
 
         /// <summary>
         /// Referrer URL
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("referrer", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("referrer")]
         public string Referrer { get; set; }
 
         /// <summary>
         /// Facebook click cookie (`_fbc`)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("fbc", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("fbc")]
         public string Fbc { get; set; }
 
         /// <summary>
         /// Facebook browser cookie (`_fbp`)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("fbp", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("fbp")]
         public string Fbp { get; set; }
 
         /// <summary>
         /// User agent of the visitor's browser
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("userAgent", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("userAgent")]
         public string UserAgent { get; set; }
 
         /// <summary>
         /// IP address of the visitor
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("ip", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("ip")]
         public string Ip { get; set; }
 
         /// <summary>
         /// Google Analytics client Id
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("gaClientId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("gaClientId")]
         public string GaClientId { get; set; }
 
         /// <summary>
         /// Ad name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("adName", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("adName")]
         public string AdName { get; set; }
 
         /// <summary>
         /// Google click identifier for web-to-app measurement on iOS (the `gbraid` URL parameter)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("gbraid", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("gbraid")]
         public string Gbraid { get; set; }
 
         /// <summary>
         /// Google click identifier for app-to-web measurement on iOS (the `wbraid` URL parameter)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("wbraid", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("wbraid")]
         public string Wbraid { get; set; }
 
         /// <summary>
         /// Full page URL where the contact was attributed, with its query string when the visit had one
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("url", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("url")]
         public string Url { get; set; }
 
         /// <summary>
         /// Ad platform the contact came from
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("adSource", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("adSource")]
         public string AdSource { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -11394,7 +11391,7 @@ namespace GHL.NET.V2.Contacts
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -11409,7 +11406,7 @@ namespace GHL.NET.V2.Contacts
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -11424,7 +11421,7 @@ namespace GHL.NET.V2.Contacts
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -11440,37 +11437,37 @@ namespace GHL.NET.V2.Contacts
         /// <summary>
         /// Field to filter on (filter item)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// Operator (filter item), e.g. `eq`, `not_eq`, `contains`, `not_contains`, `exists`, `not_exists`, `range`. See the filters reference on Search Contacts for the operators each field supports.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("operator", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("operator")]
         public string Operator { get; set; }
 
         /// <summary>
         /// Value to compare with (filter item). Not sent for `exists` / `not_exists`; `{ gte, lte, gt, lt }` for `range`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("value", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("value")]
         public string Value { get; set; }
 
         /// <summary>
         /// How the nested filters are combined (group item)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("group", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("group")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Filters2Group>))]
         public Filters2Group Group { get; set; }
 
         /// <summary>
         /// Nested filters or groups, in the same form (group item)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("filters", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("filters")]
         public System.Collections.Generic.ICollection<object> Filters { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }

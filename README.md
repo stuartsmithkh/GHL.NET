@@ -76,7 +76,7 @@ var courses = await client.ListCoursesAsync(
     version: Version4.V4);
 ```
 
-Requests serialize with Newtonsoft.Json.
+Requests serialize with System.Text.Json.
 
 > **Note:** the `Version` enum parameters (e.g. `Version4.V4`, `Version9.V4`)
 > are NSwag-generated per-operation enums representing the required
