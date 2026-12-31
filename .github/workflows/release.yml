@@ -1,0 +1,70 @@
+name: Release
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - name: Determine version
+        id: ver
+        shell: bash
+        run: |
+          version=$(grep -oP '(?<=<Version>)[^<]+' GHL.NET.csproj | head -1)
+          echo "version=$version" >> "$GITHUB_OUTPUT"
+          if git rev-parse -q --verify "refs/tags/v$version" >/dev/null; then
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "skip=false" >> "$GITHUB_OUTPUT"
+          fi
+
+      - name: Build
+        if: steps.ver.outputs.skip != 'true'
+        run: dotnet build GHL.NET.csproj -c Release
+
+      - name: Smoke test
+        if: steps.ver.outputs.skip != 'true'
+        run: dotnet run --project smoke-test/verify.csproj
+
+      - name: Pack
+        if: steps.ver.outputs.skip != 'true'
+        run: dotnet pack GHL.NET.csproj -c Release --no-build -o artifacts
+
+      - name: GitHub release
+        if: steps.ver.outputs.skip != 'true'
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: |
+          gh release create "v${{ steps.ver.outputs.version }}" \
+            artifacts/GHL.NET.${{ steps.ver.outputs.version }}.nupkg \
+            --title "v${{ steps.ver.outputs.version }}" \
+            --generate-notes
+
+      - name: NuGet push
+        if: steps.ver.outputs.skip != 'true'
+        env:
+          NUGET_API_KEY: ${{ secrets.NUGET_API_KEY }}
+        shell: bash
+        run: |
+          if [ -z "$NUGET_API_KEY" ]; then
+            echo "NUGET_API_KEY secret is not set; skipping NuGet push."
+            exit 0
+          fi
+          dotnet nuget push "artifacts/GHL.NET.${{ steps.ver.outputs.version }}.nupkg" \
+            --api-key "$NUGET_API_KEY" \
+            --source https://api.nuget.org/v3/index.json \
+            --skip-duplicate

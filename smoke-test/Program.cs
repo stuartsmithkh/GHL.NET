@@ -9,11 +9,13 @@ using System.Reflection;
 
 // smoke-test/bin/<tfm>/ -> repo root is four levels up.
 var repoRoot = Path.GetFullPath(Path.Combine(AppContext.BaseDirectory, "..", "..", "..", ".."));
-var ns20Dir = Path.Combine(repoRoot, "bin", "Debug", "netstandard2.0");
-var ns20Dll = Path.Combine(ns20Dir, "GHL.NET.dll");
+var ns20Dir = new[] { "Debug", "Release" }
+    .Select(c => Path.Combine(repoRoot, "bin", c, "netstandard2.0"))
+    .FirstOrDefault(d => File.Exists(Path.Combine(d, "GHL.NET.dll")));
+var ns20Dll = ns20Dir == null ? null : Path.Combine(ns20Dir, "GHL.NET.dll");
 var allOk = true;
 
-if (!File.Exists(ns20Dll))
+if (ns20Dll == null)
 {
     Console.WriteLine($"SKIP netstandard2.0 asset: {ns20Dll} not found (build it first)");
 }

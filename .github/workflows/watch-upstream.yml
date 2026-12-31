@@ -1,0 +1,147 @@
+name: Watch upstream API docs
+
+on:
+  schedule:
+    - cron: '23 5 * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+
+jobs:
+  regenerate:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-dotnet@v4
+        with:
+          global-json-file: global.json
+
+      - name: Compare with upstream
+        id: upstream
+        shell: pwsh
+        run: |
+          $docs = Join-Path $env:RUNNER_TEMP 'highlevel-api-docs'
+          if (Test-Path $docs) { Remove-Item -Recurse -Force $docs }
+          git clone 'https://github.com/GoHighLevel/highlevel-api-docs.git' $docs
+          $newCommit = (git -C $docs rev-parse HEAD).Trim()
+          "docsDir=$docs"   >> $env:GITHUB_OUTPUT
+          "newCommit=$newCommit" >> $env:GITHUB_OUTPUT
+
+          $baseline = $null
+          if (Test-Path '.upstream.json') {
+            $baseline = (Get-Content '.upstream.json' -Raw | ConvertFrom-Json).docsCommit
+          }
+          if (-not $baseline) {
+            Write-Host 'No .upstream.json baseline found; nothing to compare.'
+            'changed=false' >> $env:GITHUB_OUTPUT
+            exit 0
+          }
+          if ($baseline -eq $newCommit) {
+            Write-Host "Upstream unchanged at $newCommit."
+            'changed=false' >> $env:GITHUB_OUTPUT
+            exit 0
+          }
+
+          'changed=true' >> $env:GITHUB_OUTPUT
+          $changed = git -C $docs diff --name-only $baseline $newCommit -- apps/ 2>$null
+          if ($LASTEXITCODE -ne 0 -or -not $changed) {
+            $changed = git -C $docs ls-files apps/
+          }
+          $changed | Set-Content 'upstream-changed.txt'
+          Write-Host "Upstream changed: $($changed.Count) spec files."
+
+      - name: Regenerate clients
+        if: steps.upstream.outputs.changed == 'true'
+        shell: pwsh
+        run: |
+          Remove-Item -Recurse -Force Generated -ErrorAction SilentlyContinue
+          dotnet build GHL.NET.csproj -p:GenerateHighlevelClient=true -p:HighlevelDocsRoot='${{ steps.upstream.outputs.docsDir }}'
+
+      - name: Smoke test
+        if: steps.upstream.outputs.changed == 'true'
+        run: dotnet run --project smoke-test/verify.csproj
+
+      - name: Check for client changes
+        id: diff
+        if: steps.upstream.outputs.changed == 'true'
+        shell: pwsh
+        run: |
+          git diff --quiet Generated/
+          "noDiff=$($LASTEXITCODE -eq 0)" >> $env:GITHUB_OUTPUT
+
+      - name: Update baseline only
+        if: steps.upstream.outputs.changed == 'true' && steps.diff.outputs.noDiff == 'true'
+        shell: pwsh
+        run: |
+          $json = @{
+            docsRepo   = 'https://github.com/GoHighLevel/highlevel-api-docs.git'
+            docsCommit = '${{ steps.upstream.outputs.newCommit }}'
+          } | ConvertTo-Json
+          [System.IO.File]::WriteAllText((Join-Path (Get-Location) '.upstream.json'), $json)
+          git config user.name  'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add .upstream.json
+          git commit -m 'chore: update upstream docs baseline'
+          git push origin HEAD:main
+
+      - name: Open update PR
+        if: steps.upstream.outputs.changed == 'true' && steps.diff.outputs.noDiff != 'true'
+        shell: pwsh
+        run: |
+          $newCommit = '${{ steps.upstream.outputs.newCommit }}'
+
+          # Version bump: patch of the version on main, so re-runs are idempotent.
+          $mainCsproj = (git show 'origin/main:GHL.NET.csproj') -join "`n"
+          if ($mainCsproj -notmatch '<Version>(\d+)\.(\d+)\.(\d+)</Version>') {
+            throw 'Could not parse <Version> from GHL.NET.csproj on main.'
+          }
+          $newVersion = '{0}.{1}.{2}' -f $Matches[1], $Matches[2], ([int]$Matches[3] + 1)
+
+          $csprojPath = Join-Path (Get-Location) 'GHL.NET.csproj'
+          $csproj = [System.IO.File]::ReadAllText($csprojPath)
+          $csproj = $csproj -replace '<Version>\d+\.\d+\.\d+</Version>', "<Version>$newVersion</Version>"
+          [System.IO.File]::WriteAllText($csprojPath, $csproj, (New-Object System.Text.UTF8Encoding($false)))
+
+          $json = @{
+            docsRepo   = 'https://github.com/GoHighLevel/highlevel-api-docs.git'
+            docsCommit = $newCommit
+          } | ConvertTo-Json
+          [System.IO.File]::WriteAllText((Join-Path (Get-Location) '.upstream.json'), $json)
+
+          git config user.name  'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git checkout -B auto/upstream-regen
+          git add -A
+          git commit -m "chore: regenerate clients from upstream docs ($($newCommit.Substring(0, 7)))"
+          git push --force origin auto/upstream-regen
+
+          $changed = Get-Content 'upstream-changed.txt' | Where-Object { $_ }
+          $list = ($changed | Select-Object -First 30 | ForEach-Object { "- $_" }) -join "`n"
+          if ($changed.Count -gt 30) { $list += "`n- ... and $($changed.Count - 30) more" }
+
+          $body = @"
+          Regenerated clients from upstream spec changes.
+
+          Upstream: GoHighLevel/highlevel-api-docs@``$($newCommit.Substring(0, 7))``
+          Changed spec files:
+
+          $list
+
+          CI on this branch: build + smoke test passed (watch-upstream run).
+          Merging publishes ``v$newVersion`` to GitHub Releases and NuGet.
+          "@
+          [System.IO.File]::WriteAllText((Join-Path (Get-Location) 'pr-body.md'), $body)
+
+          $existing = gh pr list --head auto/upstream-regen --state open --json number --jq '.[0].number'
+          if ($existing) {
+            gh pr edit $existing --body-file pr-body.md
+          } else {
+            gh pr create --base main --head auto/upstream-regen `
+              --title 'chore: regenerate clients from upstream API docs' `
+              --body-file pr-body.md
+          }

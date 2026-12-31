@@ -426,3 +426,7 @@ FodyWeavers.xsd
 #*.lscache
 # Build-time generation sentinel (local/CI artifact)
 Generated/.generation-complete
+
+# CI artifacts from watch-upstream
+upstream-changed.txt
+pr-body.md
