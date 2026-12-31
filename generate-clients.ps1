@@ -18,7 +18,8 @@ $commonArgs = @(
     '/clientBaseClass:GHL.NET.HighLevelClientBase',
     '/generateDtoTypes:true',
     '/operationGenerationMode:MultipleClientsFromOperationId',
-    '/enforceFlagEnums:false'
+    '/enforceFlagEnums:false',
+    '/JsonLibrary:SystemTextJson'
 )
 
 $MaxParallel = 8

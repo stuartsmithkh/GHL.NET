@@ -162,8 +162,8 @@ namespace GHL.NET.V4.ContactTags
         #pragma warning restore 8618
 
         private System.Net.Http.HttpClient _httpClient;
-        private static System.Lazy<Newtonsoft.Json.JsonSerializerSettings> _settings = new System.Lazy<Newtonsoft.Json.JsonSerializerSettings>(CreateSerializerSettings, true);
-        private Newtonsoft.Json.JsonSerializerSettings _instanceSettings;
+        private static System.Lazy<System.Text.Json.JsonSerializerOptions> _settings = new System.Lazy<System.Text.Json.JsonSerializerOptions>(CreateSerializerSettings, true);
+        private System.Text.Json.JsonSerializerOptions _instanceSettings;
 
     #pragma warning disable CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider declaring as nullable.
         public ContactTagsClient(System.Net.Http.HttpClient httpClient)
@@ -174,9 +174,9 @@ namespace GHL.NET.V4.ContactTags
             Initialize();
         }
 
-        private static Newtonsoft.Json.JsonSerializerSettings CreateSerializerSettings()
+        private static System.Text.Json.JsonSerializerOptions CreateSerializerSettings()
         {
-            var settings = new Newtonsoft.Json.JsonSerializerSettings();
+            var settings = new System.Text.Json.JsonSerializerOptions();
             UpdateJsonSerializerSettings(settings);
             return settings;
         }
@@ -192,9 +192,9 @@ namespace GHL.NET.V4.ContactTags
             }
         }
 
-        protected Newtonsoft.Json.JsonSerializerSettings JsonSerializerSettings { get { return _instanceSettings ?? _settings.Value; } }
+        protected System.Text.Json.JsonSerializerOptions JsonSerializerSettings { get { return _instanceSettings ?? _settings.Value; } }
 
-        static partial void UpdateJsonSerializerSettings(Newtonsoft.Json.JsonSerializerSettings settings);
+        static partial void UpdateJsonSerializerSettings(System.Text.Json.JsonSerializerOptions settings);
 
         partial void Initialize();
 
@@ -395,8 +395,8 @@ namespace GHL.NET.V4.ContactTags
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("POST");
@@ -713,8 +713,8 @@ namespace GHL.NET.V4.ContactTags
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("PATCH");
@@ -1049,10 +1049,10 @@ namespace GHL.NET.V4.ContactTags
                 var responseText = await ReadAsStringAsync(response.Content, cancellationToken).ConfigureAwait(false);
                 try
                 {
-                    var typedBody = Newtonsoft.Json.JsonConvert.DeserializeObject<T>(responseText, JsonSerializerSettings);
+                    var typedBody = System.Text.Json.JsonSerializer.Deserialize<T>(responseText, JsonSerializerSettings);
                     return new ObjectResponseResult<T>(typedBody, responseText);
                 }
-                catch (Newtonsoft.Json.JsonException exception)
+                catch (System.Text.Json.JsonException exception)
                 {
                     var message = "Could not deserialize the response body string as " + typeof(T).FullName + ".";
                     throw new ApiException(message, (int)response.StatusCode, responseText, headers, exception);
@@ -1063,15 +1063,12 @@ namespace GHL.NET.V4.ContactTags
                 try
                 {
                     using (var responseStream = await ReadAsStreamAsync(response.Content, cancellationToken).ConfigureAwait(false))
-                    using (var streamReader = new System.IO.StreamReader(responseStream))
-                    using (var jsonTextReader = new Newtonsoft.Json.JsonTextReader(streamReader))
                     {
-                        var serializer = Newtonsoft.Json.JsonSerializer.Create(JsonSerializerSettings);
-                        var typedBody = serializer.Deserialize<T>(jsonTextReader);
+                        var typedBody = await System.Text.Json.JsonSerializer.DeserializeAsync<T>(responseStream, JsonSerializerSettings, cancellationToken).ConfigureAwait(false);
                         return new ObjectResponseResult<T>(typedBody, string.Empty);
                     }
                 }
-                catch (Newtonsoft.Json.JsonException exception)
+                catch (System.Text.Json.JsonException exception)
                 {
                     var message = "Could not deserialize the response body stream as " + typeof(T).FullName + ".";
                     throw new ApiException(message, (int)response.StatusCode, string.Empty, headers, exception);
@@ -1141,33 +1138,33 @@ namespace GHL.NET.V4.ContactTags
         /// <summary>
         /// A machine-readable code identifying the error category.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<AipErrorBodyDtoCode>))]
         public AipErrorBodyDtoCode Code { get; set; }
 
         /// <summary>
         /// A human-readable message providing more details about the error.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Additional structured context about the error.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("details", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("details")]
         public object Details { get; set; }
 
         /// <summary>
         /// Actionable guidance to help resolve the error.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("resolution", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("resolution")]
         public string Resolution { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -1183,13 +1180,13 @@ namespace GHL.NET.V4.ContactTags
         /// <summary>
         /// Error response envelope.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public AipErrorBodyDto Error { get; set; } = new AipErrorBodyDto();
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -1205,20 +1202,20 @@ namespace GHL.NET.V4.ContactTags
         /// <summary>
         /// The invalid field.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Field { get; set; }
 
         /// <summary>
         /// What is wrong with it.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -1234,24 +1231,24 @@ namespace GHL.NET.V4.ContactTags
         /// <summary>
         /// The first invalid field.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// Every problem found, each with its field and message.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("violations", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("violations")]
         public System.Collections.Generic.ICollection<ContactTagsV4ViolationDto> Violations { get; set; }
 
         /// <summary>
         /// The oldest supported version, when `Version` is too old.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("minimumVersion", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("minimumVersion")]
         public string MinimumVersion { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -1264,12 +1261,12 @@ namespace GHL.NET.V4.ContactTags
     public partial class ContactTagsV4ValidationErrorBodyDto
     {
 
-        [Newtonsoft.Json.JsonProperty("details", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("details")]
         public ContactTagsV4ValidationDetailsDto Details { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -1282,13 +1279,13 @@ namespace GHL.NET.V4.ContactTags
     public partial class ContactTagsV4ValidationErrorDto
     {
 
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public ContactTagsV4ValidationErrorBodyDto Error { get; set; } = new ContactTagsV4ValidationErrorBodyDto();
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -1304,57 +1301,57 @@ namespace GHL.NET.V4.ContactTags
         /// <summary>
         /// Tag id
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Id { get; set; }
 
         /// <summary>
         /// Tag name, in lowercase
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Name { get; set; }
 
         /// <summary>
         /// Id of the sub-account the tag belongs to
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string LocationId { get; set; }
 
         /// <summary>
         /// Id of the tag's category, or `null` if it has none
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("categoryId", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("categoryId")]
         public string CategoryId { get; set; }
 
         /// <summary>
         /// Tag description, or `null`
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("description", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("description")]
         public string Description { get; set; }
 
         /// <summary>
         /// Tag color, or `null`
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("color", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("color")]
         public string Color { get; set; }
 
         /// <summary>
         /// When the tag was created, in ISO 8601 format. `null` if not known.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("dateAdded", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("dateAdded")]
         public System.DateTimeOffset? DateAdded { get; set; }
 
         /// <summary>
         /// When the tag was last changed, in ISO 8601 format. `null` if not known.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("dateUpdated", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("dateUpdated")]
         public System.DateTimeOffset? DateUpdated { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -1370,25 +1367,25 @@ namespace GHL.NET.V4.ContactTags
         /// <summary>
         /// The tags on this page, sorted by name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("tags", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("tags")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<ContactTagV4Dto> Tags { get; set; } = new System.Collections.ObjectModel.Collection<ContactTagV4Dto>();
 
         /// <summary>
         /// Number of tags in the sub-account, across all pages
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("total", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("total")]
         public double Total { get; set; }
 
         /// <summary>
         /// Send it as `pageToken` to get the next page. Not present on the last page.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("nextPageToken", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("nextPageToken")]
         public string NextPageToken { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -1404,31 +1401,31 @@ namespace GHL.NET.V4.ContactTags
         /// <summary>
         /// Tag name, 1 to 1000 characters. Saved in lowercase (`Hot Lead` becomes `hot lead`). Must be unique in the sub-account.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Name { get; set; }
 
         /// <summary>
         /// Id of one of the sub-account's tag categories. Leave it out, or send `null`, for no category.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("categoryId", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("categoryId")]
         public string CategoryId { get; set; }
 
         /// <summary>
         /// Tag description, up to 200 characters.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("description", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("description")]
         public string Description { get; set; }
 
         /// <summary>
         /// Tag color, up to 600 characters: a hex code (`#6B7280`), a color name (`blue`), `rgb()`, `rgba()`, `hsl()`, `hsla()`, or a CSS gradient such as `linear-gradient(90deg, #ff0000, #0000ff)`. Other values return 422.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("color", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("color")]
         public string Color { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -1444,30 +1441,30 @@ namespace GHL.NET.V4.ContactTags
         /// <summary>
         /// Tag name, 1 to 1000 characters. Saved in lowercase (`Hot Lead` becomes `hot lead`). Must be unique in the sub-account. Renaming also updates the tag on the contacts that have it.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         public string Name { get; set; }
 
         /// <summary>
         /// Id of one of the sub-account's tag categories. Leave it out to keep the current one; send `null` to remove it.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("categoryId", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("categoryId")]
         public string CategoryId { get; set; }
 
         /// <summary>
         /// Tag description, up to 200 characters. Leave it out to keep it; send `null` or an empty string to clear it.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("description", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("description")]
         public string Description { get; set; }
 
         /// <summary>
         /// Tag color, up to 600 characters: a hex code (`#6B7280`), a color name (`blue`), `rgb()`, `rgba()`, `hsl()`, `hsla()`, or a CSS gradient such as `linear-gradient(90deg, #ff0000, #0000ff)`. Other values return 422. Leave it out to keep it; send `null` to clear it.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("color", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("color")]
         public string Color { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -1525,7 +1522,7 @@ namespace GHL.NET.V4.ContactTags
     public partial class Response : AipErrorResponseDto
     {
 
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public ContactTagsV4ValidationErrorBodyDto Error { get; set; } = new ContactTagsV4ValidationErrorBodyDto();
 
@@ -1535,7 +1532,7 @@ namespace GHL.NET.V4.ContactTags
     public partial class Response2 : AipErrorResponseDto
     {
 
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public ContactTagsV4ValidationErrorBodyDto Error { get; set; } = new ContactTagsV4ValidationErrorBodyDto();
 
@@ -1545,7 +1542,7 @@ namespace GHL.NET.V4.ContactTags
     public partial class Response3 : AipErrorResponseDto
     {
 
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public ContactTagsV4ValidationErrorBodyDto Error { get; set; } = new ContactTagsV4ValidationErrorBodyDto();
 
@@ -1555,7 +1552,7 @@ namespace GHL.NET.V4.ContactTags
     public partial class Response4 : AipErrorResponseDto
     {
 
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public ContactTagsV4ValidationErrorBodyDto Error { get; set; } = new ContactTagsV4ValidationErrorBodyDto();
 
@@ -1565,7 +1562,7 @@ namespace GHL.NET.V4.ContactTags
     public partial class Response5 : AipErrorResponseDto
     {
 
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public ContactTagsV4ValidationErrorBodyDto Error { get; set; } = new ContactTagsV4ValidationErrorBodyDto();
 
@@ -1575,7 +1572,7 @@ namespace GHL.NET.V4.ContactTags
     public partial class Response6 : AipErrorResponseDto
     {
 
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public ContactTagsV4ValidationErrorBodyDto Error { get; set; } = new ContactTagsV4ValidationErrorBodyDto();
 
@@ -1585,7 +1582,7 @@ namespace GHL.NET.V4.ContactTags
     public partial class Response7 : AipErrorResponseDto
     {
 
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public ContactTagsV4ValidationErrorBodyDto Error { get; set; } = new ContactTagsV4ValidationErrorBodyDto();
 
@@ -1595,7 +1592,7 @@ namespace GHL.NET.V4.ContactTags
     public partial class Response8 : AipErrorResponseDto
     {
 
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public ContactTagsV4ValidationErrorBodyDto Error { get; set; } = new ContactTagsV4ValidationErrorBodyDto();
 
@@ -1605,7 +1602,7 @@ namespace GHL.NET.V4.ContactTags
     public partial class Response9 : AipErrorResponseDto
     {
 
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public ContactTagsV4ValidationErrorBodyDto Error { get; set; } = new ContactTagsV4ValidationErrorBodyDto();
 
@@ -1615,7 +1612,7 @@ namespace GHL.NET.V4.ContactTags
     public partial class Response10 : AipErrorResponseDto
     {
 
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public ContactTagsV4ValidationErrorBodyDto Error { get; set; } = new ContactTagsV4ValidationErrorBodyDto();
 

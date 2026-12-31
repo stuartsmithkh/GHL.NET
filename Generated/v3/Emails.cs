@@ -1101,8 +1101,8 @@ namespace GHL.NET.V3.Emails
         #pragma warning restore 8618
 
         private System.Net.Http.HttpClient _httpClient;
-        private static System.Lazy<Newtonsoft.Json.JsonSerializerSettings> _settings = new System.Lazy<Newtonsoft.Json.JsonSerializerSettings>(CreateSerializerSettings, true);
-        private Newtonsoft.Json.JsonSerializerSettings _instanceSettings;
+        private static System.Lazy<System.Text.Json.JsonSerializerOptions> _settings = new System.Lazy<System.Text.Json.JsonSerializerOptions>(CreateSerializerSettings, true);
+        private System.Text.Json.JsonSerializerOptions _instanceSettings;
 
     #pragma warning disable CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider declaring as nullable.
         public EmailsClient(System.Net.Http.HttpClient httpClient)
@@ -1113,9 +1113,9 @@ namespace GHL.NET.V3.Emails
             Initialize();
         }
 
-        private static Newtonsoft.Json.JsonSerializerSettings CreateSerializerSettings()
+        private static System.Text.Json.JsonSerializerOptions CreateSerializerSettings()
         {
-            var settings = new Newtonsoft.Json.JsonSerializerSettings();
+            var settings = new System.Text.Json.JsonSerializerOptions();
             UpdateJsonSerializerSettings(settings);
             return settings;
         }
@@ -1131,9 +1131,9 @@ namespace GHL.NET.V3.Emails
             }
         }
 
-        protected Newtonsoft.Json.JsonSerializerSettings JsonSerializerSettings { get { return _instanceSettings ?? _settings.Value; } }
+        protected System.Text.Json.JsonSerializerOptions JsonSerializerSettings { get { return _instanceSettings ?? _settings.Value; } }
 
-        static partial void UpdateJsonSerializerSettings(Newtonsoft.Json.JsonSerializerSettings settings);
+        static partial void UpdateJsonSerializerSettings(System.Text.Json.JsonSerializerOptions settings);
 
         partial void Initialize();
 
@@ -1190,8 +1190,8 @@ namespace GHL.NET.V3.Emails
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("POST");
@@ -1596,8 +1596,8 @@ namespace GHL.NET.V3.Emails
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("POST");
@@ -1783,8 +1783,8 @@ namespace GHL.NET.V3.Emails
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("POST");
@@ -2328,8 +2328,8 @@ namespace GHL.NET.V3.Emails
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("PATCH");
@@ -2515,8 +2515,8 @@ namespace GHL.NET.V3.Emails
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("POST");
@@ -2886,8 +2886,8 @@ namespace GHL.NET.V3.Emails
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("POST");
@@ -3265,8 +3265,8 @@ namespace GHL.NET.V3.Emails
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("POST");
@@ -3647,8 +3647,8 @@ namespace GHL.NET.V3.Emails
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("PATCH");
@@ -5020,8 +5020,8 @@ namespace GHL.NET.V3.Emails
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("POST");
@@ -5755,8 +5755,8 @@ namespace GHL.NET.V3.Emails
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("POST");
@@ -5946,8 +5946,8 @@ namespace GHL.NET.V3.Emails
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("POST");
@@ -6674,8 +6674,8 @@ namespace GHL.NET.V3.Emails
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("POST");
@@ -7172,8 +7172,8 @@ namespace GHL.NET.V3.Emails
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("POST");
@@ -7348,8 +7348,8 @@ namespace GHL.NET.V3.Emails
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("POST");
@@ -7535,10 +7535,10 @@ namespace GHL.NET.V3.Emails
                 var responseText = await ReadAsStringAsync(response.Content, cancellationToken).ConfigureAwait(false);
                 try
                 {
-                    var typedBody = Newtonsoft.Json.JsonConvert.DeserializeObject<T>(responseText, JsonSerializerSettings);
+                    var typedBody = System.Text.Json.JsonSerializer.Deserialize<T>(responseText, JsonSerializerSettings);
                     return new ObjectResponseResult<T>(typedBody, responseText);
                 }
-                catch (Newtonsoft.Json.JsonException exception)
+                catch (System.Text.Json.JsonException exception)
                 {
                     var message = "Could not deserialize the response body string as " + typeof(T).FullName + ".";
                     throw new ApiException(message, (int)response.StatusCode, responseText, headers, exception);
@@ -7549,15 +7549,12 @@ namespace GHL.NET.V3.Emails
                 try
                 {
                     using (var responseStream = await ReadAsStreamAsync(response.Content, cancellationToken).ConfigureAwait(false))
-                    using (var streamReader = new System.IO.StreamReader(responseStream))
-                    using (var jsonTextReader = new Newtonsoft.Json.JsonTextReader(streamReader))
                     {
-                        var serializer = Newtonsoft.Json.JsonSerializer.Create(JsonSerializerSettings);
-                        var typedBody = serializer.Deserialize<T>(jsonTextReader);
+                        var typedBody = await System.Text.Json.JsonSerializer.DeserializeAsync<T>(responseStream, JsonSerializerSettings, cancellationToken).ConfigureAwait(false);
                         return new ObjectResponseResult<T>(typedBody, string.Empty);
                     }
                 }
-                catch (Newtonsoft.Json.JsonException exception)
+                catch (System.Text.Json.JsonException exception)
                 {
                     var message = "Could not deserialize the response body stream as " + typeof(T).FullName + ".";
                     throw new ApiException(message, (int)response.StatusCode, string.Empty, headers, exception);
@@ -7627,18 +7624,18 @@ namespace GHL.NET.V3.Emails
         /// <summary>
         /// HTTP status code for invalid location access
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("statusCode", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("statusCode")]
         public double StatusCode { get; set; }
 
         /// <summary>
         /// Error message describing the location access failure
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         public string Message { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -7654,24 +7651,24 @@ namespace GHL.NET.V3.Emails
         /// <summary>
         /// HTTP status code for not found
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("statusCode", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("statusCode")]
         public double StatusCode { get; set; }
 
         /// <summary>
         /// Error message describing the not found failure
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         public string Message { get; set; }
 
         /// <summary>
         /// Error type identifier
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         public string Error { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -7687,26 +7684,26 @@ namespace GHL.NET.V3.Emails
         /// <summary>
         /// Element ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Id { get; set; }
 
         /// <summary>
         /// Tag name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("tagName", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("tagName")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string TagName { get; set; }
 
         /// <summary>
         /// Child elements, each with the same shape: `{ id, tagName, children? }`
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("children", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("children")]
         public System.Collections.Generic.ICollection<object> Children { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -7722,24 +7719,24 @@ namespace GHL.NET.V3.Emails
         /// <summary>
         /// Layout tree: `mj-section` &gt; `mj-column` &gt; leaf elements. Design-editor (`builder`) JSON. `elements` is the layout tree: `mj-section` &gt; `mj-column` &gt; leaf elements. Every node has a unique `id` and a `tagName`. `attrs` is a flat map keyed by node `id` (one entry for every node in the tree, sections and columns included): `{ tagName, content, attributes: [{ name, default, unit? }] }`. `content` holds the text/HTML of leaf elements such as `mj-text` and `mj-button`. Each attribute is `{ name, default, unit? }`: `default` is the value, and sizes are a number plus `unit` (`px` or `%`), e.g. `{ name: "font-size", default: 16, unit: "px" }`. Padding is split into `padding-top`, `padding-right`, `padding-bottom` and `padding-left` with `enable-padding` set to `true`; the `padding` shorthand and inline `style` are not read by the editor. Send the full attribute set below for every element, changing only the values you need. When an element is selected in the editor, every listed attribute missing from the JSON is written in with the default shown here, so a partial list changes the design (background, padding, font) on first click. Text and image backgrounds use `container-background-color`; section and button backgrounds use `background-color`. Element attributes and the editor defaults: `mj-section`: enable-padding=true, padding-top=10px, padding-right=20px, padding-bottom=10px, padding-left=20px, background-color=#ffffff, background-url="", background-size=auto, background-repeat=repeat, full-width=false, text-align=center, border-radius=0px, border-width=0px, border-color="". `mj-column`: enable-padding=true, padding-top=0px, padding-right=0px, padding-bottom=0px, padding-left=0px, is-unstacked=false. `mj-text`: enable-padding=true, padding-top=12px, padding-right=24px, padding-bottom=12px, padding-left=24px, font-family=arial, helvetica, sans-serif, font-size=14px, line-height=1.5, container-background-color="". `mj-image`: enable-padding=true, padding-top=10px, padding-right=20px, padding-bottom=10px, padding-left=20px, src=https://..., alt="", href="", width=null, height=null, align=center, border-radius=0px, container-background-color="". `mj-button`: enable-padding=true, padding-top=10px, padding-right=20px, padding-bottom=10px, padding-left=20px, background-color=#00a4bd, color=#ffffff, font-family=Ubuntu, Helvetica, Arial, sans-serif, font-size=14px, align=center, border-radius=6px, border-width=0px, border-color=#00a4bd, redirectAction=url, url="". `mj-divider`: enable-padding=true, padding-top=10px, padding-right=20px, padding-bottom=10px, padding-left=20px, border-width=2px, border-color=#99acc2, border-style=solid, width=100%, align=center. `mj-spacer`: height=20px, container-background-color="". Buttons are `mj-button` elements (text in `content`, colors and link in `attributes`). `mj-text` content is edited as rich text and keeps only paragraphs, headings `&lt;h1&gt;`-`&lt;h6&gt;`, `text-align`, `&lt;span style&gt;` font/size/color, `&lt;strong&gt;`, `&lt;em&gt;`, `&lt;u&gt;`, `&lt;s&gt;`, links `&lt;a href&gt;`, lists and `&lt;br&gt;`; other markup (a link styled as a button with background or padding, tables, `&lt;div&gt;`, block styles) renders in the email but the editor drops it on edit, so the canvas shows something different from what is sent. Images: `mj-image` needs `src` set to a public https URL of the image (upload a file first with the Medias API and use its URL); without `src` the editor shows a placeholder. Set `alt` for accessibility and `href` to make the image a link. Leave `width` and `height` as `null` for the natural size (capped to the column) or set a number with `unit: "px"`; never omit them or send `""`. `templateSettings` holds template-wide theme settings as lists of `{ name, default, unit? }` grouped by `body` (width, background-color, body-color, border, background image), `button`, `divider`, `text` (fonts, line-height, link styles) and `header` (`customCss`). To keep the current theme, send back the `templateSettings` that Get returned. Text fonts: inside `mj-text` content set `font-family`, `font-size` and `color` on a `&lt;span style="..."&gt;` around the text (e.g. `&lt;h1&gt;&lt;span style="font-family: georgia, palatino, serif; font-size: 32px"&gt;Title&lt;/span&gt;&lt;/h1&gt;`); the editor toolbar reads fonts only from these spans, so styles on `&lt;h1&gt;`/`&lt;p&gt;` themselves show as the default font and size. Use one of these exact `font-family` values: `arial, helvetica, sans-serif`, `helvetica, arial, sans-serif`, `verdana, geneva, sans-serif`, `georgia, palatino, serif`, `'times new roman', times, serif`, `'trebuchet ms', geneva, sans-serif`, `'arial black', sans-serif`, `'andale mono', monospace`, `Ubuntu, Helvetica, Arial, sans-serif`. Google fonts: use `'Font Name', &lt;fallback from the list above&gt;` (quotes only when the name has a space) and list every Google font used in `templateSettings.text` as `{ name: "custom-fonts", default: "Font One;Font Two" }`; fonts not listed there are not loaded and fall back. Brand-board fonts: use `'Brand Font Name', &lt;fallback&gt;` and list their brand font ids in `{ name: "brand-custom-fonts", default: "id1;id2" }`. Keep both entries when sending back `templateSettings`. Supported leaf tags: `mj-text`, `mj-image`, `mj-logo`, `mj-button`, `mj-divider`, `mj-spacer`, `mj-social`, `mj-video`, `mj-raw`, `mj-footer`, `mj-accordion`, `mj-carousel`, `mj-countdown-timer`, `mj-form`, `mj-product`, `mj-shopping-cart`, `mj-review-link`, `mj-rss-header`, `mj-rss-item`, `mj-preview-url`. For tags not listed above, copy an existing element of that tag from a Get response. Buttons link through `redirectAction` (`url`, `mail`, `telephone`, `sms`, `skype`, `other`, `file`) plus the attribute it names, e.g. `{ name: "redirectAction", default: "url" }` with `{ name: "url", default: "https://..." }`; `href` alone renders no link. Nodes without an `attrs` entry are skipped when rendering. Merge fields are Handlebars: `{{contact.first_name}}`, a fallback is `{{default contact.first_name "there"}}`, a condition is `{{#if contact.city}}...{{/if}}`. Liquid filters such as `{{contact.first_name | default: "there"}}` are not supported and block the send.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("elements", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("elements")]
         public System.Collections.Generic.ICollection<BuilderElementNodePublicV2Dto> Elements { get; set; }
 
         /// <summary>
         /// Attributes map keyed by element ID. Every node in `elements` needs an entry.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("attrs", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("attrs")]
         public System.Collections.Generic.IDictionary<string, BuilderNodeAttrsPublicV2Dto> Attrs { get; set; }
 
         /// <summary>
         /// Template-wide theme settings keyed by group: `body`, `button`, `divider`, `text`, `header`. Each group is a list of `{ name, default, unit? }`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("templateSettings", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("templateSettings")]
         public System.Collections.Generic.IDictionary<string, System.Collections.Generic.ICollection<BuilderAttributePublicV2Dto>> TemplateSettings { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -7755,25 +7752,25 @@ namespace GHL.NET.V3.Emails
         /// <summary>
         /// Attribute name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Name { get; set; }
 
         /// <summary>
         /// Attribute default value
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("default", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("default")]
         public object Default { get; set; }
 
         /// <summary>
         /// Attribute unit
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("unit", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("unit")]
         public string Unit { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -7789,25 +7786,25 @@ namespace GHL.NET.V3.Emails
         /// <summary>
         /// Layout ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("layoutId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("layoutId")]
         public object LayoutId { get; set; }
 
         /// <summary>
         /// Theme name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("theme", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("theme")]
         public string Theme { get; set; }
 
         /// <summary>
         /// Social element rendering type
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("socialElementType", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("socialElementType")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<BuilderCustomFlagsPublicV2DtoSocialElementType>))]
         public BuilderCustomFlagsPublicV2DtoSocialElementType SocialElementType { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -7823,32 +7820,32 @@ namespace GHL.NET.V3.Emails
         /// <summary>
         /// Tag name: `mj-section`, `mj-column` or a leaf tag (mj-text, mj-image, mj-logo, mj-button, mj-divider, mj-spacer, mj-social, mj-video, mj-raw, mj-footer, mj-accordion, mj-carousel, mj-countdown-timer, mj-form, mj-product, mj-shopping-cart, mj-review-link, mj-rss-header, mj-rss-item, mj-preview-url)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("tagName", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("tagName")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string TagName { get; set; }
 
         /// <summary>
         /// Element attributes
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("attributes", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("attributes")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<BuilderAttributePublicV2Dto> Attributes { get; set; } = new System.Collections.ObjectModel.Collection<BuilderAttributePublicV2Dto>();
 
         /// <summary>
         /// Element content
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("content", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("content")]
         public string Content { get; set; }
 
         /// <summary>
         /// Custom flags
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("customFlags", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("customFlags")]
         public BuilderCustomFlagsPublicV2Dto CustomFlags { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -7864,63 +7861,63 @@ namespace GHL.NET.V3.Emails
         /// <summary>
         /// Template name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Name { get; set; }
 
         /// <summary>
         /// Editor type for the new template. `html` = code editor (raw HTML string), `text` = plain-text email (string), `builder` = design (drag-and-drop) editor (JSON, see BuilderEditorContentPublicV2Dto). Merge fields are Handlebars: `{{contact.first_name}}`, a fallback is `{{default contact.first_name "there"}}`, a condition is `{{#if contact.city}}...{{/if}}`. Liquid filters such as `{{contact.first_name | default: "there"}}` are not supported and block the send. Send editorType alone to create a blank template.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("editorType", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("editorType")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<CreateTemplatePublicV2BodyDtoEditorType>))]
         public CreateTemplatePublicV2BodyDtoEditorType EditorType { get; set; }
 
         /// <summary>
         /// Optional initial editor content: an HTML or plain-text string for `html`/`text`, or design-editor JSON for `builder`. Design-editor (`builder`) JSON. `elements` is the layout tree: `mj-section` &gt; `mj-column` &gt; leaf elements. Every node has a unique `id` and a `tagName`. `attrs` is a flat map keyed by node `id` (one entry for every node in the tree, sections and columns included): `{ tagName, content, attributes: [{ name, default, unit? }] }`. `content` holds the text/HTML of leaf elements such as `mj-text` and `mj-button`. Each attribute is `{ name, default, unit? }`: `default` is the value, and sizes are a number plus `unit` (`px` or `%`), e.g. `{ name: "font-size", default: 16, unit: "px" }`. Padding is split into `padding-top`, `padding-right`, `padding-bottom` and `padding-left` with `enable-padding` set to `true`; the `padding` shorthand and inline `style` are not read by the editor. Send the full attribute set below for every element, changing only the values you need. When an element is selected in the editor, every listed attribute missing from the JSON is written in with the default shown here, so a partial list changes the design (background, padding, font) on first click. Text and image backgrounds use `container-background-color`; section and button backgrounds use `background-color`. Element attributes and the editor defaults: `mj-section`: enable-padding=true, padding-top=10px, padding-right=20px, padding-bottom=10px, padding-left=20px, background-color=#ffffff, background-url="", background-size=auto, background-repeat=repeat, full-width=false, text-align=center, border-radius=0px, border-width=0px, border-color="". `mj-column`: enable-padding=true, padding-top=0px, padding-right=0px, padding-bottom=0px, padding-left=0px, is-unstacked=false. `mj-text`: enable-padding=true, padding-top=12px, padding-right=24px, padding-bottom=12px, padding-left=24px, font-family=arial, helvetica, sans-serif, font-size=14px, line-height=1.5, container-background-color="". `mj-image`: enable-padding=true, padding-top=10px, padding-right=20px, padding-bottom=10px, padding-left=20px, src=https://..., alt="", href="", width=null, height=null, align=center, border-radius=0px, container-background-color="". `mj-button`: enable-padding=true, padding-top=10px, padding-right=20px, padding-bottom=10px, padding-left=20px, background-color=#00a4bd, color=#ffffff, font-family=Ubuntu, Helvetica, Arial, sans-serif, font-size=14px, align=center, border-radius=6px, border-width=0px, border-color=#00a4bd, redirectAction=url, url="". `mj-divider`: enable-padding=true, padding-top=10px, padding-right=20px, padding-bottom=10px, padding-left=20px, border-width=2px, border-color=#99acc2, border-style=solid, width=100%, align=center. `mj-spacer`: height=20px, container-background-color="". Buttons are `mj-button` elements (text in `content`, colors and link in `attributes`). `mj-text` content is edited as rich text and keeps only paragraphs, headings `&lt;h1&gt;`-`&lt;h6&gt;`, `text-align`, `&lt;span style&gt;` font/size/color, `&lt;strong&gt;`, `&lt;em&gt;`, `&lt;u&gt;`, `&lt;s&gt;`, links `&lt;a href&gt;`, lists and `&lt;br&gt;`; other markup (a link styled as a button with background or padding, tables, `&lt;div&gt;`, block styles) renders in the email but the editor drops it on edit, so the canvas shows something different from what is sent. Images: `mj-image` needs `src` set to a public https URL of the image (upload a file first with the Medias API and use its URL); without `src` the editor shows a placeholder. Set `alt` for accessibility and `href` to make the image a link. Leave `width` and `height` as `null` for the natural size (capped to the column) or set a number with `unit: "px"`; never omit them or send `""`. `templateSettings` holds template-wide theme settings as lists of `{ name, default, unit? }` grouped by `body` (width, background-color, body-color, border, background image), `button`, `divider`, `text` (fonts, line-height, link styles) and `header` (`customCss`). To keep the current theme, send back the `templateSettings` that Get returned. Text fonts: inside `mj-text` content set `font-family`, `font-size` and `color` on a `&lt;span style="..."&gt;` around the text (e.g. `&lt;h1&gt;&lt;span style="font-family: georgia, palatino, serif; font-size: 32px"&gt;Title&lt;/span&gt;&lt;/h1&gt;`); the editor toolbar reads fonts only from these spans, so styles on `&lt;h1&gt;`/`&lt;p&gt;` themselves show as the default font and size. Use one of these exact `font-family` values: `arial, helvetica, sans-serif`, `helvetica, arial, sans-serif`, `verdana, geneva, sans-serif`, `georgia, palatino, serif`, `'times new roman', times, serif`, `'trebuchet ms', geneva, sans-serif`, `'arial black', sans-serif`, `'andale mono', monospace`, `Ubuntu, Helvetica, Arial, sans-serif`. Google fonts: use `'Font Name', &lt;fallback from the list above&gt;` (quotes only when the name has a space) and list every Google font used in `templateSettings.text` as `{ name: "custom-fonts", default: "Font One;Font Two" }`; fonts not listed there are not loaded and fall back. Brand-board fonts: use `'Brand Font Name', &lt;fallback&gt;` and list their brand font ids in `{ name: "brand-custom-fonts", default: "id1;id2" }`. Keep both entries when sending back `templateSettings`. Supported leaf tags: `mj-text`, `mj-image`, `mj-logo`, `mj-button`, `mj-divider`, `mj-spacer`, `mj-social`, `mj-video`, `mj-raw`, `mj-footer`, `mj-accordion`, `mj-carousel`, `mj-countdown-timer`, `mj-form`, `mj-product`, `mj-shopping-cart`, `mj-review-link`, `mj-rss-header`, `mj-rss-item`, `mj-preview-url`. For tags not listed above, copy an existing element of that tag from a Get response. Buttons link through `redirectAction` (`url`, `mail`, `telephone`, `sms`, `skype`, `other`, `file`) plus the attribute it names, e.g. `{ name: "redirectAction", default: "url" }` with `{ name: "url", default: "https://..." }`; `href` alone renders no link. Nodes without an `attrs` entry are skipped when rendering. Merge fields are Handlebars: `{{contact.first_name}}`, a fallback is `{{default contact.first_name "there"}}`, a condition is `{{#if contact.city}}...{{/if}}`. Liquid filters such as `{{contact.first_name | default: "there"}}` are not supported and block the send.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("editorContent", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("editorContent")]
         public string EditorContent { get; set; }
 
         /// <summary>
         /// Parent folder ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("parentFolderId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("parentFolderId")]
         public string ParentFolderId { get; set; }
 
         /// <summary>
         /// Email subject line
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("subjectLine", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("subjectLine")]
         public string SubjectLine { get; set; }
 
         /// <summary>
         /// Sender name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("fromName", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("fromName")]
         public string FromName { get; set; }
 
         /// <summary>
         /// Sender email address
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("fromEmail", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("fromEmail")]
         public string FromEmail { get; set; }
 
         /// <summary>
         /// Preview text
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("previewText", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("previewText")]
         public string PreviewText { get; set; }
 
         /// <summary>
         /// ID of the user performing this action
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("userId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("userId")]
         public string UserId { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -7936,88 +7933,88 @@ namespace GHL.NET.V3.Emails
         /// <summary>
         /// Template ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Id { get; set; }
 
         /// <summary>
         /// Template name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Name { get; set; }
 
         /// <summary>
         /// Editor type. `html` = code editor (raw HTML string), `text` = plain-text email (string), `builder` = design (drag-and-drop) editor (JSON, see BuilderEditorContentPublicV2Dto). Merge fields are Handlebars: `{{contact.first_name}}`, a fallback is `{{default contact.first_name "there"}}`, a condition is `{{#if contact.city}}...{{/if}}`. Liquid filters such as `{{contact.first_name | default: "there"}}` are not supported and block the send.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("editorType", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("editorType")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<CreateTemplatePublicV2ResponseDtoEditorType>))]
         public CreateTemplatePublicV2ResponseDtoEditorType EditorType { get; set; }
 
         /// <summary>
         /// Whether template is plain text
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("isPlainText", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("isPlainText")]
         public bool IsPlainText { get; set; }
 
         /// <summary>
         /// Parent folder ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("parentFolderId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("parentFolderId")]
         public string ParentFolderId { get; set; }
 
         /// <summary>
         /// Sender name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("fromName", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("fromName")]
         public string FromName { get; set; }
 
         /// <summary>
         /// Sender email address
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("fromEmail", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("fromEmail")]
         public string FromEmail { get; set; }
 
         /// <summary>
         /// Email subject line
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("subjectLine", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("subjectLine")]
         public string SubjectLine { get; set; }
 
         /// <summary>
         /// Preview text
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("previewText", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("previewText")]
         public string PreviewText { get; set; }
 
         /// <summary>
         /// Preview URL
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("previewUrl", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("previewUrl")]
         public string PreviewUrl { get; set; }
 
         /// <summary>
         /// Created timestamp
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("createdAt", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("createdAt")]
         public string CreatedAt { get; set; }
 
         /// <summary>
         /// Updated timestamp
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("updatedAt", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("updatedAt")]
         public string UpdatedAt { get; set; }
 
         /// <summary>
         /// Trace ID of request
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("traceId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("traceId")]
         public string TraceId { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -8033,39 +8030,39 @@ namespace GHL.NET.V3.Emails
         /// <summary>
         /// Import provider (URL-based providers only)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("importProvider", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("importProvider")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<ImportTemplatePublicV2BodyDtoImportProvider>))]
         public ImportTemplatePublicV2BodyDtoImportProvider ImportProvider { get; set; }
 
         /// <summary>
         /// Public import URL
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("importUrl", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("importUrl")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string ImportUrl { get; set; }
 
         /// <summary>
         /// Template name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         public string Name { get; set; }
 
         /// <summary>
         /// Parent folder ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("parentFolderId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("parentFolderId")]
         public string ParentFolderId { get; set; }
 
         /// <summary>
         /// ID of the user performing this action
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("userId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("userId")]
         public string UserId { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -8081,88 +8078,88 @@ namespace GHL.NET.V3.Emails
         /// <summary>
         /// Template ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Id { get; set; }
 
         /// <summary>
         /// Template name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Name { get; set; }
 
         /// <summary>
         /// Editor type. `html` = code editor (raw HTML string), `text` = plain-text email (string), `builder` = design (drag-and-drop) editor (JSON, see BuilderEditorContentPublicV2Dto). Merge fields are Handlebars: `{{contact.first_name}}`, a fallback is `{{default contact.first_name "there"}}`, a condition is `{{#if contact.city}}...{{/if}}`. Liquid filters such as `{{contact.first_name | default: "there"}}` are not supported and block the send.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("editorType", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("editorType")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<ImportTemplatePublicV2ResponseDtoEditorType>))]
         public ImportTemplatePublicV2ResponseDtoEditorType EditorType { get; set; }
 
         /// <summary>
         /// Whether template is plain text
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("isPlainText", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("isPlainText")]
         public bool IsPlainText { get; set; }
 
         /// <summary>
         /// Parent folder ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("parentFolderId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("parentFolderId")]
         public string ParentFolderId { get; set; }
 
         /// <summary>
         /// Sender name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("fromName", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("fromName")]
         public string FromName { get; set; }
 
         /// <summary>
         /// Sender email address
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("fromEmail", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("fromEmail")]
         public string FromEmail { get; set; }
 
         /// <summary>
         /// Email subject line
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("subjectLine", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("subjectLine")]
         public string SubjectLine { get; set; }
 
         /// <summary>
         /// Preview text
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("previewText", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("previewText")]
         public string PreviewText { get; set; }
 
         /// <summary>
         /// Preview URL
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("previewUrl", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("previewUrl")]
         public string PreviewUrl { get; set; }
 
         /// <summary>
         /// Created timestamp
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("createdAt", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("createdAt")]
         public string CreatedAt { get; set; }
 
         /// <summary>
         /// Updated timestamp
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("updatedAt", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("updatedAt")]
         public string UpdatedAt { get; set; }
 
         /// <summary>
         /// Trace ID of request
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("traceId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("traceId")]
         public string TraceId { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -8178,19 +8175,19 @@ namespace GHL.NET.V3.Emails
         /// <summary>
         /// Folder name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Name { get; set; }
 
         /// <summary>
         /// ID of the user performing this action
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("userId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("userId")]
         public string UserId { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -8206,38 +8203,38 @@ namespace GHL.NET.V3.Emails
         /// <summary>
         /// Folder ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Id { get; set; }
 
         /// <summary>
         /// Folder name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Name { get; set; }
 
         /// <summary>
         /// Created timestamp
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("createdAt", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("createdAt")]
         public string CreatedAt { get; set; }
 
         /// <summary>
         /// Updated timestamp
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("updatedAt", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("updatedAt")]
         public string UpdatedAt { get; set; }
 
         /// <summary>
         /// Trace ID of request
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("traceId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("traceId")]
         public string TraceId { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -8253,77 +8250,77 @@ namespace GHL.NET.V3.Emails
         /// <summary>
         /// Resource ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Id { get; set; }
 
         /// <summary>
         /// Resource name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Name { get; set; }
 
         /// <summary>
         /// Resource type
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("type", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("type")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<TemplateListItemPublicV2DtoType>))]
         public TemplateListItemPublicV2DtoType Type { get; set; }
 
         /// <summary>
         /// Whether template is plain text
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("isPlainText", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("isPlainText")]
         public bool IsPlainText { get; set; }
 
         /// <summary>
         /// Last updated timestamp
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("updatedAt", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("updatedAt")]
         public string UpdatedAt { get; set; }
 
         /// <summary>
         /// Created timestamp
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("createdAt", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("createdAt")]
         public string CreatedAt { get; set; }
 
         /// <summary>
         /// Preview URL
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("previewUrl", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("previewUrl")]
         public string PreviewUrl { get; set; }
 
         /// <summary>
         /// Editor type for template resources
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("editorType", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("editorType")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<TemplateListItemPublicV2DtoEditorType>))]
         public TemplateListItemPublicV2DtoEditorType EditorType { get; set; }
 
         /// <summary>
         /// Children count for folder resources
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("childCount", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("childCount")]
         public double ChildCount { get; set; }
 
         /// <summary>
         /// Whether folder has child resources
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("hasChildren", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("hasChildren")]
         public bool HasChildren { get; set; }
 
         /// <summary>
         /// Parent folder ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("parentFolderId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("parentFolderId")]
         public string ParentFolderId { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -8339,25 +8336,25 @@ namespace GHL.NET.V3.Emails
         /// <summary>
         /// List of template and folder resources
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("items", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("items")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<TemplateListItemPublicV2Dto> Items { get; set; } = new System.Collections.ObjectModel.Collection<TemplateListItemPublicV2Dto>();
 
         /// <summary>
         /// Total count of templates and folders
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("total", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("total")]
         public double Total { get; set; }
 
         /// <summary>
         /// Trace ID of the request
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("traceId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("traceId")]
         public string TraceId { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -8373,106 +8370,106 @@ namespace GHL.NET.V3.Emails
         /// <summary>
         /// Template ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Id { get; set; }
 
         /// <summary>
         /// Template name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Name { get; set; }
 
         /// <summary>
         /// Editor type
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("editorType", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("editorType")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<GetTemplatePublicV2ResponseDtoEditorType>))]
         public GetTemplatePublicV2ResponseDtoEditorType EditorType { get; set; }
 
         /// <summary>
         /// Whether template is plain text
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("isPlainText", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("isPlainText")]
         public bool IsPlainText { get; set; }
 
         /// <summary>
         /// Parent folder ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("parentFolderId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("parentFolderId")]
         public string ParentFolderId { get; set; }
 
         /// <summary>
         /// Sender name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("fromName", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("fromName")]
         public string FromName { get; set; }
 
         /// <summary>
         /// Sender email address
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("fromEmail", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("fromEmail")]
         public string FromEmail { get; set; }
 
         /// <summary>
         /// Email subject line
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("subject", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("subject")]
         public string Subject { get; set; }
 
         /// <summary>
         /// Preview text
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("previewText", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("previewText")]
         public string PreviewText { get; set; }
 
         /// <summary>
         /// URL to fetch the rendered template content as HTML. Issue a GET against this URL to retrieve the body.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("editorContentUrl", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("editorContentUrl")]
         public string EditorContentUrl { get; set; }
 
         /// <summary>
         /// Current editor content, returned only when `includeContent=true`. A string (HTML or plain text) when editorType is `html` or `text`; the design-editor JSON (`elements`, `attrs`, `templateSettings`) when editorType is `builder`. Same shape the Update endpoint accepts, so it can be edited and sent back.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("editorContent", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("editorContent")]
         public string EditorContent { get; set; }
 
         /// <summary>
         /// Returned as `true` with `includeContent=true` when the latest version was saved in the new design editor (DnD 2.0, block format). `editorContent` is then omitted: this API reads and writes only the classic design-editor JSON, and the stored classic version is older. A builder update through this API replaces the DnD 2.0 design.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("designEditorV2", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("designEditorV2")]
         public bool DesignEditorV2 { get; set; }
 
         /// <summary>
         /// Whether the template is deleted
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("deleted", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("deleted")]
         public bool Deleted { get; set; }
 
         /// <summary>
         /// Created timestamp
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("createdAt", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("createdAt")]
         public string CreatedAt { get; set; }
 
         /// <summary>
         /// Updated timestamp
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("updatedAt", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("updatedAt")]
         public string UpdatedAt { get; set; }
 
         /// <summary>
         /// Trace ID of request
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("traceId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("traceId")]
         public string TraceId { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -8488,18 +8485,18 @@ namespace GHL.NET.V3.Emails
         /// <summary>
         /// Whether the template was deleted successfully
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("deleted", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("deleted")]
         public bool Deleted { get; set; }
 
         /// <summary>
         /// Trace ID of the request
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("traceId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("traceId")]
         public string TraceId { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -8515,73 +8512,73 @@ namespace GHL.NET.V3.Emails
         /// <summary>
         /// Template name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         public string Name { get; set; }
 
         /// <summary>
         /// Editor content to update. Required only when updating template content, and must be provided together with editorType. An HTML or plain-text string for `html`/`text`, or design-editor JSON for `builder` (fetch the current JSON with Get Email Template `includeContent=true`, edit it, send it back). Design-editor (`builder`) JSON. `elements` is the layout tree: `mj-section` &gt; `mj-column` &gt; leaf elements. Every node has a unique `id` and a `tagName`. `attrs` is a flat map keyed by node `id` (one entry for every node in the tree, sections and columns included): `{ tagName, content, attributes: [{ name, default, unit? }] }`. `content` holds the text/HTML of leaf elements such as `mj-text` and `mj-button`. Each attribute is `{ name, default, unit? }`: `default` is the value, and sizes are a number plus `unit` (`px` or `%`), e.g. `{ name: "font-size", default: 16, unit: "px" }`. Padding is split into `padding-top`, `padding-right`, `padding-bottom` and `padding-left` with `enable-padding` set to `true`; the `padding` shorthand and inline `style` are not read by the editor. Send the full attribute set below for every element, changing only the values you need. When an element is selected in the editor, every listed attribute missing from the JSON is written in with the default shown here, so a partial list changes the design (background, padding, font) on first click. Text and image backgrounds use `container-background-color`; section and button backgrounds use `background-color`. Element attributes and the editor defaults: `mj-section`: enable-padding=true, padding-top=10px, padding-right=20px, padding-bottom=10px, padding-left=20px, background-color=#ffffff, background-url="", background-size=auto, background-repeat=repeat, full-width=false, text-align=center, border-radius=0px, border-width=0px, border-color="". `mj-column`: enable-padding=true, padding-top=0px, padding-right=0px, padding-bottom=0px, padding-left=0px, is-unstacked=false. `mj-text`: enable-padding=true, padding-top=12px, padding-right=24px, padding-bottom=12px, padding-left=24px, font-family=arial, helvetica, sans-serif, font-size=14px, line-height=1.5, container-background-color="". `mj-image`: enable-padding=true, padding-top=10px, padding-right=20px, padding-bottom=10px, padding-left=20px, src=https://..., alt="", href="", width=null, height=null, align=center, border-radius=0px, container-background-color="". `mj-button`: enable-padding=true, padding-top=10px, padding-right=20px, padding-bottom=10px, padding-left=20px, background-color=#00a4bd, color=#ffffff, font-family=Ubuntu, Helvetica, Arial, sans-serif, font-size=14px, align=center, border-radius=6px, border-width=0px, border-color=#00a4bd, redirectAction=url, url="". `mj-divider`: enable-padding=true, padding-top=10px, padding-right=20px, padding-bottom=10px, padding-left=20px, border-width=2px, border-color=#99acc2, border-style=solid, width=100%, align=center. `mj-spacer`: height=20px, container-background-color="". Buttons are `mj-button` elements (text in `content`, colors and link in `attributes`). `mj-text` content is edited as rich text and keeps only paragraphs, headings `&lt;h1&gt;`-`&lt;h6&gt;`, `text-align`, `&lt;span style&gt;` font/size/color, `&lt;strong&gt;`, `&lt;em&gt;`, `&lt;u&gt;`, `&lt;s&gt;`, links `&lt;a href&gt;`, lists and `&lt;br&gt;`; other markup (a link styled as a button with background or padding, tables, `&lt;div&gt;`, block styles) renders in the email but the editor drops it on edit, so the canvas shows something different from what is sent. Images: `mj-image` needs `src` set to a public https URL of the image (upload a file first with the Medias API and use its URL); without `src` the editor shows a placeholder. Set `alt` for accessibility and `href` to make the image a link. Leave `width` and `height` as `null` for the natural size (capped to the column) or set a number with `unit: "px"`; never omit them or send `""`. `templateSettings` holds template-wide theme settings as lists of `{ name, default, unit? }` grouped by `body` (width, background-color, body-color, border, background image), `button`, `divider`, `text` (fonts, line-height, link styles) and `header` (`customCss`). To keep the current theme, send back the `templateSettings` that Get returned. Text fonts: inside `mj-text` content set `font-family`, `font-size` and `color` on a `&lt;span style="..."&gt;` around the text (e.g. `&lt;h1&gt;&lt;span style="font-family: georgia, palatino, serif; font-size: 32px"&gt;Title&lt;/span&gt;&lt;/h1&gt;`); the editor toolbar reads fonts only from these spans, so styles on `&lt;h1&gt;`/`&lt;p&gt;` themselves show as the default font and size. Use one of these exact `font-family` values: `arial, helvetica, sans-serif`, `helvetica, arial, sans-serif`, `verdana, geneva, sans-serif`, `georgia, palatino, serif`, `'times new roman', times, serif`, `'trebuchet ms', geneva, sans-serif`, `'arial black', sans-serif`, `'andale mono', monospace`, `Ubuntu, Helvetica, Arial, sans-serif`. Google fonts: use `'Font Name', &lt;fallback from the list above&gt;` (quotes only when the name has a space) and list every Google font used in `templateSettings.text` as `{ name: "custom-fonts", default: "Font One;Font Two" }`; fonts not listed there are not loaded and fall back. Brand-board fonts: use `'Brand Font Name', &lt;fallback&gt;` and list their brand font ids in `{ name: "brand-custom-fonts", default: "id1;id2" }`. Keep both entries when sending back `templateSettings`. Supported leaf tags: `mj-text`, `mj-image`, `mj-logo`, `mj-button`, `mj-divider`, `mj-spacer`, `mj-social`, `mj-video`, `mj-raw`, `mj-footer`, `mj-accordion`, `mj-carousel`, `mj-countdown-timer`, `mj-form`, `mj-product`, `mj-shopping-cart`, `mj-review-link`, `mj-rss-header`, `mj-rss-item`, `mj-preview-url`. For tags not listed above, copy an existing element of that tag from a Get response. Buttons link through `redirectAction` (`url`, `mail`, `telephone`, `sms`, `skype`, `other`, `file`) plus the attribute it names, e.g. `{ name: "redirectAction", default: "url" }` with `{ name: "url", default: "https://..." }`; `href` alone renders no link. Nodes without an `attrs` entry are skipped when rendering. Merge fields are Handlebars: `{{contact.first_name}}`, a fallback is `{{default contact.first_name "there"}}`, a condition is `{{#if contact.city}}...{{/if}}`. Liquid filters such as `{{contact.first_name | default: "there"}}` are not supported and block the send.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("editorContent", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("editorContent")]
         public string EditorContent { get; set; }
 
         /// <summary>
         /// Type of editor content. Required only when updating template content, and must be provided together with editorContent. `html` = code editor (raw HTML string), `text` = plain-text email (string), `builder` = design (drag-and-drop) editor (JSON, see BuilderEditorContentPublicV2Dto). Merge fields are Handlebars: `{{contact.first_name}}`, a fallback is `{{default contact.first_name "there"}}`, a condition is `{{#if contact.city}}...{{/if}}`. Liquid filters such as `{{contact.first_name | default: "there"}}` are not supported and block the send.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("editorType", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("editorType")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<UpdateTemplatePublicV2BodyDtoEditorType>))]
         public UpdateTemplatePublicV2BodyDtoEditorType EditorType { get; set; }
 
         /// <summary>
         /// Content writes must keep the email’s editor: sending `html`/`text` for a design-editor (`builder`) email, or `builder` for an HTML/text email, is refused with 409 (code 6017) so the design is not replaced by accident. Set `true` only to convert the email to the other editor on purpose. Switching between `html` and `text` is always allowed. Design JSON over an email last saved in Design Editor 2.0 is always refused (409, code 6018); edit it in the app, or convert it with `html` and `allowEditorTypeChange: true`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("allowEditorTypeChange", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("allowEditorTypeChange")]
         public bool AllowEditorTypeChange { get; set; } = false;
 
         /// <summary>
         /// Preview text
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("previewText", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("previewText")]
         public string PreviewText { get; set; }
 
         /// <summary>
         /// Email subject line
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("subjectLine", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("subjectLine")]
         public string SubjectLine { get; set; }
 
         /// <summary>
         /// Sender name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("fromName", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("fromName")]
         public string FromName { get; set; }
 
         /// <summary>
         /// Sender email address
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("fromEmail", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("fromEmail")]
         public string FromEmail { get; set; }
 
         /// <summary>
         /// Whether template is archived
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("archived", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("archived")]
         public bool Archived { get; set; }
 
         /// <summary>
         /// Parent folder ID. Pass `null` to move template to the root level.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("parentFolderId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("parentFolderId")]
         public string ParentFolderId { get; set; }
 
         /// <summary>
         /// ID of the user performing this action
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("userId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("userId")]
         public string UserId { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -8597,98 +8594,98 @@ namespace GHL.NET.V3.Emails
         /// <summary>
         /// Template ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Id { get; set; }
 
         /// <summary>
         /// Template name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Name { get; set; }
 
         /// <summary>
         /// Whether template is archived
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("archived", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("archived")]
         public bool Archived { get; set; }
 
         /// <summary>
         /// Sender name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("fromName", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("fromName")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string FromName { get; set; }
 
         /// <summary>
         /// Sender email address
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("fromEmail", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("fromEmail")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string FromEmail { get; set; }
 
         /// <summary>
         /// Email subject line
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("subjectLine", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("subjectLine")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string SubjectLine { get; set; }
 
         /// <summary>
         /// Preview text
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("previewText", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("previewText")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string PreviewText { get; set; }
 
         /// <summary>
         /// Preview URL
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("previewUrl", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("previewUrl")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string PreviewUrl { get; set; }
 
         /// <summary>
         /// Editor type. `html` = code editor (raw HTML string), `text` = plain-text email (string), `builder` = design (drag-and-drop) editor (JSON, see BuilderEditorContentPublicV2Dto). Merge fields are Handlebars: `{{contact.first_name}}`, a fallback is `{{default contact.first_name "there"}}`, a condition is `{{#if contact.city}}...{{/if}}`. Liquid filters such as `{{contact.first_name | default: "there"}}` are not supported and block the send.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("editorType", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("editorType")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<UpdateTemplatePublicV2ResponseDtoEditorType>))]
         public UpdateTemplatePublicV2ResponseDtoEditorType EditorType { get; set; }
 
         /// <summary>
         /// Whether template is plain text
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("isPlainText", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("isPlainText")]
         public bool IsPlainText { get; set; }
 
         /// <summary>
         /// Parent folder ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("parentFolderId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("parentFolderId")]
         public string ParentFolderId { get; set; }
 
         /// <summary>
         /// Last updated timestamp
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("updatedAt", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("updatedAt")]
         public string UpdatedAt { get; set; }
 
         /// <summary>
         /// Created timestamp
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("createdAt", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("createdAt")]
         public string CreatedAt { get; set; }
 
         /// <summary>
         /// Trace ID of request
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("traceId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("traceId")]
         public string TraceId { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -8704,18 +8701,18 @@ namespace GHL.NET.V3.Emails
         /// <summary>
         /// HTTP status code for an unexpected server error
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("statusCode", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("statusCode")]
         public double StatusCode { get; set; }
 
         /// <summary>
         /// Error message describing the server failure
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         public string Message { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -8731,24 +8728,24 @@ namespace GHL.NET.V3.Emails
         /// <summary>
         /// Name for the new copy. Omit to keep the source name. Must not be empty when provided.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         public string Name { get; set; }
 
         /// <summary>
         /// Optional user ID recorded as the creator of the copy. Does not affect authorization.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("userId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("userId")]
         public string UserId { get; set; }
 
         /// <summary>
         /// ID of an active destination template folder in this location. Omit to place the copy at the root.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("parentFolderId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("parentFolderId")]
         public string ParentFolderId { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -8764,33 +8761,33 @@ namespace GHL.NET.V3.Emails
         /// <summary>
         /// Stored rendered HTML, exactly as saved.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("html", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("html")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Html { get; set; }
 
         /// <summary>
         /// Stored subject. Empty if no subject was saved.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("subject", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("subject")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Subject { get; set; }
 
         /// <summary>
         /// Stored inbox preview text.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("previewText", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("previewText")]
         public string PreviewText { get; set; }
 
         /// <summary>
         /// Distinct {{...}} tokens remaining in HTML, subject or preview text after rendering. These may require send-time context.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("unresolvedMergeFields", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("unresolvedMergeFields")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<string> UnresolvedMergeFields { get; set; } = new System.Collections.ObjectModel.Collection<string>();
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -8806,25 +8803,25 @@ namespace GHL.NET.V3.Emails
         /// <summary>
         /// Subject to use for this request. Omit to use the stored subject; an empty string fails send validation.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("subject", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("subject")]
         public string Subject { get; set; }
 
         /// <summary>
         /// Sender display name for this request. Defaults to the stored sender name; empty string omits the display name.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("fromName", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("fromName")]
         public string FromName { get; set; }
 
         /// <summary>
         /// Sender email address for this request. Must be a valid email address. Defaults to the stored fromAddress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("fromEmail", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("fromEmail")]
         public string FromEmail { get; set; }
 
         /// <summary>
         /// One to 5 recipient addresses (any inbox, for example a QA or client address). Limited to 20 test requests per location per hour.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("emails", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("emails")]
         [System.ComponentModel.DataAnnotations.Required]
         [System.ComponentModel.DataAnnotations.MinLength(1)]
         [System.ComponentModel.DataAnnotations.MaxLength(5)]
@@ -8833,12 +8830,12 @@ namespace GHL.NET.V3.Emails
         /// <summary>
         /// Active user of this location the test is sent as (conversations requires one). Defaults to the token user; required when the token has no user (location and MCP tokens), so look it up with Search Users.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("userId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("userId")]
         public string UserId { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -8854,26 +8851,26 @@ namespace GHL.NET.V3.Emails
         /// <summary>
         /// True when the test was accepted for sending. This does not confirm delivery.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("accepted", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("accepted")]
         public bool Accepted { get; set; }
 
         /// <summary>
         /// Recipient addresses the test was sent to.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("recipients", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("recipients")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<string> Recipients { get; set; } = new System.Collections.ObjectModel.Collection<string>();
 
         /// <summary>
         /// Delivery caveat.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("note", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("note")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Note { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -8889,114 +8886,114 @@ namespace GHL.NET.V3.Emails
         /// <summary>
         /// Total emails sent (delivered + accepted + bounced)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("sent", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("sent")]
         public double Sent { get; set; }
 
         /// <summary>
         /// Emails accepted by the mail server
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("accepted", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("accepted")]
         public double Accepted { get; set; }
 
         /// <summary>
         /// Emails delivered to inbox
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("delivered", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("delivered")]
         public double Delivered { get; set; }
 
         /// <summary>
         /// Emails opened
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("opened", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("opened")]
         public double Opened { get; set; }
 
         /// <summary>
         /// Links clicked
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("clicked", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("clicked")]
         public double Clicked { get; set; }
 
         /// <summary>
         /// Unsubscribes
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("unsubscribed", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("unsubscribed")]
         public double Unsubscribed { get; set; }
 
         /// <summary>
         /// Spam complaints
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("complained", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("complained")]
         public double Complained { get; set; }
 
         /// <summary>
         /// Hard bounces
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("permanentFail", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("permanentFail")]
         public double PermanentFail { get; set; }
 
         /// <summary>
         /// Soft bounces
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("temporaryFail", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("temporaryFail")]
         public double TemporaryFail { get; set; }
 
         /// <summary>
         /// Rejected emails
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("rejected", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("rejected")]
         public double Rejected { get; set; }
 
         /// <summary>
         /// Failed emails
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("failed", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("failed")]
         public double Failed { get; set; }
 
         /// <summary>
         /// Replies received
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("replied", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("replied")]
         public double Replied { get; set; }
 
         /// <summary>
         /// Open rate as percentage of delivered
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("openRate", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("openRate")]
         public double OpenRate { get; set; }
 
         /// <summary>
         /// Click rate as percentage of delivered
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("clickRate", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("clickRate")]
         public double ClickRate { get; set; }
 
         /// <summary>
         /// Unsubscribe rate as percentage of delivered
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("unsubscribeRate", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("unsubscribeRate")]
         public double UnsubscribeRate { get; set; }
 
         /// <summary>
         /// Complaint rate as percentage of delivered
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("complaintRate", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("complaintRate")]
         public double ComplaintRate { get; set; }
 
         /// <summary>
         /// Bounce rate as percentage of sent
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("bounceRate", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("bounceRate")]
         public double BounceRate { get; set; }
 
         /// <summary>
         /// Reply rate as percentage of delivered
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("replyRate", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("replyRate")]
         public double ReplyRate { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -9012,47 +9009,47 @@ namespace GHL.NET.V3.Emails
         /// <summary>
         /// Location ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string LocationId { get; set; }
 
         /// <summary>
         /// Source type
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("source", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("source")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<GetCampaignStatsPublicV2ResponseDtoSource>))]
         public GetCampaignStatsPublicV2ResponseDtoSource Source { get; set; }
 
         /// <summary>
         /// Source ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("sourceId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("sourceId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string SourceId { get; set; }
 
         /// <summary>
         /// Workflow action ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("subSourceId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("subSourceId")]
         public string SubSourceId { get; set; }
 
         /// <summary>
         /// Email performance metrics
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("stats", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("stats")]
         [System.ComponentModel.DataAnnotations.Required]
         public EmailStatsNumbersPublicV2Dto Stats { get; set; } = new EmailStatsNumbersPublicV2Dto();
 
         /// <summary>
         /// Trace ID of the request
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("traceId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("traceId")]
         public string TraceId { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -9068,59 +9065,59 @@ namespace GHL.NET.V3.Emails
         /// <summary>
         /// Campaign name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Name { get; set; }
 
         /// <summary>
         /// Editor type for the campaign content. `html` = code editor (raw HTML string), `text` = plain-text email (string), `builder` = design (drag-and-drop) editor (JSON, see BuilderEditorContentPublicV2Dto). Merge fields are Handlebars: `{{contact.first_name}}`, a fallback is `{{default contact.first_name "there"}}`, a condition is `{{#if contact.city}}...{{/if}}`. Liquid filters such as `{{contact.first_name | default: "there"}}` are not supported and block the send. Send editorType alone (optionally with templateId) to create a blank or from-template campaign.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("editorType", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("editorType")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<CreateEmailCampaignPublicV2BodyDtoEditorType>))]
         public CreateEmailCampaignPublicV2BodyDtoEditorType EditorType { get; set; }
 
         /// <summary>
         /// Existing template ID to create the campaign from. Omit this field to create a blank campaign.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("templateId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("templateId")]
         public string TemplateId { get; set; }
 
         /// <summary>
         /// Optional initial editor content to persist immediately after campaign creation: an HTML or plain-text string for `html`/`text`, or design-editor JSON for `builder`. Design-editor (`builder`) JSON. `elements` is the layout tree: `mj-section` &gt; `mj-column` &gt; leaf elements. Every node has a unique `id` and a `tagName`. `attrs` is a flat map keyed by node `id` (one entry for every node in the tree, sections and columns included): `{ tagName, content, attributes: [{ name, default, unit? }] }`. `content` holds the text/HTML of leaf elements such as `mj-text` and `mj-button`. Each attribute is `{ name, default, unit? }`: `default` is the value, and sizes are a number plus `unit` (`px` or `%`), e.g. `{ name: "font-size", default: 16, unit: "px" }`. Padding is split into `padding-top`, `padding-right`, `padding-bottom` and `padding-left` with `enable-padding` set to `true`; the `padding` shorthand and inline `style` are not read by the editor. Send the full attribute set below for every element, changing only the values you need. When an element is selected in the editor, every listed attribute missing from the JSON is written in with the default shown here, so a partial list changes the design (background, padding, font) on first click. Text and image backgrounds use `container-background-color`; section and button backgrounds use `background-color`. Element attributes and the editor defaults: `mj-section`: enable-padding=true, padding-top=10px, padding-right=20px, padding-bottom=10px, padding-left=20px, background-color=#ffffff, background-url="", background-size=auto, background-repeat=repeat, full-width=false, text-align=center, border-radius=0px, border-width=0px, border-color="". `mj-column`: enable-padding=true, padding-top=0px, padding-right=0px, padding-bottom=0px, padding-left=0px, is-unstacked=false. `mj-text`: enable-padding=true, padding-top=12px, padding-right=24px, padding-bottom=12px, padding-left=24px, font-family=arial, helvetica, sans-serif, font-size=14px, line-height=1.5, container-background-color="". `mj-image`: enable-padding=true, padding-top=10px, padding-right=20px, padding-bottom=10px, padding-left=20px, src=https://..., alt="", href="", width=null, height=null, align=center, border-radius=0px, container-background-color="". `mj-button`: enable-padding=true, padding-top=10px, padding-right=20px, padding-bottom=10px, padding-left=20px, background-color=#00a4bd, color=#ffffff, font-family=Ubuntu, Helvetica, Arial, sans-serif, font-size=14px, align=center, border-radius=6px, border-width=0px, border-color=#00a4bd, redirectAction=url, url="". `mj-divider`: enable-padding=true, padding-top=10px, padding-right=20px, padding-bottom=10px, padding-left=20px, border-width=2px, border-color=#99acc2, border-style=solid, width=100%, align=center. `mj-spacer`: height=20px, container-background-color="". Buttons are `mj-button` elements (text in `content`, colors and link in `attributes`). `mj-text` content is edited as rich text and keeps only paragraphs, headings `&lt;h1&gt;`-`&lt;h6&gt;`, `text-align`, `&lt;span style&gt;` font/size/color, `&lt;strong&gt;`, `&lt;em&gt;`, `&lt;u&gt;`, `&lt;s&gt;`, links `&lt;a href&gt;`, lists and `&lt;br&gt;`; other markup (a link styled as a button with background or padding, tables, `&lt;div&gt;`, block styles) renders in the email but the editor drops it on edit, so the canvas shows something different from what is sent. Images: `mj-image` needs `src` set to a public https URL of the image (upload a file first with the Medias API and use its URL); without `src` the editor shows a placeholder. Set `alt` for accessibility and `href` to make the image a link. Leave `width` and `height` as `null` for the natural size (capped to the column) or set a number with `unit: "px"`; never omit them or send `""`. `templateSettings` holds template-wide theme settings as lists of `{ name, default, unit? }` grouped by `body` (width, background-color, body-color, border, background image), `button`, `divider`, `text` (fonts, line-height, link styles) and `header` (`customCss`). To keep the current theme, send back the `templateSettings` that Get returned. Text fonts: inside `mj-text` content set `font-family`, `font-size` and `color` on a `&lt;span style="..."&gt;` around the text (e.g. `&lt;h1&gt;&lt;span style="font-family: georgia, palatino, serif; font-size: 32px"&gt;Title&lt;/span&gt;&lt;/h1&gt;`); the editor toolbar reads fonts only from these spans, so styles on `&lt;h1&gt;`/`&lt;p&gt;` themselves show as the default font and size. Use one of these exact `font-family` values: `arial, helvetica, sans-serif`, `helvetica, arial, sans-serif`, `verdana, geneva, sans-serif`, `georgia, palatino, serif`, `'times new roman', times, serif`, `'trebuchet ms', geneva, sans-serif`, `'arial black', sans-serif`, `'andale mono', monospace`, `Ubuntu, Helvetica, Arial, sans-serif`. Google fonts: use `'Font Name', &lt;fallback from the list above&gt;` (quotes only when the name has a space) and list every Google font used in `templateSettings.text` as `{ name: "custom-fonts", default: "Font One;Font Two" }`; fonts not listed there are not loaded and fall back. Brand-board fonts: use `'Brand Font Name', &lt;fallback&gt;` and list their brand font ids in `{ name: "brand-custom-fonts", default: "id1;id2" }`. Keep both entries when sending back `templateSettings`. Supported leaf tags: `mj-text`, `mj-image`, `mj-logo`, `mj-button`, `mj-divider`, `mj-spacer`, `mj-social`, `mj-video`, `mj-raw`, `mj-footer`, `mj-accordion`, `mj-carousel`, `mj-countdown-timer`, `mj-form`, `mj-product`, `mj-shopping-cart`, `mj-review-link`, `mj-rss-header`, `mj-rss-item`, `mj-preview-url`. For tags not listed above, copy an existing element of that tag from a Get response. Buttons link through `redirectAction` (`url`, `mail`, `telephone`, `sms`, `skype`, `other`, `file`) plus the attribute it names, e.g. `{ name: "redirectAction", default: "url" }` with `{ name: "url", default: "https://..." }`; `href` alone renders no link. Nodes without an `attrs` entry are skipped when rendering. Merge fields are Handlebars: `{{contact.first_name}}`, a fallback is `{{default contact.first_name "there"}}`, a condition is `{{#if contact.city}}...{{/if}}`. Liquid filters such as `{{contact.first_name | default: "there"}}` are not supported and block the send.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("editorContent", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("editorContent")]
         public string EditorContent { get; set; }
 
         /// <summary>
         /// Parent folder ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("parentFolderId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("parentFolderId")]
         public string ParentFolderId { get; set; }
 
         /// <summary>
         /// Timezone for the campaign
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("timeZone", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("timeZone")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string TimeZone { get; set; }
 
         /// <summary>
         /// ID of the user performing this action
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("userId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("userId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string UserId { get; set; }
 
         /// <summary>
         /// Name of the user performing this action
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("userName", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("userName")]
         public string UserName { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -9136,19 +9133,19 @@ namespace GHL.NET.V3.Emails
         /// <summary>
         /// Variation source ID for stats lookup
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("sourceId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("sourceId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string SourceId { get; set; }
 
         /// <summary>
         /// Whether this is the winning variation
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("isWinner", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("isWinner")]
         public bool IsWinner { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -9164,88 +9161,88 @@ namespace GHL.NET.V3.Emails
         /// <summary>
         /// Campaign ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Id { get; set; }
 
         /// <summary>
         /// Source of the campaign
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("source", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("source")]
         public string Source { get; set; }
 
         /// <summary>
         /// Source ID of the campaign
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("sourceId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("sourceId")]
         public string SourceId { get; set; }
 
         /// <summary>
         /// Campaign name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         public string Name { get; set; }
 
         /// <summary>
         /// Campaign status. Status lifecycle: `draft` (created, editable) → Schedule Campaign → `scheduled` (waiting for `sendAt` or the next batch) → `processing` (sending) → `sent`. RSS campaigns have no `scheduled` state: while active, including between feed checks, they report `processing` or the status of their latest send. `failed` = sending errored. Pause Email Campaign: `scheduled`/`processing` → `paused`; Resume Email Campaign: `paused` → `processing`. Cancel Email Campaign: `scheduled`/`processing`/`paused` → `cancelled`. `draft`, `paused` and `cancelled` campaigns can be (re)scheduled with Schedule Campaign. `archived` = archived campaign (any underlying status).
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("status", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("status")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<CreateEmailCampaignPublicV2ResponseDtoStatus>))]
         public CreateEmailCampaignPublicV2ResponseDtoStatus Status { get; set; }
 
         /// <summary>
         /// Campaign type
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("campaignType", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("campaignType")]
         public string CampaignType { get; set; }
 
         /// <summary>
         /// Campaign category
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("campaignCategory", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("campaignCategory")]
         public string CampaignCategory { get; set; }
 
         /// <summary>
         /// AB test variation identifiers (available only for AB test campaigns)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("variations", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("variations")]
         public System.Collections.Generic.ICollection<EmailCampaignVariationPublicV2Dto> Variations { get; set; }
 
         /// <summary>
         /// Whether the campaign is deleted
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("deleted", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("deleted")]
         public bool Deleted { get; set; }
 
         /// <summary>
         /// Created at timestamp
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("createdAt", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("createdAt")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string CreatedAt { get; set; }
 
         /// <summary>
         /// Last updated timestamp
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("updatedAt", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("updatedAt")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string UpdatedAt { get; set; }
 
         /// <summary>
         /// URL of the rendered campaign HTML after this write. Issue a GET against it to see the result; a new URL is issued on every content save.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("editorContentUrl", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("editorContentUrl")]
         public string EditorContentUrl { get; set; }
 
         /// <summary>
         /// Trace ID of request
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("traceId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("traceId")]
         public string TraceId { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -9261,76 +9258,76 @@ namespace GHL.NET.V3.Emails
         /// <summary>
         /// Campaign ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Id { get; set; }
 
         /// <summary>
         /// Source of the campaign
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("source", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("source")]
         public string Source { get; set; }
 
         /// <summary>
         /// Source ID of the campaign
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("sourceId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("sourceId")]
         public string SourceId { get; set; }
 
         /// <summary>
         /// Campaign name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         public string Name { get; set; }
 
         /// <summary>
         /// Campaign status. Status lifecycle: `draft` (created, editable) → Schedule Campaign → `scheduled` (waiting for `sendAt` or the next batch) → `processing` (sending) → `sent`. RSS campaigns have no `scheduled` state: while active, including between feed checks, they report `processing` or the status of their latest send. `failed` = sending errored. Pause Email Campaign: `scheduled`/`processing` → `paused`; Resume Email Campaign: `paused` → `processing`. Cancel Email Campaign: `scheduled`/`processing`/`paused` → `cancelled`. `draft`, `paused` and `cancelled` campaigns can be (re)scheduled with Schedule Campaign. `archived` = archived campaign (any underlying status).
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("status", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("status")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<EmailCampaignPublicV2DtoStatus>))]
         public EmailCampaignPublicV2DtoStatus Status { get; set; }
 
         /// <summary>
         /// Campaign type
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("campaignType", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("campaignType")]
         public string CampaignType { get; set; }
 
         /// <summary>
         /// Campaign category
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("campaignCategory", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("campaignCategory")]
         public string CampaignCategory { get; set; }
 
         /// <summary>
         /// AB test variation identifiers (available only for AB test campaigns)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("variations", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("variations")]
         public System.Collections.Generic.ICollection<EmailCampaignVariationPublicV2Dto> Variations { get; set; }
 
         /// <summary>
         /// Whether the campaign is deleted
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("deleted", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("deleted")]
         public bool Deleted { get; set; }
 
         /// <summary>
         /// Created at timestamp
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("createdAt", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("createdAt")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string CreatedAt { get; set; }
 
         /// <summary>
         /// Last updated timestamp
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("updatedAt", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("updatedAt")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string UpdatedAt { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -9346,25 +9343,25 @@ namespace GHL.NET.V3.Emails
         /// <summary>
         /// List of email campaigns
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("campaigns", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("campaigns")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<EmailCampaignPublicV2Dto> Campaigns { get; set; } = new System.Collections.ObjectModel.Collection<EmailCampaignPublicV2Dto>();
 
         /// <summary>
         /// Total count of email campaigns
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("total", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("total")]
         public double Total { get; set; }
 
         /// <summary>
         /// Trace ID of the request
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("traceId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("traceId")]
         public string TraceId { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -9380,31 +9377,31 @@ namespace GHL.NET.V3.Emails
         /// <summary>
         /// Version position: 1 = version B, 2 = version C, ...
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("variationIndex", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("variationIndex")]
         public double VariationIndex { get; set; }
 
         /// <summary>
         /// Version letter
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("version", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("version")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Version { get; set; }
 
         /// <summary>
         /// Document holding this version’s content (email-content tests). Pass it as `abTestConfig.variations[variationIndex].documentId` in Schedule Campaign.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("documentId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("documentId")]
         public string DocumentId { get; set; }
 
         /// <summary>
         /// This version’s subject (subject-line tests)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("subject", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("subject")]
         public string Subject { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -9420,149 +9417,149 @@ namespace GHL.NET.V3.Emails
         /// <summary>
         /// Campaign ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Id { get; set; }
 
         /// <summary>
         /// Source of the campaign
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("source", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("source")]
         public string Source { get; set; }
 
         /// <summary>
         /// Source ID of the campaign
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("sourceId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("sourceId")]
         public string SourceId { get; set; }
 
         /// <summary>
         /// Campaign name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         public string Name { get; set; }
 
         /// <summary>
         /// Campaign status
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("status", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("status")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<GetEmailCampaignPublicV2ResponseDtoStatus>))]
         public GetEmailCampaignPublicV2ResponseDtoStatus Status { get; set; }
 
         /// <summary>
         /// Campaign delivery type
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("campaignType", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("campaignType")]
         public string CampaignType { get; set; }
 
         /// <summary>
         /// Campaign category
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("campaignCategory", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("campaignCategory")]
         public string CampaignCategory { get; set; }
 
         /// <summary>
         /// AB test variation identifiers (available only for AB test campaigns)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("variations", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("variations")]
         public System.Collections.Generic.ICollection<EmailCampaignVariationPublicV2Dto> Variations { get; set; }
 
         /// <summary>
         /// A/B versions after version A (the campaign itself), made with Upsert A/B Variation. Present before the test is scheduled; omitted when the campaign has none.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("abVersions", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("abVersions")]
         public System.Collections.Generic.ICollection<EmailCampaignAbVersionPublicV3Dto> AbVersions { get; set; }
 
         /// <summary>
         /// Original editor type the campaign was created with
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("editorType", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("editorType")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<GetEmailCampaignPublicV2ResponseDtoEditorType>))]
         public GetEmailCampaignPublicV2ResponseDtoEditorType EditorType { get; set; }
 
         /// <summary>
         /// Whether the campaign uses plain text
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("isPlainText", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("isPlainText")]
         public bool IsPlainText { get; set; }
 
         /// <summary>
         /// URL to fetch the rendered campaign content as HTML. Issue a GET against this URL to retrieve the body.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("editorContentUrl", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("editorContentUrl")]
         public string EditorContentUrl { get; set; }
 
         /// <summary>
         /// Current editor content, returned only when `includeContent=true`. A string (HTML or plain text) when editorType is `html` or `text`; the design-editor JSON (`elements`, `attrs`, `templateSettings`) when editorType is `builder`. Same shape the Update endpoint accepts, so it can be edited and sent back.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("editorContent", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("editorContent")]
         public string EditorContent { get; set; }
 
         /// <summary>
         /// Returned as `true` with `includeContent=true` when the latest version was saved in the new design editor (DnD 2.0, block format). `editorContent` is then omitted: this API reads and writes only the classic design-editor JSON, and the stored classic version is older. A builder update through this API replaces the DnD 2.0 design.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("designEditorV2", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("designEditorV2")]
         public bool DesignEditorV2 { get; set; }
 
         /// <summary>
         /// Sender name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("fromName", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("fromName")]
         public string FromName { get; set; }
 
         /// <summary>
         /// Sender email address
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("fromEmail", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("fromEmail")]
         public string FromEmail { get; set; }
 
         /// <summary>
         /// Email subject line
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("subject", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("subject")]
         public string Subject { get; set; }
 
         /// <summary>
         /// Reply-to email address
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("replyToAddress", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("replyToAddress")]
         public string ReplyToAddress { get; set; }
 
         /// <summary>
         /// Preview text
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("previewText", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("previewText")]
         public string PreviewText { get; set; }
 
         /// <summary>
         /// Whether the campaign is deleted
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("deleted", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("deleted")]
         public bool Deleted { get; set; }
 
         /// <summary>
         /// Created at timestamp
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("createdAt", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("createdAt")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string CreatedAt { get; set; }
 
         /// <summary>
         /// Last updated timestamp
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("updatedAt", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("updatedAt")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string UpdatedAt { get; set; }
 
         /// <summary>
         /// Trace ID of the request
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("traceId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("traceId")]
         public string TraceId { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -9578,61 +9575,61 @@ namespace GHL.NET.V3.Emails
         /// <summary>
         /// Campaign name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         public string Name { get; set; }
 
         /// <summary>
         /// Editor content to update (A/B version A). Required only when updating campaign content, and must be provided together with editorType. An HTML or plain-text string for `html`/`text`, or design-editor JSON for `builder` (fetch the current JSON with Get Email Campaign `includeContent=true`). For versions B, C, ... use Upsert A/B Variation. Design-editor (`builder`) JSON. `elements` is the layout tree: `mj-section` &gt; `mj-column` &gt; leaf elements. Every node has a unique `id` and a `tagName`. `attrs` is a flat map keyed by node `id` (one entry for every node in the tree, sections and columns included): `{ tagName, content, attributes: [{ name, default, unit? }] }`. `content` holds the text/HTML of leaf elements such as `mj-text` and `mj-button`. Each attribute is `{ name, default, unit? }`: `default` is the value, and sizes are a number plus `unit` (`px` or `%`), e.g. `{ name: "font-size", default: 16, unit: "px" }`. Padding is split into `padding-top`, `padding-right`, `padding-bottom` and `padding-left` with `enable-padding` set to `true`; the `padding` shorthand and inline `style` are not read by the editor. Send the full attribute set below for every element, changing only the values you need. When an element is selected in the editor, every listed attribute missing from the JSON is written in with the default shown here, so a partial list changes the design (background, padding, font) on first click. Text and image backgrounds use `container-background-color`; section and button backgrounds use `background-color`. Element attributes and the editor defaults: `mj-section`: enable-padding=true, padding-top=10px, padding-right=20px, padding-bottom=10px, padding-left=20px, background-color=#ffffff, background-url="", background-size=auto, background-repeat=repeat, full-width=false, text-align=center, border-radius=0px, border-width=0px, border-color="". `mj-column`: enable-padding=true, padding-top=0px, padding-right=0px, padding-bottom=0px, padding-left=0px, is-unstacked=false. `mj-text`: enable-padding=true, padding-top=12px, padding-right=24px, padding-bottom=12px, padding-left=24px, font-family=arial, helvetica, sans-serif, font-size=14px, line-height=1.5, container-background-color="". `mj-image`: enable-padding=true, padding-top=10px, padding-right=20px, padding-bottom=10px, padding-left=20px, src=https://..., alt="", href="", width=null, height=null, align=center, border-radius=0px, container-background-color="". `mj-button`: enable-padding=true, padding-top=10px, padding-right=20px, padding-bottom=10px, padding-left=20px, background-color=#00a4bd, color=#ffffff, font-family=Ubuntu, Helvetica, Arial, sans-serif, font-size=14px, align=center, border-radius=6px, border-width=0px, border-color=#00a4bd, redirectAction=url, url="". `mj-divider`: enable-padding=true, padding-top=10px, padding-right=20px, padding-bottom=10px, padding-left=20px, border-width=2px, border-color=#99acc2, border-style=solid, width=100%, align=center. `mj-spacer`: height=20px, container-background-color="". Buttons are `mj-button` elements (text in `content`, colors and link in `attributes`). `mj-text` content is edited as rich text and keeps only paragraphs, headings `&lt;h1&gt;`-`&lt;h6&gt;`, `text-align`, `&lt;span style&gt;` font/size/color, `&lt;strong&gt;`, `&lt;em&gt;`, `&lt;u&gt;`, `&lt;s&gt;`, links `&lt;a href&gt;`, lists and `&lt;br&gt;`; other markup (a link styled as a button with background or padding, tables, `&lt;div&gt;`, block styles) renders in the email but the editor drops it on edit, so the canvas shows something different from what is sent. Images: `mj-image` needs `src` set to a public https URL of the image (upload a file first with the Medias API and use its URL); without `src` the editor shows a placeholder. Set `alt` for accessibility and `href` to make the image a link. Leave `width` and `height` as `null` for the natural size (capped to the column) or set a number with `unit: "px"`; never omit them or send `""`. `templateSettings` holds template-wide theme settings as lists of `{ name, default, unit? }` grouped by `body` (width, background-color, body-color, border, background image), `button`, `divider`, `text` (fonts, line-height, link styles) and `header` (`customCss`). To keep the current theme, send back the `templateSettings` that Get returned. Text fonts: inside `mj-text` content set `font-family`, `font-size` and `color` on a `&lt;span style="..."&gt;` around the text (e.g. `&lt;h1&gt;&lt;span style="font-family: georgia, palatino, serif; font-size: 32px"&gt;Title&lt;/span&gt;&lt;/h1&gt;`); the editor toolbar reads fonts only from these spans, so styles on `&lt;h1&gt;`/`&lt;p&gt;` themselves show as the default font and size. Use one of these exact `font-family` values: `arial, helvetica, sans-serif`, `helvetica, arial, sans-serif`, `verdana, geneva, sans-serif`, `georgia, palatino, serif`, `'times new roman', times, serif`, `'trebuchet ms', geneva, sans-serif`, `'arial black', sans-serif`, `'andale mono', monospace`, `Ubuntu, Helvetica, Arial, sans-serif`. Google fonts: use `'Font Name', &lt;fallback from the list above&gt;` (quotes only when the name has a space) and list every Google font used in `templateSettings.text` as `{ name: "custom-fonts", default: "Font One;Font Two" }`; fonts not listed there are not loaded and fall back. Brand-board fonts: use `'Brand Font Name', &lt;fallback&gt;` and list their brand font ids in `{ name: "brand-custom-fonts", default: "id1;id2" }`. Keep both entries when sending back `templateSettings`. Supported leaf tags: `mj-text`, `mj-image`, `mj-logo`, `mj-button`, `mj-divider`, `mj-spacer`, `mj-social`, `mj-video`, `mj-raw`, `mj-footer`, `mj-accordion`, `mj-carousel`, `mj-countdown-timer`, `mj-form`, `mj-product`, `mj-shopping-cart`, `mj-review-link`, `mj-rss-header`, `mj-rss-item`, `mj-preview-url`. For tags not listed above, copy an existing element of that tag from a Get response. Buttons link through `redirectAction` (`url`, `mail`, `telephone`, `sms`, `skype`, `other`, `file`) plus the attribute it names, e.g. `{ name: "redirectAction", default: "url" }` with `{ name: "url", default: "https://..." }`; `href` alone renders no link. Nodes without an `attrs` entry are skipped when rendering. Merge fields are Handlebars: `{{contact.first_name}}`, a fallback is `{{default contact.first_name "there"}}`, a condition is `{{#if contact.city}}...{{/if}}`. Liquid filters such as `{{contact.first_name | default: "there"}}` are not supported and block the send.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("editorContent", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("editorContent")]
         public string EditorContent { get; set; }
 
         /// <summary>
         /// Editor type for campaign content. Required only when updating campaign content, and must be provided together with editorContent. `html` = code editor (raw HTML string), `text` = plain-text email (string), `builder` = design (drag-and-drop) editor (JSON, see BuilderEditorContentPublicV2Dto). Merge fields are Handlebars: `{{contact.first_name}}`, a fallback is `{{default contact.first_name "there"}}`, a condition is `{{#if contact.city}}...{{/if}}`. Liquid filters such as `{{contact.first_name | default: "there"}}` are not supported and block the send.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("editorType", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("editorType")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<UpdateEmailCampaignPublicV2BodyDtoEditorType>))]
         public UpdateEmailCampaignPublicV2BodyDtoEditorType EditorType { get; set; }
 
         /// <summary>
         /// Content writes must keep the email’s editor: sending `html`/`text` for a design-editor (`builder`) email, or `builder` for an HTML/text email, is refused with 409 (code 6017) so the design is not replaced by accident. Set `true` only to convert the email to the other editor on purpose. Switching between `html` and `text` is always allowed. Design JSON over an email last saved in Design Editor 2.0 is always refused (409, code 6018); edit it in the app, or convert it with `html` and `allowEditorTypeChange: true`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("allowEditorTypeChange", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("allowEditorTypeChange")]
         public bool AllowEditorTypeChange { get; set; } = false;
 
         /// <summary>
         /// Email subject saved on the campaign. Get, Preview, Validate and Test Send use it; Schedule Campaign `emailMeta` sets the subject that is sent. Send settings can change only while the campaign is draft, paused or cancelled (409 otherwise).
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("subject", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("subject")]
         public string Subject { get; set; }
 
         /// <summary>
         /// Sender display name saved on the draft (same rules as `subject`).
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("fromName", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("fromName")]
         public string FromName { get; set; }
 
         /// <summary>
         /// Sender email address saved on the draft (same rules as `subject`). Use an address on a location sending domain (see List Sending Domains).
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("fromEmail", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("fromEmail")]
         public string FromEmail { get; set; }
 
         /// <summary>
         /// Preview text (inbox snippet) saved on the draft (same rules as `subject`).
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("previewText", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("previewText")]
         public string PreviewText { get; set; }
 
         /// <summary>
         /// ID of the user performing this action
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("userId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("userId")]
         public string UserId { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -9648,88 +9645,88 @@ namespace GHL.NET.V3.Emails
         /// <summary>
         /// Campaign ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Id { get; set; }
 
         /// <summary>
         /// Source of the campaign
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("source", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("source")]
         public string Source { get; set; }
 
         /// <summary>
         /// Source ID of the campaign
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("sourceId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("sourceId")]
         public string SourceId { get; set; }
 
         /// <summary>
         /// Campaign name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         public string Name { get; set; }
 
         /// <summary>
         /// Campaign status. Status lifecycle: `draft` (created, editable) → Schedule Campaign → `scheduled` (waiting for `sendAt` or the next batch) → `processing` (sending) → `sent`. RSS campaigns have no `scheduled` state: while active, including between feed checks, they report `processing` or the status of their latest send. `failed` = sending errored. Pause Email Campaign: `scheduled`/`processing` → `paused`; Resume Email Campaign: `paused` → `processing`. Cancel Email Campaign: `scheduled`/`processing`/`paused` → `cancelled`. `draft`, `paused` and `cancelled` campaigns can be (re)scheduled with Schedule Campaign. `archived` = archived campaign (any underlying status).
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("status", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("status")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<UpdateEmailCampaignPublicV2ResponseDtoStatus>))]
         public UpdateEmailCampaignPublicV2ResponseDtoStatus Status { get; set; }
 
         /// <summary>
         /// Campaign type
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("campaignType", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("campaignType")]
         public string CampaignType { get; set; }
 
         /// <summary>
         /// Campaign category
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("campaignCategory", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("campaignCategory")]
         public string CampaignCategory { get; set; }
 
         /// <summary>
         /// AB test variation identifiers (available only for AB test campaigns)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("variations", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("variations")]
         public System.Collections.Generic.ICollection<EmailCampaignVariationPublicV2Dto> Variations { get; set; }
 
         /// <summary>
         /// Whether the campaign is deleted
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("deleted", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("deleted")]
         public bool Deleted { get; set; }
 
         /// <summary>
         /// Created at timestamp
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("createdAt", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("createdAt")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string CreatedAt { get; set; }
 
         /// <summary>
         /// Last updated timestamp
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("updatedAt", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("updatedAt")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string UpdatedAt { get; set; }
 
         /// <summary>
         /// URL of the rendered campaign HTML after this write. Issue a GET against it to see the result; a new URL is issued on every content save.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("editorContentUrl", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("editorContentUrl")]
         public string EditorContentUrl { get; set; }
 
         /// <summary>
         /// Trace ID of request
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("traceId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("traceId")]
         public string TraceId { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -9745,18 +9742,18 @@ namespace GHL.NET.V3.Emails
         /// <summary>
         /// Whether the campaign was deleted successfully
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("deleted", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("deleted")]
         public bool Deleted { get; set; }
 
         /// <summary>
         /// Trace ID of the request
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("traceId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("traceId")]
         public string TraceId { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -9772,45 +9769,45 @@ namespace GHL.NET.V3.Emails
         /// <summary>
         /// Email subject line
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("subject", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("subject")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Subject { get; set; }
 
         /// <summary>
         /// Sender display name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("fromName", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("fromName")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string FromName { get; set; }
 
         /// <summary>
         /// Sender email address
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("fromEmail", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("fromEmail")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string FromEmail { get; set; }
 
         /// <summary>
         /// Reply-to email address
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("replyToAddress", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("replyToAddress")]
         public string ReplyToAddress { get; set; }
 
         /// <summary>
         /// Preview text shown in inbox after subject
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("previewText", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("previewText")]
         public string PreviewText { get; set; }
 
         /// <summary>
         /// Attachment download URLs
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("attachments", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("attachments")]
         public System.Collections.Generic.ICollection<string> Attachments { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -9826,32 +9823,32 @@ namespace GHL.NET.V3.Emails
         /// <summary>
         /// What this row matches on
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("kind", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("kind")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<AudienceConditionDtoKind>))]
         public AudienceConditionDtoKind Kind { get; set; }
 
         /// <summary>
         /// Contact ids, tag ids, smart list ids, or one segment type
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("values", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("values")]
         public System.Collections.Generic.ICollection<string> Values { get; set; }
 
         /// <summary>
         /// `is-not`. Unsupported for smart lists.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("negate", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("negate")]
         public bool Negate { get; set; }
 
         /// <summary>
         /// Operator joining this row to the previous one
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("join", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("join")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<AudienceConditionDtoJoin>))]
         public AudienceConditionDtoJoin Join { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -9867,51 +9864,51 @@ namespace GHL.NET.V3.Emails
         /// <summary>
         /// Recipient selection type. smart_list, custom_segment and all resolve like the Schedule page; use Estimate Recipients first to confirm the size. all sends to every contact in the location.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("type", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("type")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<ScheduleCampaignRecipientsPublicV2DtoType>))]
         public ScheduleCampaignRecipientsPublicV2DtoType Type { get; set; }
 
         /// <summary>
         /// Contact IDs to send to. Required when type is contact. Every ID must be a contact in this location; if any is not, nothing is scheduled and the request returns 422. Review the number of contacts with the user before sending.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("contactIds", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("contactIds")]
         public System.Collections.Generic.ICollection<string> ContactIds { get; set; }
 
         /// <summary>
         /// Tag IDs to filter recipients by. Required when type is tag.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("tagIds", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("tagIds")]
         public System.Collections.Generic.ICollection<string> TagIds { get; set; }
 
         /// <summary>
         /// Segment type for pre-built segments. Required when type is segment.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("segment", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("segment")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<ScheduleCampaignRecipientsPublicV2DtoSegment>))]
         public ScheduleCampaignRecipientsPublicV2DtoSegment Segment { get; set; }
 
         /// <summary>
         /// Smart list IDs (from List Audience Options, source smart_list). Required when type is smart_list; only the first is used.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("smartListIds", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("smartListIds")]
         public System.Collections.Generic.ICollection<string> SmartListIds { get; set; }
 
         /// <summary>
         /// Built segment rows, the Schedule page "Build segments" picker. Required when type is custom_segment.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("conditions", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("conditions")]
         public System.Collections.Generic.ICollection<AudienceConditionDto> Conditions { get; set; }
 
         /// <summary>
         /// Freeze the contact list at schedule time — new matching contacts will not be added later
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("freezeList", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("freezeList")]
         public bool FreezeList { get; set; } = true;
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -9927,44 +9924,45 @@ namespace GHL.NET.V3.Emails
         /// <summary>
         /// Number of contacts to process per batch
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("batchSize", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("batchSize")]
         public double BatchSize { get; set; }
 
         /// <summary>
         /// Delay between batches
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("interval", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("interval")]
         public double Interval { get; set; }
 
         /// <summary>
         /// Unit for the interval
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("intervalUnit", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("intervalUnit")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<ScheduleCampaignBatchConfigPublicV2DtoIntervalUnit>))]
         public ScheduleCampaignBatchConfigPublicV2DtoIntervalUnit IntervalUnit { get; set; }
 
         /// <summary>
         /// Days to skip sending
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("skipDays", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore, ItemConverterType = typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("skipDays")]
+        // TODO(system.text.json): Add ItemConverterType with enum converter when supported
         public System.Collections.Generic.ICollection<SkipDays> SkipDays { get; set; }
 
         /// <summary>
         /// Earliest time to send batches
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("windowStart", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("windowStart")]
         public string WindowStart { get; set; }
 
         /// <summary>
         /// Latest time to send batches
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("windowEnd", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("windowEnd")]
         public string WindowEnd { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -9980,18 +9978,18 @@ namespace GHL.NET.V3.Emails
         /// <summary>
         /// Enable click tracking on links
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("clickTracking", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("clickTracking")]
         public bool ClickTracking { get; set; }
 
         /// <summary>
         /// Enable UTM parameters on links
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("utmTracking", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("utmTracking")]
         public bool UtmTracking { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -10007,24 +10005,24 @@ namespace GHL.NET.V3.Emails
         /// <summary>
         /// Enable resend to contacts who did not open
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("enabled", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("enabled")]
         public bool Enabled { get; set; }
 
         /// <summary>
         /// Hours to wait before resending. Required when enabled is true.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("waitHours", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("waitHours")]
         public double WaitHours { get; set; }
 
         /// <summary>
         /// Override subject line for the resend email
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("subject", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("subject")]
         public string Subject { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -10040,36 +10038,36 @@ namespace GHL.NET.V3.Emails
         /// <summary>
         /// Date/time to send, format `YYYY-MM-DD hh:mm A` in the body `timeZone`. Required for scheduled, batch (first batch) and smart_send. Ignored for immediate.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("sendAt", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("sendAt")]
         public string SendAt { get; set; }
 
         /// <summary>
         /// Batch/drip configuration. Required when scheduleType is batch. Ignored otherwise, and not applied to A/B tests.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("batch", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("batch")]
         public ScheduleCampaignBatchConfigPublicV2Dto Batch { get; set; }
 
         /// <summary>
         /// Click and UTM tracking options
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("tracking", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("tracking")]
         public ScheduleCampaignTrackingPublicV2Dto Tracking { get; set; }
 
         /// <summary>
         /// Auto-resend to contacts who did not open
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("resend", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("resend")]
         public ScheduleCampaignResendPublicV2Dto Resend { get; set; }
 
         /// <summary>
         /// Email preference type ID for categorizing this campaign
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("emailPreferenceId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("emailPreferenceId")]
         public string EmailPreferenceId { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -10085,60 +10083,60 @@ namespace GHL.NET.V3.Emails
         /// <summary>
         /// RSS schedule name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Name { get; set; }
 
         /// <summary>
         /// RSS feed URL
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("rssFeedURL", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("rssFeedURL")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RssFeedURL { get; set; }
 
         /// <summary>
         /// How often to check the feed
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("repeatAfter", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("repeatAfter")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<ScheduleCampaignRssConfigPublicV2DtoRepeatAfter>))]
         public ScheduleCampaignRssConfigPublicV2DtoRepeatAfter RepeatAfter { get; set; }
 
         /// <summary>
         /// Time of day to send, format `hh:mm A`, in the body `timeZone`
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("repeatAfterTime", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("repeatAfterTime")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RepeatAfterTime { get; set; }
 
         /// <summary>
         /// Max number of RSS items per email
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("rssFeedLimit", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("rssFeedLimit")]
         public double RssFeedLimit { get; set; }
 
         /// <summary>
         /// Day of week. Use with repeatAfter `every_week`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("startAtDay", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("startAtDay")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<ScheduleCampaignRssConfigPublicV2DtoStartAtDay>))]
         public ScheduleCampaignRssConfigPublicV2DtoStartAtDay StartAtDay { get; set; }
 
         /// <summary>
         /// Day of month (1-31). Use with repeatAfter `every_month`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("startAtMonthDay", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("startAtMonthDay")]
         public string StartAtMonthDay { get; set; }
 
         /// <summary>
         /// Override first execution date/time
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("firstExecutionDate", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("firstExecutionDate")]
         public string FirstExecutionDate { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -10154,18 +10152,18 @@ namespace GHL.NET.V3.Emails
         /// <summary>
         /// Subject line for this variation
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("subject", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("subject")]
         public string Subject { get; set; }
 
         /// <summary>
         /// Variation document ID, for testType `emailContent` only. Index 0: omit (the campaign content is used). Index ≥ 1: the `documentId` returned by Upsert A/B Variation for that index. Never a template ID. When omitted, a variation already created with Upsert A/B Variation keeps its document; otherwise the campaign content is sent.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("documentId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("documentId")]
         public string DocumentId { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -10181,47 +10179,47 @@ namespace GHL.NET.V3.Emails
         /// <summary>
         /// `subjectLine`: variations differ only by `subject`. `emailContent`: variations differ by content; create versions B, C, ... with Upsert A/B Variation first.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("testType", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("testType")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<ScheduleCampaignABTestConfigPublicV2DtoTestType>))]
         public ScheduleCampaignABTestConfigPublicV2DtoTestType TestType { get; set; }
 
         /// <summary>
         /// Seconds to run the test before picking a winner
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("testDuration", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("testDuration")]
         public double TestDuration { get; set; }
 
         /// <summary>
         /// Number of variations, including version A. Must match `variations.length`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("variationCount", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("variationCount")]
         public double VariationCount { get; set; }
 
         /// <summary>
         /// Percentage of the audience in the test group (0-100). Each version must get at least 10 contacts: floor(floor(audience × testSize / 100) / variationCount) must be 10 or more, or Schedule Campaign returns 400. Example: 27 contacts and 2 versions need testSize 75 or higher.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("testSize", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("testSize")]
         public double TestSize { get; set; }
 
         /// <summary>
         /// How to pick the winner
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("winningCriteria", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("winningCriteria")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<ScheduleCampaignABTestConfigPublicV2DtoWinningCriteria>))]
         public ScheduleCampaignABTestConfigPublicV2DtoWinningCriteria WinningCriteria { get; set; }
 
         /// <summary>
         /// One entry per variation; index 0 is version A (the campaign itself).
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("variations", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("variations")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<ScheduleCampaignABTestVariationPublicV2Dto> Variations { get; set; } = new System.Collections.ObjectModel.Collection<ScheduleCampaignABTestVariationPublicV2Dto>();
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -10237,72 +10235,73 @@ namespace GHL.NET.V3.Emails
         /// <summary>
         /// `immediate` (send now), `scheduled` (at `sendAt`), `smart_send` (smart send from `sendAt`), `batch` (drip in batches from `sendAt`, needs `scheduleConfig.batch`), `rss` (recurring from an RSS feed, needs `rssConfig`).
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("scheduleType", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("scheduleType")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<ScheduleCampaignPublicV2BodyDtoScheduleType>))]
         public ScheduleCampaignPublicV2BodyDtoScheduleType ScheduleType { get; set; }
 
         /// <summary>
         /// IANA timezone used to interpret `sendAt` and batch/RSS times
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("timeZone", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("timeZone")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string TimeZone { get; set; }
 
         /// <summary>
         /// ID of the user performing this action
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("userId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("userId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string UserId { get; set; }
 
         /// <summary>
         /// Name of the user performing this action
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("userName", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("userName")]
         public string UserName { get; set; }
 
         /// <summary>
         /// Email subject, sender, and content metadata
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("emailMeta", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("emailMeta")]
         [System.ComponentModel.DataAnnotations.Required]
         public ScheduleCampaignEmailMetaPublicV2Dto EmailMeta { get; set; } = new ScheduleCampaignEmailMetaPublicV2Dto();
 
         /// <summary>
         /// Who receives the email. Must provide either contactIds or filter.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("recipients", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("recipients")]
         [System.ComponentModel.DataAnnotations.Required]
         public ScheduleCampaignRecipientsPublicV2Dto Recipients { get; set; } = new ScheduleCampaignRecipientsPublicV2Dto();
 
         /// <summary>
         /// Days of the week to allow sending. Used for batch and RSS scheduleTypes.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("sendDays", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore, ItemConverterType = typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("sendDays")]
+        // TODO(system.text.json): Add ItemConverterType with enum converter when supported
         public System.Collections.Generic.ICollection<SendDays> SendDays { get; set; }
 
         /// <summary>
         /// Schedule configuration for immediate, scheduled, batch, and smart_send types. Required when scheduleType is not rss.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("scheduleConfig", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("scheduleConfig")]
         public ScheduleCampaignScheduleConfigPublicV2Dto ScheduleConfig { get; set; }
 
         /// <summary>
         /// RSS feed configuration. Required when scheduleType is rss.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("rssConfig", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("rssConfig")]
         public ScheduleCampaignRssConfigPublicV2Dto RssConfig { get; set; }
 
         /// <summary>
         /// A/B test configuration. Can be combined with any scheduleType except rss.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("abTestConfig", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("abTestConfig")]
         public ScheduleCampaignABTestConfigPublicV2Dto AbTestConfig { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -10318,25 +10317,25 @@ namespace GHL.NET.V3.Emails
         /// <summary>
         /// Campaign ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("campaignId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("campaignId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string CampaignId { get; set; }
 
         /// <summary>
         /// Source ID for fetching campaign statistics
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("sourceId", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("sourceId")]
         public string SourceId { get; set; }
 
         /// <summary>
         /// Trace ID of the request
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("traceId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("traceId")]
         public string TraceId { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -10352,27 +10351,27 @@ namespace GHL.NET.V3.Emails
         /// <summary>
         /// Campaign ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("campaignId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("campaignId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string CampaignId { get; set; }
 
         /// <summary>
         /// Campaign status after the action
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("status", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("status")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<ChangeEmailCampaignStatePublicV3ResponseDtoStatus>))]
         public ChangeEmailCampaignStatePublicV3ResponseDtoStatus Status { get; set; }
 
         /// <summary>
         /// Trace ID of the request
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("traceId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("traceId")]
         public string TraceId { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -10388,27 +10387,27 @@ namespace GHL.NET.V3.Emails
         /// <summary>
         /// Campaign ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("campaignId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("campaignId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string CampaignId { get; set; }
 
         /// <summary>
         /// Campaign status after resuming: `processing` when sending is due now (the usual case), `scheduled` when the next send is still in the future
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("status", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("status")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<ResumeEmailCampaignPublicV3ResponseDtoStatus>))]
         public ResumeEmailCampaignPublicV3ResponseDtoStatus Status { get; set; }
 
         /// <summary>
         /// Trace ID of the request
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("traceId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("traceId")]
         public string TraceId { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -10424,27 +10423,27 @@ namespace GHL.NET.V3.Emails
         /// <summary>
         /// Campaign ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("campaignId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("campaignId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string CampaignId { get; set; }
 
         /// <summary>
         /// Campaign status after cancelling: always `cancelled`
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("status", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("status")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<CancelEmailCampaignPublicV3ResponseDtoStatus>))]
         public CancelEmailCampaignPublicV3ResponseDtoStatus Status { get; set; }
 
         /// <summary>
         /// Trace ID of the request
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("traceId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("traceId")]
         public string TraceId { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -10460,31 +10459,31 @@ namespace GHL.NET.V3.Emails
         /// <summary>
         /// Editor of the variation content. Send together with `editorContent` to write content; omit both to only create (or fetch) the variation document. Use the same editorType as the campaign.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("editorType", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("editorType")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<UpsertEmailCampaignVariationPublicV3BodyDtoEditorType>))]
         public UpsertEmailCampaignVariationPublicV3BodyDtoEditorType EditorType { get; set; }
 
         /// <summary>
         /// Variation content. A string (HTML or plain text) when editorType is `html` or `text`; the design-editor JSON (`elements`, `attrs`, `templateSettings`) when editorType is `builder`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("editorContent", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("editorContent")]
         public string EditorContent { get; set; }
 
         /// <summary>
         /// Content writes must keep the email’s editor: sending `html`/`text` for a design-editor (`builder`) email, or `builder` for an HTML/text email, is refused with 409 (code 6017) so the design is not replaced by accident. Set `true` only to convert the email to the other editor on purpose. Switching between `html` and `text` is always allowed. Design JSON over an email last saved in Design Editor 2.0 is always refused (409, code 6018); edit it in the app, or convert it with `html` and `allowEditorTypeChange: true`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("allowEditorTypeChange", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("allowEditorTypeChange")]
         public bool AllowEditorTypeChange { get; set; } = false;
 
         /// <summary>
         /// ID of the user performing this action
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("userId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("userId")]
         public string UserId { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -10500,50 +10499,50 @@ namespace GHL.NET.V3.Emails
         /// <summary>
         /// Campaign ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("campaignId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("campaignId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string CampaignId { get; set; }
 
         /// <summary>
         /// A/B variation index
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("variationIndex", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("variationIndex")]
         public double VariationIndex { get; set; }
 
         /// <summary>
         /// Campaign-owned document holding this variation’s content. Pass it as `abTestConfig.variations[variationIndex].documentId` in Schedule Campaign.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("documentId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("documentId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string DocumentId { get; set; }
 
         /// <summary>
         /// URL of the rendered variation HTML after this write. Issue a GET against it to see the result; a new URL is issued on every content save.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("editorContentUrl", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("editorContentUrl")]
         public string EditorContentUrl { get; set; }
 
         /// <summary>
         /// Current variation content, returned only when `includeContent=true`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("editorContent", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("editorContent")]
         public string EditorContent { get; set; }
 
         /// <summary>
         /// Returned as `true` with `includeContent=true` when the variation was last saved in the new design editor (DnD 2.0, block format). `editorContent` is then omitted: this API reads and writes only the classic design-editor JSON, and the stored classic version is older.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("designEditorV2", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("designEditorV2")]
         public bool DesignEditorV2 { get; set; }
 
         /// <summary>
         /// Trace ID of the request
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("traceId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("traceId")]
         public string TraceId { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -10559,18 +10558,18 @@ namespace GHL.NET.V3.Emails
         /// <summary>
         /// Name for the new copy. Omit to keep the source name. Must not be empty when provided.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         public string Name { get; set; }
 
         /// <summary>
         /// Optional user ID recorded as the creator of the copy. Does not affect authorization.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("userId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("userId")]
         public string UserId { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -10586,19 +10585,19 @@ namespace GHL.NET.V3.Emails
         /// <summary>
         /// Campaign ID in the authorized location.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Id { get; set; }
 
         /// <summary>
         /// Resulting archive state. Repeating the same operation leaves this state unchanged.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("archived", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("archived")]
         public bool Archived { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -10614,19 +10613,19 @@ namespace GHL.NET.V3.Emails
         /// <summary>
         /// Campaign ID in the authorized location.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Id { get; set; }
 
         /// <summary>
         /// Resulting archive state: `false` after unarchiving. Repeating the request leaves it unchanged.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("archived", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("archived")]
         public bool Archived { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -10642,24 +10641,24 @@ namespace GHL.NET.V3.Emails
         /// <summary>
         /// Subject to use for this request. Omit to use the stored subject; an empty string fails send validation.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("subject", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("subject")]
         public string Subject { get; set; }
 
         /// <summary>
         /// Sender display name for this request. Defaults to the stored sender name; empty string omits the display name.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("fromName", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("fromName")]
         public string FromName { get; set; }
 
         /// <summary>
         /// Sender email address for this request. Must be a valid email address. Defaults to the stored fromAddress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("fromEmail", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("fromEmail")]
         public string FromEmail { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -10675,32 +10674,32 @@ namespace GHL.NET.V3.Emails
         /// <summary>
         /// Stable machine-readable check code, for example MISSING_SUBJECT or INVALID_LINK.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Explanation of the problem and what to correct before sending.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Offending URL or unresolved merge token. Empty string identifies an empty URL.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("detail", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("detail")]
         public string Detail { get; set; }
 
         /// <summary>
         /// A/B version the issue belongs to (1 = version B, 2 = version C, ...). Omitted for version A.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("variationIndex", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("variationIndex")]
         public double VariationIndex { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -10716,39 +10715,39 @@ namespace GHL.NET.V3.Emails
         /// <summary>
         /// Effective subject after applying request overrides.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("subject", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("subject")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Subject { get; set; }
 
         /// <summary>
         /// Effective sender display name after applying request overrides.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("fromName", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("fromName")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string FromName { get; set; }
 
         /// <summary>
         /// Effective sender email after applying request overrides.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("fromEmail", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("fromEmail")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string FromEmail { get; set; }
 
         /// <summary>
         /// Number of anchor elements in the rendered HTML, including unsubscribe links.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("linkCount", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("linkCount")]
         public double LinkCount { get; set; }
 
         /// <summary>
         /// Number of image elements in the rendered HTML.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("imageCount", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("imageCount")]
         public double ImageCount { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -10764,40 +10763,40 @@ namespace GHL.NET.V3.Emails
         /// <summary>
         /// True only when there are no errors. This is a content check, not a delivery or sender-domain verification guarantee.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("ready", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("ready")]
         public bool Ready { get; set; }
 
         /// <summary>
         /// Blocking issues that must be corrected before sending.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("errors", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("errors")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<EmailPresendIssuePublicV3Dto> Errors { get; set; } = new System.Collections.ObjectModel.Collection<EmailPresendIssuePublicV3Dto>();
 
         /// <summary>
         /// Non-blocking issues worth reviewing before sending.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("warnings", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("warnings")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<EmailPresendIssuePublicV3Dto> Warnings { get; set; } = new System.Collections.ObjectModel.Collection<EmailPresendIssuePublicV3Dto>();
 
         /// <summary>
         /// Effective metadata and counts for the inspected rendered HTML.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("summary", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("summary")]
         [System.ComponentModel.DataAnnotations.Required]
         public EmailPresendSummaryPublicV3Dto Summary { get; set; } = new EmailPresendSummaryPublicV3Dto();
 
         /// <summary>
         /// All distinct {{...}} tokens found, including standard send-time tokens which do not produce warnings.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("unresolvedMergeFields", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("unresolvedMergeFields")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<string> UnresolvedMergeFields { get; set; } = new System.Collections.ObjectModel.Collection<string>();
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -10813,25 +10812,25 @@ namespace GHL.NET.V3.Emails
         /// <summary>
         /// Subject to use for this request. Omit to use the stored subject; an empty string fails send validation.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("subject", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("subject")]
         public string Subject { get; set; }
 
         /// <summary>
         /// Sender display name for this request. Defaults to the stored sender name; empty string omits the display name.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("fromName", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("fromName")]
         public string FromName { get; set; }
 
         /// <summary>
         /// Sender email address for this request. Must be a valid email address. Defaults to the stored fromAddress.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("fromEmail", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("fromEmail")]
         public string FromEmail { get; set; }
 
         /// <summary>
         /// One to 5 recipient addresses (any inbox, for example a QA or client address). Limited to 20 test requests per location per hour.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("emails", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("emails")]
         [System.ComponentModel.DataAnnotations.Required]
         [System.ComponentModel.DataAnnotations.MinLength(1)]
         [System.ComponentModel.DataAnnotations.MaxLength(5)]
@@ -10840,19 +10839,19 @@ namespace GHL.NET.V3.Emails
         /// <summary>
         /// Active user of this location the test is sent as (conversations requires one). Defaults to the token user; required when the token has no user (location and MCP tokens), so look it up with Search Users.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("userId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("userId")]
         public string UserId { get; set; }
 
         /// <summary>
         /// A/B version to test-send: 1 = version B, 2 = version C, ... (see `abVersions` in Get Email Campaign). Omit for version A, the campaign itself. 404 when that version does not exist; nothing is created.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("variationIndex", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("variationIndex")]
         [System.ComponentModel.DataAnnotations.Range(1D, 9D)]
         public double VariationIndex { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -10868,30 +10867,30 @@ namespace GHL.NET.V3.Emails
         /// <summary>
         /// Email subject line
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("subject", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("subject")]
         public string Subject { get; set; }
 
         /// <summary>
         /// Sender (name and email)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("from", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("from")]
         public string From { get; set; }
 
         /// <summary>
         /// Sender name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         public string Name { get; set; }
 
         /// <summary>
         /// Email template ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("templateId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("templateId")]
         public string TemplateId { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -10907,58 +10906,58 @@ namespace GHL.NET.V3.Emails
         /// <summary>
         /// Campaign ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Id { get; set; }
 
         /// <summary>
         /// Campaign name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         public string Name { get; set; }
 
         /// <summary>
         /// Campaign status
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("status", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("status")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<WorkflowCampaignPublicV2DtoStatus>))]
         public WorkflowCampaignPublicV2DtoStatus Status { get; set; }
 
         /// <summary>
         /// Source of the campaign
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("source", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("source")]
         public string Source { get; set; }
 
         /// <summary>
         /// Source ID of the campaign
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("sourceId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("sourceId")]
         public string SourceId { get; set; }
 
         /// <summary>
         /// Whether the campaign is deleted
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("deleted", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("deleted")]
         public bool Deleted { get; set; }
 
         /// <summary>
         /// Created at timestamp
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("createdAt", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("createdAt")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string CreatedAt { get; set; }
 
         /// <summary>
         /// Updated at timestamp
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("updatedAt", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("updatedAt")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string UpdatedAt { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -10974,25 +10973,25 @@ namespace GHL.NET.V3.Emails
         /// <summary>
         /// List of workflow campaigns
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("campaigns", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("campaigns")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<WorkflowCampaignPublicV2Dto> Campaigns { get; set; } = new System.Collections.ObjectModel.Collection<WorkflowCampaignPublicV2Dto>();
 
         /// <summary>
         /// Total count of campaigns
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("total", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("total")]
         public double Total { get; set; }
 
         /// <summary>
         /// Trace ID of the request
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("traceId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("traceId")]
         public string TraceId { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -11008,74 +11007,74 @@ namespace GHL.NET.V3.Emails
         /// <summary>
         /// Sub-source identifier (workflow step). Pass this value as the `subSourceId` query parameter on the campaign stats endpoint to retrieve stats scoped to this step.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Id { get; set; }
 
         /// <summary>
         /// Workflow step name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         public string Name { get; set; }
 
         /// <summary>
         /// Email subject line
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("subject", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("subject")]
         public string Subject { get; set; }
 
         /// <summary>
         /// Sender name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("fromName", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("fromName")]
         public string FromName { get; set; }
 
         /// <summary>
         /// Sender email address
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("fromEmail", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("fromEmail")]
         public string FromEmail { get; set; }
 
         /// <summary>
         /// Preview text
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("previewText", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("previewText")]
         public string PreviewText { get; set; }
 
         /// <summary>
         /// Editor type for this step
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("editorType", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("editorType")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<WorkflowCampaignSubSourcePublicV2DtoEditorType>))]
         public WorkflowCampaignSubSourcePublicV2DtoEditorType EditorType { get; set; }
 
         /// <summary>
         /// Whether this step uses plain text
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("isPlainText", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("isPlainText")]
         public bool IsPlainText { get; set; }
 
         /// <summary>
         /// URL to fetch the rendered step content as HTML. Issue a GET against this URL to retrieve the body.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("editorContentUrl", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("editorContentUrl")]
         public string EditorContentUrl { get; set; }
 
         /// <summary>
         /// Timestamp when this step was added to the workflow
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("createdAt", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("createdAt")]
         public string CreatedAt { get; set; }
 
         /// <summary>
         /// Timestamp when this step was last updated
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("updatedAt", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("updatedAt")]
         public string UpdatedAt { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -11091,70 +11090,70 @@ namespace GHL.NET.V3.Emails
         /// <summary>
         /// Campaign ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Id { get; set; }
 
         /// <summary>
         /// Campaign name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         public string Name { get; set; }
 
         /// <summary>
         /// Campaign status
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("status", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("status")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<GetWorkflowCampaignPublicV2ResponseDtoStatus>))]
         public GetWorkflowCampaignPublicV2ResponseDtoStatus Status { get; set; }
 
         /// <summary>
         /// Source of the campaign
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("source", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("source")]
         public string Source { get; set; }
 
         /// <summary>
         /// Source ID of the campaign
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("sourceId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("sourceId")]
         public string SourceId { get; set; }
 
         /// <summary>
         /// Sub-sources (email-sending steps) within this workflow. Each entry's `id` can be passed as the `subSourceId` query parameter to the campaign stats endpoint to retrieve per-step stats.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("subSources", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("subSources")]
         public System.Collections.Generic.ICollection<WorkflowCampaignSubSourcePublicV2Dto> SubSources { get; set; }
 
         /// <summary>
         /// Whether the campaign is deleted
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("deleted", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("deleted")]
         public bool Deleted { get; set; }
 
         /// <summary>
         /// Created at timestamp
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("createdAt", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("createdAt")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string CreatedAt { get; set; }
 
         /// <summary>
         /// Updated at timestamp
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("updatedAt", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("updatedAt")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string UpdatedAt { get; set; }
 
         /// <summary>
         /// Trace ID of the request
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("traceId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("traceId")]
         public string TraceId { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -11170,78 +11169,78 @@ namespace GHL.NET.V3.Emails
         /// <summary>
         /// Campaign ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Id { get; set; }
 
         /// <summary>
         /// Source of the campaign
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("source", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("source")]
         public string Source { get; set; }
 
         /// <summary>
         /// Source ID of the campaign
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("sourceId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("sourceId")]
         public string SourceId { get; set; }
 
         /// <summary>
         /// Campaign name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         public string Name { get; set; }
 
         /// <summary>
         /// Campaign status
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("status", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("status")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<BulkActionCampaignPublicV2DtoStatus>))]
         public BulkActionCampaignPublicV2DtoStatus Status { get; set; }
 
         /// <summary>
         /// Schedule type (NOW, SCHEDULED, or DRIP)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("scheduleType", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("scheduleType")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<BulkActionCampaignPublicV2DtoScheduleType>))]
         public BulkActionCampaignPublicV2DtoScheduleType ScheduleType { get; set; }
 
         /// <summary>
         /// Whether the campaign is deleted
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("deleted", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("deleted")]
         public bool Deleted { get; set; }
 
         /// <summary>
         /// Created at timestamp
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("createdAt", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("createdAt")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string CreatedAt { get; set; }
 
         /// <summary>
         /// Last updated timestamp
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("updatedAt", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("updatedAt")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string UpdatedAt { get; set; }
 
         /// <summary>
         /// Processing completion timestamp
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("completedAt", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("completedAt")]
         public string CompletedAt { get; set; }
 
         /// <summary>
         /// Email metadata
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("emailMetadata", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("emailMetadata")]
         public BulkActionCampaignEmailDetailsDto EmailMetadata { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -11257,25 +11256,25 @@ namespace GHL.NET.V3.Emails
         /// <summary>
         /// List of bulk action campaigns
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("campaigns", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("campaigns")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<BulkActionCampaignPublicV2Dto> Campaigns { get; set; } = new System.Collections.ObjectModel.Collection<BulkActionCampaignPublicV2Dto>();
 
         /// <summary>
         /// Total count of bulk action campaigns
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("total", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("total")]
         public double Total { get; set; }
 
         /// <summary>
         /// Trace ID of the request
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("traceId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("traceId")]
         public string TraceId { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -11291,127 +11290,127 @@ namespace GHL.NET.V3.Emails
         /// <summary>
         /// Campaign ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Id { get; set; }
 
         /// <summary>
         /// Source of the campaign
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("source", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("source")]
         public string Source { get; set; }
 
         /// <summary>
         /// Source ID of the campaign
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("sourceId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("sourceId")]
         public string SourceId { get; set; }
 
         /// <summary>
         /// Campaign name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         public string Name { get; set; }
 
         /// <summary>
         /// Campaign status
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("status", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("status")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<GetBulkActionCampaignPublicV2ResponseDtoStatus>))]
         public GetBulkActionCampaignPublicV2ResponseDtoStatus Status { get; set; }
 
         /// <summary>
         /// Schedule type (NOW, SCHEDULED, or DRIP)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("scheduleType", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("scheduleType")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<GetBulkActionCampaignPublicV2ResponseDtoScheduleType>))]
         public GetBulkActionCampaignPublicV2ResponseDtoScheduleType ScheduleType { get; set; }
 
         /// <summary>
         /// Sender name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("fromName", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("fromName")]
         public string FromName { get; set; }
 
         /// <summary>
         /// Sender email address
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("fromEmail", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("fromEmail")]
         public string FromEmail { get; set; }
 
         /// <summary>
         /// Email subject line
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("subject", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("subject")]
         public string Subject { get; set; }
 
         /// <summary>
         /// Reply-to email address
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("replyToAddress", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("replyToAddress")]
         public string ReplyToAddress { get; set; }
 
         /// <summary>
         /// Preview text
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("previewText", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("previewText")]
         public string PreviewText { get; set; }
 
         /// <summary>
         /// Editor type for this campaign
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("editorType", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("editorType")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<GetBulkActionCampaignPublicV2ResponseDtoEditorType>))]
         public GetBulkActionCampaignPublicV2ResponseDtoEditorType EditorType { get; set; }
 
         /// <summary>
         /// Whether the campaign uses plain text
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("isPlainText", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("isPlainText")]
         public bool IsPlainText { get; set; }
 
         /// <summary>
         /// URL to fetch the rendered campaign content as HTML. Issue a GET against this URL to retrieve the body.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("editorContentUrl", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("editorContentUrl")]
         public string EditorContentUrl { get; set; }
 
         /// <summary>
         /// Whether the campaign is deleted
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("deleted", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("deleted")]
         public bool Deleted { get; set; }
 
         /// <summary>
         /// Created at timestamp
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("createdAt", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("createdAt")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string CreatedAt { get; set; }
 
         /// <summary>
         /// Last updated timestamp
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("updatedAt", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("updatedAt")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string UpdatedAt { get; set; }
 
         /// <summary>
         /// Processing completion timestamp
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("completedAt", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("completedAt")]
         public string CompletedAt { get; set; }
 
         /// <summary>
         /// Trace ID of the request
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("traceId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("traceId")]
         public string TraceId { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -11427,19 +11426,19 @@ namespace GHL.NET.V3.Emails
         /// <summary>
         /// Domain the sender address can use, e.g. hello@&lt;domain&gt;.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("domain", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("domain")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Domain { get; set; }
 
         /// <summary>
         /// Who owns the domain: location_owned, agency_owned or a shared platform domain.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("ownershipType", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("ownershipType")]
         public string OwnershipType { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -11455,19 +11454,19 @@ namespace GHL.NET.V3.Emails
         /// <summary>
         /// Domains this location can send campaigns from. Use a sender address on one of them (or a subdomain); Validate Email Campaign warns with SENDER_DOMAIN_NOT_VERIFIED otherwise.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("domains", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("domains")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<SendingDomainPublicV3Dto> Domains { get; set; } = new System.Collections.ObjectModel.Collection<SendingDomainPublicV3Dto>();
 
         /// <summary>
         /// True when the location has no dedicated sending domains and sends through its own SMTP provider; any sender its provider accepts can be used.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("smtpMode", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("smtpMode")]
         public bool SmtpMode { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -11483,19 +11482,19 @@ namespace GHL.NET.V3.Emails
         /// <summary>
         /// Id to send back in an audience (tagIds, smartListIds or segment). Absent when upstream has none.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         public string Id { get; set; }
 
         /// <summary>
         /// Name to show the user
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("label", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("label")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Label { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -11511,25 +11510,25 @@ namespace GHL.NET.V3.Emails
         /// <summary>
         /// Options on this page
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("options", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("options")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<AudienceOptionPublicV3Dto> Options { get; set; } = new System.Collections.ObjectModel.Collection<AudienceOptionPublicV3Dto>();
 
         /// <summary>
         /// Total matches upstream, not the page length
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("total", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("total")]
         public double Total { get; set; }
 
         /// <summary>
         /// Whether another page exists
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("hasMore", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("hasMore")]
         public bool HasMore { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -11545,51 +11544,51 @@ namespace GHL.NET.V3.Emails
         /// <summary>
         /// Required when type is contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("contactIds", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("contactIds")]
         public System.Collections.Generic.ICollection<string> ContactIds { get; set; }
 
         /// <summary>
         /// Required when type is tag
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("tagIds", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("tagIds")]
         public System.Collections.Generic.ICollection<string> TagIds { get; set; }
 
         /// <summary>
         /// Required when type is segment
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("segment", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("segment")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<CampaignAudiencePublicV3DtoSegment>))]
         public CampaignAudiencePublicV3DtoSegment Segment { get; set; }
 
         /// <summary>
         /// Required when type is smart_list. Only the first is used.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("smartListIds", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("smartListIds")]
         public System.Collections.Generic.ICollection<string> SmartListIds { get; set; }
 
         /// <summary>
         /// Required when type is custom_segment
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("conditions", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("conditions")]
         public System.Collections.Generic.ICollection<AudienceConditionDto> Conditions { get; set; }
 
         /// <summary>
         /// Freeze the contact list at schedule time
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("freezeList", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("freezeList")]
         public bool FreezeList { get; set; }
 
         /// <summary>
         /// Who receives the campaign: contact (contactIds), tag (tagIds), segment, smart_list (smartListIds; first is used), custom_segment (conditions) or all (every contact in the location).
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("type", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("type")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<CampaignAudiencePublicV3DtoType>))]
         public CampaignAudiencePublicV3DtoType Type { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -11605,26 +11604,26 @@ namespace GHL.NET.V3.Emails
         /// <summary>
         /// Audience type that was estimated.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("type", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("type")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<EstimateRecipientsPublicV3ResponseDtoType>))]
         public EstimateRecipientsPublicV3ResponseDtoType Type { get; set; }
 
         /// <summary>
         /// Contacts matching this audience right now, before send-time suppression. Contacts with email do-not-disturb, unsubscribed, or without a valid email are skipped when the campaign sends, so fewer may receive it.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("count", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("count")]
         public double Count { get; set; }
 
         /// <summary>
         /// One-line summary to show the user before scheduling.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("description", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("description")]
         public string Description { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -11637,15 +11636,15 @@ namespace GHL.NET.V3.Emails
     public partial class BadRequestDTO
     {
 
-        [Newtonsoft.Json.JsonProperty("statusCode", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("statusCode")]
         public double StatusCode { get; set; }
 
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         public string Message { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -11658,18 +11657,18 @@ namespace GHL.NET.V3.Emails
     public partial class UnauthorizedDTO
     {
 
-        [Newtonsoft.Json.JsonProperty("statusCode", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("statusCode")]
         public double StatusCode { get; set; }
 
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         public string Message { get; set; }
 
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         public string Error { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -11682,18 +11681,18 @@ namespace GHL.NET.V3.Emails
     public partial class UnprocessableDTO
     {
 
-        [Newtonsoft.Json.JsonProperty("statusCode", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("statusCode")]
         public double StatusCode { get; set; }
 
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         public System.Collections.Generic.ICollection<string> Message { get; set; }
 
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         public string Error { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }

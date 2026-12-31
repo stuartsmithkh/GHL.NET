@@ -403,8 +403,8 @@ namespace GHL.NET.V4.PerformanceAi
         #pragma warning restore 8618
 
         private System.Net.Http.HttpClient _httpClient;
-        private static System.Lazy<Newtonsoft.Json.JsonSerializerSettings> _settings = new System.Lazy<Newtonsoft.Json.JsonSerializerSettings>(CreateSerializerSettings, true);
-        private Newtonsoft.Json.JsonSerializerSettings _instanceSettings;
+        private static System.Lazy<System.Text.Json.JsonSerializerOptions> _settings = new System.Lazy<System.Text.Json.JsonSerializerOptions>(CreateSerializerSettings, true);
+        private System.Text.Json.JsonSerializerOptions _instanceSettings;
 
     #pragma warning disable CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider declaring as nullable.
         public PerformanceAiClient(System.Net.Http.HttpClient httpClient)
@@ -415,9 +415,9 @@ namespace GHL.NET.V4.PerformanceAi
             Initialize();
         }
 
-        private static Newtonsoft.Json.JsonSerializerSettings CreateSerializerSettings()
+        private static System.Text.Json.JsonSerializerOptions CreateSerializerSettings()
         {
-            var settings = new Newtonsoft.Json.JsonSerializerSettings();
+            var settings = new System.Text.Json.JsonSerializerOptions();
             UpdateJsonSerializerSettings(settings);
             return settings;
         }
@@ -433,9 +433,9 @@ namespace GHL.NET.V4.PerformanceAi
             }
         }
 
-        protected Newtonsoft.Json.JsonSerializerSettings JsonSerializerSettings { get { return _instanceSettings ?? _settings.Value; } }
+        protected System.Text.Json.JsonSerializerOptions JsonSerializerSettings { get { return _instanceSettings ?? _settings.Value; } }
 
-        static partial void UpdateJsonSerializerSettings(Newtonsoft.Json.JsonSerializerSettings settings);
+        static partial void UpdateJsonSerializerSettings(System.Text.Json.JsonSerializerOptions settings);
 
         partial void Initialize();
 
@@ -482,8 +482,8 @@ namespace GHL.NET.V4.PerformanceAi
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("POST");
@@ -845,8 +845,8 @@ namespace GHL.NET.V4.PerformanceAi
 
                     if (if_match != null)
                         request_.Headers.TryAddWithoutValidation("if-match", ConvertToString(if_match, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("PUT");
@@ -1186,8 +1186,8 @@ namespace GHL.NET.V4.PerformanceAi
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("POST");
@@ -1376,8 +1376,8 @@ namespace GHL.NET.V4.PerformanceAi
                     if (idempotency_key == null)
                         throw new System.ArgumentNullException("idempotency_key");
                     request_.Headers.TryAddWithoutValidation("idempotency-key", ConvertToString(idempotency_key, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("POST");
@@ -2284,8 +2284,8 @@ namespace GHL.NET.V4.PerformanceAi
                     if (idempotency_key == null)
                         throw new System.ArgumentNullException("idempotency_key");
                     request_.Headers.TryAddWithoutValidation("idempotency-key", ConvertToString(idempotency_key, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("POST");
@@ -2973,10 +2973,10 @@ namespace GHL.NET.V4.PerformanceAi
                 var responseText = await ReadAsStringAsync(response.Content, cancellationToken).ConfigureAwait(false);
                 try
                 {
-                    var typedBody = Newtonsoft.Json.JsonConvert.DeserializeObject<T>(responseText, JsonSerializerSettings);
+                    var typedBody = System.Text.Json.JsonSerializer.Deserialize<T>(responseText, JsonSerializerSettings);
                     return new ObjectResponseResult<T>(typedBody, responseText);
                 }
-                catch (Newtonsoft.Json.JsonException exception)
+                catch (System.Text.Json.JsonException exception)
                 {
                     var message = "Could not deserialize the response body string as " + typeof(T).FullName + ".";
                     throw new ApiException(message, (int)response.StatusCode, responseText, headers, exception);
@@ -2987,15 +2987,12 @@ namespace GHL.NET.V4.PerformanceAi
                 try
                 {
                     using (var responseStream = await ReadAsStreamAsync(response.Content, cancellationToken).ConfigureAwait(false))
-                    using (var streamReader = new System.IO.StreamReader(responseStream))
-                    using (var jsonTextReader = new Newtonsoft.Json.JsonTextReader(streamReader))
                     {
-                        var serializer = Newtonsoft.Json.JsonSerializer.Create(JsonSerializerSettings);
-                        var typedBody = serializer.Deserialize<T>(jsonTextReader);
+                        var typedBody = await System.Text.Json.JsonSerializer.DeserializeAsync<T>(responseStream, JsonSerializerSettings, cancellationToken).ConfigureAwait(false);
                         return new ObjectResponseResult<T>(typedBody, string.Empty);
                     }
                 }
-                catch (Newtonsoft.Json.JsonException exception)
+                catch (System.Text.Json.JsonException exception)
                 {
                     var message = "Could not deserialize the response body stream as " + typeof(T).FullName + ".";
                     throw new ApiException(message, (int)response.StatusCode, string.Empty, headers, exception);
@@ -3065,21 +3062,21 @@ namespace GHL.NET.V4.PerformanceAi
         /// <summary>
         /// Product of the source agent.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("agentType", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("agentType")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<RegisterPublicAgentDtoAgentType>))]
         public RegisterPublicAgentDtoAgentType AgentType { get; set; }
 
         /// <summary>
         /// Id of an existing Voice AI or Conversation AI agent in the token's location.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("agentId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("agentId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string AgentId { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -3095,49 +3092,49 @@ namespace GHL.NET.V4.PerformanceAi
         /// <summary>
         /// Id of the registered agent. Use it in every agent route.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("evaluationAgentId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("evaluationAgentId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string EvaluationAgentId { get; set; }
 
         /// <summary>
         /// Location that owns the agent, taken from the access token.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string LocationId { get; set; }
 
         /// <summary>
         /// Product of the source agent.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("agentType", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("agentType")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<PublicAgentResponseDtoAgentType>))]
         public PublicAgentResponseDtoAgentType AgentType { get; set; }
 
         /// <summary>
         /// Id of the source agent this test copy was made from.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("agentId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("agentId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string AgentId { get; set; }
 
         /// <summary>
         /// When the agent was first registered (ISO 8601).
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("createdAt", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("createdAt")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string CreatedAt { get; set; }
 
         /// <summary>
         /// When the test copy was last refreshed from the source agent (ISO 8601).
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("updatedAt", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("updatedAt")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string UpdatedAt { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -3153,60 +3150,60 @@ namespace GHL.NET.V4.PerformanceAi
         /// <summary>
         /// HTTP status code, the same as the response status.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("statusCode", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("statusCode")]
         public double StatusCode { get; set; }
 
         /// <summary>
         /// Readable explanation. It may change; do not parse it.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// HTTP status text for statusCode.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Error { get; set; }
 
         /// <summary>
         /// Stable error code. Branch on this, not on the message.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<PublicErrorResponseDtoCode>))]
         public PublicErrorResponseDtoCode Code { get; set; }
 
         /// <summary>
         /// Identifier of this request. Include it when you contact support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("requestId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("requestId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RequestId { get; set; }
 
         /// <summary>
         /// Only with RUN_ALREADY_FINISHED: how the run or optimization ended.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("status", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("status")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<PublicErrorResponseDtoStatus>))]
         public PublicErrorResponseDtoStatus Status { get; set; }
 
         /// <summary>
         /// Only with RUN_ALREADY_FINISHED: the run or optimization id.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         public string Id { get; set; }
 
         /// <summary>
         /// Only with 429: seconds to wait before retrying, the same as the Retry-After header.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("retryAfterSeconds", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("retryAfterSeconds")]
         public double RetryAfterSeconds { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -3222,7 +3219,7 @@ namespace GHL.NET.V4.PerformanceAi
         /// <summary>
         /// Your id for the scenario, unique in the suite. Letters, digits, hyphens and underscores.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("scenarioId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("scenarioId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         [System.ComponentModel.DataAnnotations.RegularExpression(@"^[A-Za-z0-9][A-Za-z0-9_-]*$")]
         public string ScenarioId { get; set; }
@@ -3230,7 +3227,7 @@ namespace GHL.NET.V4.PerformanceAi
         /// <summary>
         /// Short name for the scenario.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         [System.ComponentModel.DataAnnotations.Required]
         [System.ComponentModel.DataAnnotations.StringLength(120, MinimumLength = 1)]
         public string Name { get; set; }
@@ -3238,21 +3235,21 @@ namespace GHL.NET.V4.PerformanceAi
         /// <summary>
         /// Who the simulated caller plays. Required with callerInput; optional with callerScript.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("callerPersona", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("callerPersona")]
         [System.ComponentModel.DataAnnotations.StringLength(500, MinimumLength = 1)]
         public string CallerPersona { get; set; }
 
         /// <summary>
         /// Persona mode: the caller's opening line. The caller improvises the rest. Send this or callerScript, not both.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("callerInput", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("callerInput")]
         [System.ComponentModel.DataAnnotations.StringLength(1000, MinimumLength = 1)]
         public string CallerInput { get; set; }
 
         /// <summary>
         /// Script mode: the exact lines the caller says, in order. Send this or callerInput, not both.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("callerScript", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("callerScript")]
         [System.ComponentModel.DataAnnotations.MinLength(1)]
         [System.ComponentModel.DataAnnotations.MaxLength(20)]
         public System.Collections.Generic.ICollection<string> CallerScript { get; set; }
@@ -3260,7 +3257,7 @@ namespace GHL.NET.V4.PerformanceAi
         /// <summary>
         /// What the agent must do for the scenario to pass. Each is scored separately, up to 300 characters.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("expectedOutcomes", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("expectedOutcomes")]
         [System.ComponentModel.DataAnnotations.Required]
         [System.ComponentModel.DataAnnotations.MinLength(1)]
         [System.ComponentModel.DataAnnotations.MaxLength(10)]
@@ -3268,7 +3265,7 @@ namespace GHL.NET.V4.PerformanceAi
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -3284,14 +3281,14 @@ namespace GHL.NET.V4.PerformanceAi
         /// <summary>
         /// The whole suite. Scenarios you leave out are deleted.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("scenarios", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("scenarios")]
         [System.ComponentModel.DataAnnotations.Required]
         [System.ComponentModel.DataAnnotations.MaxLength(50)]
         public System.Collections.Generic.ICollection<PublicScenarioDto> Scenarios { get; set; } = new System.Collections.ObjectModel.Collection<PublicScenarioDto>();
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -3307,26 +3304,26 @@ namespace GHL.NET.V4.PerformanceAi
         /// <summary>
         /// Every saved scenario, in the order saved.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("scenarios", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("scenarios")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<PublicScenarioDto> Scenarios { get; set; } = new System.Collections.ObjectModel.Collection<PublicScenarioDto>();
 
         /// <summary>
         /// When the suite was last saved (ISO 8601); null when nothing has been saved yet.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("updatedAt", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("updatedAt")]
         public string UpdatedAt { get; set; }
 
         /// <summary>
         /// Version of the saved suite. Send it as the If-Match header on the next replace.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("etag", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("etag")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Etag { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -3342,27 +3339,27 @@ namespace GHL.NET.V4.PerformanceAi
         /// <summary>
         /// How many drafts to return.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("count", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("count")]
         [System.ComponentModel.DataAnnotations.Range(1D, 50D)]
         public double Count { get; set; }
 
         /// <summary>
         /// Language of the drafts: a code from List Test Languages.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("language", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("language")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Language { get; set; }
 
         /// <summary>
         /// Prompt to draft from. Leave it out to use the agent's current prompt.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("promptSnapshot", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("promptSnapshot")]
         [System.ComponentModel.DataAnnotations.StringLength(50000, MinimumLength = 1)]
         public string PromptSnapshot { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -3378,13 +3375,13 @@ namespace GHL.NET.V4.PerformanceAi
         /// <summary>
         /// Draft scenarios. They are not saved; send the ones you want to Replace Test Scenarios.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("scenarios", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("scenarios")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<PublicScenarioDto> Scenarios { get; set; } = new System.Collections.ObjectModel.Collection<PublicScenarioDto>();
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -3400,14 +3397,14 @@ namespace GHL.NET.V4.PerformanceAi
         /// <summary>
         /// Language the simulated caller speaks: a code from List Test Languages.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("language", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("language")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Language { get; set; }
 
         /// <summary>
         /// The prompt to test. The run uses this text, not the live agent prompt.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("promptSnapshot", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("promptSnapshot")]
         [System.ComponentModel.DataAnnotations.Required]
         [System.ComponentModel.DataAnnotations.StringLength(50000, MinimumLength = 1)]
         public string PromptSnapshot { get; set; }
@@ -3415,7 +3412,7 @@ namespace GHL.NET.V4.PerformanceAi
         /// <summary>
         /// Saved scenarios to run, by scenarioId. Each id once.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("scenarioIds", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("scenarioIds")]
         [System.ComponentModel.DataAnnotations.Required]
         [System.ComponentModel.DataAnnotations.MinLength(1)]
         [System.ComponentModel.DataAnnotations.MaxLength(10)]
@@ -3423,7 +3420,7 @@ namespace GHL.NET.V4.PerformanceAi
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -3439,28 +3436,28 @@ namespace GHL.NET.V4.PerformanceAi
         /// <summary>
         /// Id of the run. Poll Get Test Run with it.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("runId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("runId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RunId { get; set; }
 
         /// <summary>
         /// Status when the response was written; queued for a new run.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("status", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("status")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<PublicRunAcceptedResponseDtoStatus>))]
         public PublicRunAcceptedResponseDtoStatus Status { get; set; }
 
         /// <summary>
         /// When the run was created (ISO 8601).
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("createdAt", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("createdAt")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string CreatedAt { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -3476,18 +3473,18 @@ namespace GHL.NET.V4.PerformanceAi
         /// <summary>
         /// Scenarios that have finished, with or without a verdict.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("finished", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("finished")]
         public double Finished { get; set; }
 
         /// <summary>
         /// Scenarios in the run.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("total", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("total")]
         public double Total { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -3503,34 +3500,34 @@ namespace GHL.NET.V4.PerformanceAi
         /// <summary>
         /// Cost of the work before any credits or discounts.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("grossAmount", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("grossAmount")]
         public double GrossAmount { get; set; }
 
         /// <summary>
         /// Amount charged to the location; null while billing is still pending.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("chargedAmount", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("chargedAmount")]
         public double? ChargedAmount { get; set; }
 
         /// <summary>
         /// Currency of both amounts.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("currency", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("currency")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<PublicUsageDtoCurrency>))]
         public PublicUsageDtoCurrency Currency { get; set; }
 
         /// <summary>
         /// final once every charge is settled; pending while work or billing is still in progress; unavailable when usage cannot be read right now.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("billingState", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("billingState")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<PublicUsageDtoBillingState>))]
         public PublicUsageDtoBillingState BillingState { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -3546,20 +3543,20 @@ namespace GHL.NET.V4.PerformanceAi
         /// <summary>
         /// Why the work ended without finishing, for example RUN_FAILED, RUN_TIMEOUT, SCENARIO_NOT_SCORED or OPTIMIZATION_TIMEOUT.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Readable explanation.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -3575,95 +3572,95 @@ namespace GHL.NET.V4.PerformanceAi
         /// <summary>
         /// Id of the run.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("runId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("runId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RunId { get; set; }
 
         /// <summary>
         /// Agent the run tested.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("evaluationAgentId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("evaluationAgentId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string EvaluationAgentId { get; set; }
 
         /// <summary>
         /// manual for runs you started; optimization for rounds of an optimization.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("source", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("source")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<PublicRunSummaryDtoSource>))]
         public PublicRunSummaryDtoSource Source { get; set; }
 
         /// <summary>
         /// Optimization this run is a round of; null for manual runs.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("optimizationId", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("optimizationId")]
         public string OptimizationId { get; set; }
 
         /// <summary>
         /// queued and running are active; the rest are final.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("status", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("status")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<PublicRunSummaryDtoStatus>))]
         public PublicRunSummaryDtoStatus Status { get; set; }
 
         /// <summary>
         /// How many scenarios have finished.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("progress", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("progress")]
         [System.ComponentModel.DataAnnotations.Required]
         public PublicProgressDto Progress { get; set; } = new PublicProgressDto();
 
         /// <summary>
         /// Percent of scored expected outcomes that passed, 0 to 100; null until one is scored.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("passRate", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("passRate")]
         public double? PassRate { get; set; }
 
         /// <summary>
         /// Language code the simulated caller spoke.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("language", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("language")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Language { get; set; }
 
         /// <summary>
         /// Scenarios the run tested, in order.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("scenarioIds", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("scenarioIds")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<string> ScenarioIds { get; set; } = new System.Collections.ObjectModel.Collection<string>();
 
         /// <summary>
         /// What the run cost.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("usage", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("usage")]
         [System.ComponentModel.DataAnnotations.Required]
         public PublicUsageDto Usage { get; set; } = new PublicUsageDto();
 
         /// <summary>
         /// When the run was created (ISO 8601).
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("createdAt", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("createdAt")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string CreatedAt { get; set; }
 
         /// <summary>
         /// When the run reached a final status (ISO 8601); null while it is active.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("finishedAt", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("finishedAt")]
         public string FinishedAt { get; set; }
 
         /// <summary>
         /// Set when the status is failed or timeout; otherwise null.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         public PublicStatusErrorDto Error { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -3679,19 +3676,19 @@ namespace GHL.NET.V4.PerformanceAi
         /// <summary>
         /// Runs, newest first. Each omits promptSnapshot and scenarios.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("runs", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("runs")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<PublicRunSummaryDto> Runs { get; set; } = new System.Collections.ObjectModel.Collection<PublicRunSummaryDto>();
 
         /// <summary>
         /// Pass as cursor to get the next page; null on the last page.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("nextCursor", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("nextCursor")]
         public string NextCursor { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -3707,109 +3704,109 @@ namespace GHL.NET.V4.PerformanceAi
         /// <summary>
         /// Id of the run.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("runId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("runId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RunId { get; set; }
 
         /// <summary>
         /// Agent the run tested.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("evaluationAgentId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("evaluationAgentId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string EvaluationAgentId { get; set; }
 
         /// <summary>
         /// manual for runs you started; optimization for rounds of an optimization.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("source", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("source")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<PublicRunResponseDtoSource>))]
         public PublicRunResponseDtoSource Source { get; set; }
 
         /// <summary>
         /// Optimization this run is a round of; null for manual runs.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("optimizationId", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("optimizationId")]
         public string OptimizationId { get; set; }
 
         /// <summary>
         /// queued and running are active; the rest are final.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("status", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("status")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<PublicRunResponseDtoStatus>))]
         public PublicRunResponseDtoStatus Status { get; set; }
 
         /// <summary>
         /// How many scenarios have finished.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("progress", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("progress")]
         [System.ComponentModel.DataAnnotations.Required]
         public PublicProgressDto Progress { get; set; } = new PublicProgressDto();
 
         /// <summary>
         /// Percent of scored expected outcomes that passed, 0 to 100; null until one is scored.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("passRate", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("passRate")]
         public double? PassRate { get; set; }
 
         /// <summary>
         /// Language code the simulated caller spoke.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("language", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("language")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Language { get; set; }
 
         /// <summary>
         /// Scenarios the run tested, in order.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("scenarioIds", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("scenarioIds")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<string> ScenarioIds { get; set; } = new System.Collections.ObjectModel.Collection<string>();
 
         /// <summary>
         /// What the run cost.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("usage", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("usage")]
         [System.ComponentModel.DataAnnotations.Required]
         public PublicUsageDto Usage { get; set; } = new PublicUsageDto();
 
         /// <summary>
         /// When the run was created (ISO 8601).
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("createdAt", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("createdAt")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string CreatedAt { get; set; }
 
         /// <summary>
         /// When the run reached a final status (ISO 8601); null while it is active.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("finishedAt", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("finishedAt")]
         public string FinishedAt { get; set; }
 
         /// <summary>
         /// Set when the status is failed or timeout; otherwise null.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         public PublicStatusErrorDto Error { get; set; }
 
         /// <summary>
         /// The prompt the run tested.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("promptSnapshot", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("promptSnapshot")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string PromptSnapshot { get; set; }
 
         /// <summary>
         /// The scenarios as they were when the run started.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("scenarios", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("scenarios")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<PublicScenarioDto> Scenarios { get; set; } = new System.Collections.ObjectModel.Collection<PublicScenarioDto>();
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -3825,25 +3822,25 @@ namespace GHL.NET.V4.PerformanceAi
         /// <summary>
         /// The expected outcome, as written in the scenario.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Name { get; set; }
 
         /// <summary>
         /// Whether the agent met it; null when it was not scored.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("passed", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("passed")]
         public bool? Passed { get; set; }
 
         /// <summary>
         /// Why it passed or failed; null when it was not scored.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("reason", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("reason")]
         public string Reason { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -3859,21 +3856,21 @@ namespace GHL.NET.V4.PerformanceAi
         /// <summary>
         /// Who spoke: the simulated caller or your agent.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("role", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("role")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<PublicTranscriptTurnDtoRole>))]
         public PublicTranscriptTurnDtoRole Role { get; set; }
 
         /// <summary>
         /// What was said.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("text", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("text")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Text { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -3889,60 +3886,60 @@ namespace GHL.NET.V4.PerformanceAi
         /// <summary>
         /// The scenario this result is for.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("scenarioId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("scenarioId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string ScenarioId { get; set; }
 
         /// <summary>
         /// Name of the scenario.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Name { get; set; }
 
         /// <summary>
         /// completed when it ran and was scored; failed when it could not run or be scored.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("status", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("status")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<PublicScenarioResultDtoStatus>))]
         public PublicScenarioResultDtoStatus Status { get; set; }
 
         /// <summary>
         /// true when every expected outcome passed, false when any failed, null when any could not be scored.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("passed", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("passed")]
         public bool? Passed { get; set; }
 
         /// <summary>
         /// One verdict per expected outcome.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("outcomes", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("outcomes")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<PublicOutcomeDto> Outcomes { get; set; } = new System.Collections.ObjectModel.Collection<PublicOutcomeDto>();
 
         /// <summary>
         /// The conversation, in order.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("transcript", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("transcript")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<PublicTranscriptTurnDto> Transcript { get; set; } = new System.Collections.ObjectModel.Collection<PublicTranscriptTurnDto>();
 
         /// <summary>
         /// Length of the conversation in milliseconds; null when unknown.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("durationMs", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("durationMs")]
         public double? DurationMs { get; set; }
 
         /// <summary>
         /// Set when the status is failed: SCENARIO_NOT_SCORED or SCENARIO_STOPPED. Otherwise null.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         public PublicStatusErrorDto Error { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -3958,26 +3955,26 @@ namespace GHL.NET.V4.PerformanceAi
         /// <summary>
         /// The run these results belong to.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("runId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("runId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RunId { get; set; }
 
         /// <summary>
         /// One result per scenario.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("results", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("results")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<PublicScenarioResultDto> Results { get; set; } = new System.Collections.ObjectModel.Collection<PublicScenarioResultDto>();
 
         /// <summary>
         /// Pass as cursor to get the next page; null on the last page.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("nextCursor", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("nextCursor")]
         public string NextCursor { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -3993,21 +3990,21 @@ namespace GHL.NET.V4.PerformanceAi
         /// <summary>
         /// The run asked to stop.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("runId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("runId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RunId { get; set; }
 
         /// <summary>
         /// cancelled once it has stopped; queued or running while scenarios already started finish.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("status", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("status")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<PublicRunCancelResponseDtoStatus>))]
         public PublicRunCancelResponseDtoStatus Status { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -4023,27 +4020,27 @@ namespace GHL.NET.V4.PerformanceAi
         /// <summary>
         /// A completed run of this agent in which every expected outcome was scored.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("baselineRunId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("baselineRunId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string BaselineRunId { get; set; }
 
         /// <summary>
         /// Most rounds to try. Each round rewrites the prompt and runs the baseline scenarios again.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("maxIterations", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("maxIterations")]
         [System.ComponentModel.DataAnnotations.Range(1D, 5D)]
         public double MaxIterations { get; set; }
 
         /// <summary>
         /// Stop early once a round reaches this pass rate, in percent.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("targetPassRate", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("targetPassRate")]
         [System.ComponentModel.DataAnnotations.Range(0D, 100D)]
         public double TargetPassRate { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -4059,28 +4056,28 @@ namespace GHL.NET.V4.PerformanceAi
         /// <summary>
         /// Id of the optimization. Poll Get Prompt Optimization with it.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("optimizationId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("optimizationId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string OptimizationId { get; set; }
 
         /// <summary>
         /// Status when the response was written; queued for a new optimization.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("status", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("status")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<PublicOptimizationAcceptedResponseDtoStatus>))]
         public PublicOptimizationAcceptedResponseDtoStatus Status { get; set; }
 
         /// <summary>
         /// When the optimization was created (ISO 8601).
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("createdAt", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("createdAt")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string CreatedAt { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -4096,27 +4093,27 @@ namespace GHL.NET.V4.PerformanceAi
         /// <summary>
         /// The run that tested this round. Read its results with Get Test Run Results.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("runId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("runId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RunId { get; set; }
 
         /// <summary>
         /// Pass rate of the round, 0 to 100; null until scored.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("passRate", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("passRate")]
         public double? PassRate { get; set; }
 
         /// <summary>
         /// Status of the round.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("status", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("status")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<PublicOptimizationRoundDtoStatus>))]
         public PublicOptimizationRoundDtoStatus Status { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -4132,46 +4129,46 @@ namespace GHL.NET.V4.PerformanceAi
         /// <summary>
         /// The round that produced the recommended prompt.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("runId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("runId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RunId { get; set; }
 
         /// <summary>
         /// Pass rate the recommended prompt achieved, 0 to 100.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("passRate", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("passRate")]
         public double PassRate { get; set; }
 
         /// <summary>
         /// The tested prompt. Apply it to your agent yourself; the live agent is never changed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("recommendedPrompt", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("recommendedPrompt")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string RecommendedPrompt { get; set; }
 
         /// <summary>
         /// The prompt of the baseline run.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("previousPrompt", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("previousPrompt")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string PreviousPrompt { get; set; }
 
         /// <summary>
         /// Short summary of what changed; null when none was produced.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("summary", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("summary")]
         public string Summary { get; set; }
 
         /// <summary>
         /// The individual changes, in plain language.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("changes", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("changes")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<string> Changes { get; set; } = new System.Collections.ObjectModel.Collection<string>();
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -4187,67 +4184,67 @@ namespace GHL.NET.V4.PerformanceAi
         /// <summary>
         /// Id of the optimization.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("optimizationId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("optimizationId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string OptimizationId { get; set; }
 
         /// <summary>
         /// queued and running are active; the rest are final.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("status", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("status")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<PublicOptimizationResponseDtoStatus>))]
         public PublicOptimizationResponseDtoStatus Status { get; set; }
 
         /// <summary>
         /// The completed run the optimization started from.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("baselineRunId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("baselineRunId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string BaselineRunId { get; set; }
 
         /// <summary>
         /// Pass rate of the baseline run, 0 to 100.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("baselinePassRate", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("baselinePassRate")]
         public double BaselinePassRate { get; set; }
 
         /// <summary>
         /// Each round, in order.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("rounds", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("rounds")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<PublicOptimizationRoundDto> Rounds { get; set; } = new System.Collections.ObjectModel.Collection<PublicOptimizationRoundDto>();
 
         /// <summary>
         /// The best fully scored round that beat the baseline on the same scenarios. Null until the optimization ends, or when no round beat the baseline.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("recommendation", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("recommendation")]
         public PublicRecommendationDto Recommendation { get; set; }
 
         /// <summary>
         /// Why there is no recommendation; null when there is one.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("noRecommendationReason", Required = Newtonsoft.Json.Required.AllowNull)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("noRecommendationReason")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<PublicOptimizationResponseDtoNoRecommendationReason>))]
         public PublicOptimizationResponseDtoNoRecommendationReason? NoRecommendationReason { get; set; }
 
         /// <summary>
         /// What all rounds cost together.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("usage", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("usage")]
         [System.ComponentModel.DataAnnotations.Required]
         public PublicUsageDto Usage { get; set; } = new PublicUsageDto();
 
         /// <summary>
         /// Set when the status is failed or timeout: OPTIMIZATION_FAILED or OPTIMIZATION_TIMEOUT. Otherwise null.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         public PublicStatusErrorDto Error { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -4263,21 +4260,21 @@ namespace GHL.NET.V4.PerformanceAi
         /// <summary>
         /// The optimization asked to stop.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("optimizationId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("optimizationId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string OptimizationId { get; set; }
 
         /// <summary>
         /// cancelled once it has stopped; running while the current round finishes stopping.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("status", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("status")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<PublicOptimizationCancelResponseDtoStatus>))]
         public PublicOptimizationCancelResponseDtoStatus Status { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -4293,27 +4290,28 @@ namespace GHL.NET.V4.PerformanceAi
         /// <summary>
         /// Code to send as language.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         /// <summary>
         /// Name of the language.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Name { get; set; }
 
         /// <summary>
         /// Products that support the language.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("agentTypes", Required = Newtonsoft.Json.Required.Always, ItemConverterType = typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("agentTypes")]
+        // TODO(system.text.json): Add ItemConverterType with enum converter when supported
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<AgentTypes> AgentTypes { get; set; } = new System.Collections.ObjectModel.Collection<AgentTypes>();
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -4329,13 +4327,13 @@ namespace GHL.NET.V4.PerformanceAi
         /// <summary>
         /// Supported languages.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("languages", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("languages")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<PublicLanguageDto> Languages { get; set; } = new System.Collections.ObjectModel.Collection<PublicLanguageDto>();
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }

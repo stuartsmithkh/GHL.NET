@@ -159,8 +159,8 @@ namespace GHL.NET.V3.PhoneSystem
         #pragma warning restore 8618
 
         private System.Net.Http.HttpClient _httpClient;
-        private static System.Lazy<Newtonsoft.Json.JsonSerializerSettings> _settings = new System.Lazy<Newtonsoft.Json.JsonSerializerSettings>(CreateSerializerSettings, true);
-        private Newtonsoft.Json.JsonSerializerSettings _instanceSettings;
+        private static System.Lazy<System.Text.Json.JsonSerializerOptions> _settings = new System.Lazy<System.Text.Json.JsonSerializerOptions>(CreateSerializerSettings, true);
+        private System.Text.Json.JsonSerializerOptions _instanceSettings;
 
     #pragma warning disable CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider declaring as nullable.
         public PhoneSystemClient(System.Net.Http.HttpClient httpClient)
@@ -171,9 +171,9 @@ namespace GHL.NET.V3.PhoneSystem
             Initialize();
         }
 
-        private static Newtonsoft.Json.JsonSerializerSettings CreateSerializerSettings()
+        private static System.Text.Json.JsonSerializerOptions CreateSerializerSettings()
         {
-            var settings = new Newtonsoft.Json.JsonSerializerSettings();
+            var settings = new System.Text.Json.JsonSerializerOptions();
             UpdateJsonSerializerSettings(settings);
             return settings;
         }
@@ -189,9 +189,9 @@ namespace GHL.NET.V3.PhoneSystem
             }
         }
 
-        protected Newtonsoft.Json.JsonSerializerSettings JsonSerializerSettings { get { return _instanceSettings ?? _settings.Value; } }
+        protected System.Text.Json.JsonSerializerOptions JsonSerializerSettings { get { return _instanceSettings ?? _settings.Value; } }
 
-        static partial void UpdateJsonSerializerSettings(Newtonsoft.Json.JsonSerializerSettings settings);
+        static partial void UpdateJsonSerializerSettings(System.Text.Json.JsonSerializerOptions settings);
 
         partial void Initialize();
 
@@ -476,8 +476,8 @@ namespace GHL.NET.V3.PhoneSystem
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("POST");
@@ -723,10 +723,10 @@ namespace GHL.NET.V3.PhoneSystem
                 var responseText = await ReadAsStringAsync(response.Content, cancellationToken).ConfigureAwait(false);
                 try
                 {
-                    var typedBody = Newtonsoft.Json.JsonConvert.DeserializeObject<T>(responseText, JsonSerializerSettings);
+                    var typedBody = System.Text.Json.JsonSerializer.Deserialize<T>(responseText, JsonSerializerSettings);
                     return new ObjectResponseResult<T>(typedBody, responseText);
                 }
-                catch (Newtonsoft.Json.JsonException exception)
+                catch (System.Text.Json.JsonException exception)
                 {
                     var message = "Could not deserialize the response body string as " + typeof(T).FullName + ".";
                     throw new ApiException(message, (int)response.StatusCode, responseText, headers, exception);
@@ -737,15 +737,12 @@ namespace GHL.NET.V3.PhoneSystem
                 try
                 {
                     using (var responseStream = await ReadAsStreamAsync(response.Content, cancellationToken).ConfigureAwait(false))
-                    using (var streamReader = new System.IO.StreamReader(responseStream))
-                    using (var jsonTextReader = new Newtonsoft.Json.JsonTextReader(streamReader))
                     {
-                        var serializer = Newtonsoft.Json.JsonSerializer.Create(JsonSerializerSettings);
-                        var typedBody = serializer.Deserialize<T>(jsonTextReader);
+                        var typedBody = await System.Text.Json.JsonSerializer.DeserializeAsync<T>(responseStream, JsonSerializerSettings, cancellationToken).ConfigureAwait(false);
                         return new ObjectResponseResult<T>(typedBody, string.Empty);
                     }
                 }
-                catch (Newtonsoft.Json.JsonException exception)
+                catch (System.Text.Json.JsonException exception)
                 {
                     var message = "Could not deserialize the response body stream as " + typeof(T).FullName + ".";
                     throw new ApiException(message, (int)response.StatusCode, string.Empty, headers, exception);
@@ -815,89 +812,89 @@ namespace GHL.NET.V3.PhoneSystem
         /// <summary>
         /// phoneNumber to purchase
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("phoneNumber", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("phoneNumber")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string PhoneNumber { get; set; }
 
         /// <summary>
         /// addressSid twilio address id
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("addressSid", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("addressSid")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string AddressSid { get; set; }
 
         /// <summary>
         /// bundleSid twilio bundle id
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("bundleSid", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("bundleSid")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string BundleSid { get; set; }
 
         /// <summary>
         /// country for which the phone numbers are being requested
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("countryCode", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("countryCode")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string CountryCode { get; set; }
 
         /// <summary>
         /// type of phone number to be purchased
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("numberType", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("numberType")]
         [System.ComponentModel.DataAnnotations.Required]
         public object NumberType { get; set; } = new object();
 
         /// <summary>
         /// stripe payment intent id
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("paymentIntentId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("paymentIntentId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string PaymentIntentId { get; set; }
 
         /// <summary>
         /// stripe account id
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("stripeAccountId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("stripeAccountId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string StripeAccountId { get; set; }
 
         /// <summary>
         /// stripe registered payment method id
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("paymentMethodId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("paymentMethodId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string PaymentMethodId { get; set; }
 
         /// <summary>
         /// locality of the user in which number is being purchased
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locality", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("locality")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Locality { get; set; }
 
         /// <summary>
         /// region of the user in which number is being purchased
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("region", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("region")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Region { get; set; }
 
         /// <summary>
         /// fingerprintId is request id which is unique for every purchase number request
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("fingerprintId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("fingerprintId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string FingerprintId { get; set; }
 
         /// <summary>
         /// Skip location-level KYC verification if agency-level compliance has already been verified
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("skipLocationKYC", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("skipLocationKYC")]
         public bool SkipLocationKYC { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -913,33 +910,33 @@ namespace GHL.NET.V3.PhoneSystem
         /// <summary>
         /// E.164 phone number that was purchased (from the request body)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("number", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("number")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Number { get; set; }
 
         /// <summary>
         /// Location that owns the Twilio / numbers account
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string LocationId { get; set; }
 
         /// <summary>
         /// Twilio account document identifier
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Id { get; set; }
 
         /// <summary>
         /// Whether the account is managed under LC. Renamed from under_ghl_account in the legacy document.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("underLcAccount", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("underLcAccount")]
         public bool UnderLcAccount { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -955,34 +952,34 @@ namespace GHL.NET.V3.PhoneSystem
         /// <summary>
         /// Outcome indicator from the shared success helper.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("status", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("status")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<PurchaseNumberForLocationV3Http201ResponseDtoStatus>))]
         public PurchaseNumberForLocationV3Http201ResponseDtoStatus Status { get; set; }
 
         /// <summary>
         /// V3 purchase payload: purchased number, location, Twilio account id, and underLcAccount.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("data", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("data")]
         [System.ComponentModel.DataAnnotations.Required]
         public PurchaseNumberForLocationV3ResponseDto Data { get; set; } = new PurchaseNumberForLocationV3ResponseDto();
 
         /// <summary>
         /// Human-readable success message.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// HTTP status echoed in the response body.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("statusCode", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("statusCode")]
         public double StatusCode { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -998,30 +995,30 @@ namespace GHL.NET.V3.PhoneSystem
         /// <summary>
         /// Whether the number supports voice calls
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("voice", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("voice")]
         public bool Voice { get; set; }
 
         /// <summary>
         /// Whether the number supports SMS
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("sms", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("sms")]
         public bool Sms { get; set; }
 
         /// <summary>
         /// Whether the number supports MMS
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("mms", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("mms")]
         public bool Mms { get; set; }
 
         /// <summary>
         /// Whether the number supports fax
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("fax", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("fax")]
         public bool Fax { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -1037,115 +1034,115 @@ namespace GHL.NET.V3.PhoneSystem
         /// <summary>
         /// Phone number in E.164 format
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("phoneNumber", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("phoneNumber")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string PhoneNumber { get; set; }
 
         /// <summary>
         /// Human-friendly label for the number
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("friendlyName", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("friendlyName")]
         public string FriendlyName { get; set; }
 
         /// <summary>
         /// Provider number identifier
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("sid", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("sid")]
         public string Sid { get; set; }
 
         /// <summary>
         /// ISO country code for the number
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("countryCode", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("countryCode")]
         public string CountryCode { get; set; }
 
         /// <summary>
         /// Phone number capabilities
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("capabilities", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("capabilities")]
         public NumberCapabilitiesDto Capabilities { get; set; }
 
         /// <summary>
         /// Phone number type
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("type", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("type")]
         public string Type { get; set; }
 
         /// <summary>
         /// Whether this is the default outbound number
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("isDefaultNumber", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("isDefaultNumber")]
         public bool IsDefaultNumber { get; set; }
 
         /// <summary>
         /// Linked user ID if the number is assigned
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("linkedUser", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("linkedUser")]
         public string LinkedUser { get; set; }
 
         /// <summary>
         /// Ring-all user IDs linked to the number
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("linkedRingAllUsers", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("linkedRingAllUsers")]
         public System.Collections.Generic.ICollection<string> LinkedRingAllUsers { get; set; }
 
         /// <summary>
         /// Inbound call service metadata
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("inboundCallService", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("inboundCallService")]
         public object InboundCallService { get; set; }
 
         /// <summary>
         /// Forwarding number in E.164 format
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("forwardingNumber", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("forwardingNumber")]
         public string ForwardingNumber { get; set; }
 
         /// <summary>
         /// Whether group conversations are enabled
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("isGroupConversationEnabled", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("isGroupConversationEnabled")]
         public bool IsGroupConversationEnabled { get; set; }
 
         /// <summary>
         /// Address SID used for regulated number purchases
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("addressSid", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("addressSid")]
         public string AddressSid { get; set; }
 
         /// <summary>
         /// Bundle SID used for regulated number purchases
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("bundleSid", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("bundleSid")]
         public string BundleSid { get; set; }
 
         /// <summary>
         /// Date the number was added
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("dateAdded", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("dateAdded")]
         public object DateAdded { get; set; }
 
         /// <summary>
         /// Date the number was last updated
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("dateUpdated", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("dateUpdated")]
         public object DateUpdated { get; set; }
 
         /// <summary>
         /// Legacy created-at field returned by some providers
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("dateCreated", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("dateCreated")]
         public object DateCreated { get; set; }
 
         /// <summary>
         /// Provider origin for the number
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("origin", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("origin")]
         public string Origin { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -1161,32 +1158,32 @@ namespace GHL.NET.V3.PhoneSystem
         /// <summary>
         /// RCS sender ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("number", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("number")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Number { get; set; }
 
         /// <summary>
         /// Entry type
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("numberType", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("numberType")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string NumberType { get; set; }
 
         /// <summary>
         /// Human-friendly label for the sender ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("friendlyName", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("friendlyName")]
         public string FriendlyName { get; set; }
 
         /// <summary>
         /// RCS sender metadata
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("rcsMeta", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("rcsMeta")]
         public object RcsMeta { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -1202,49 +1199,49 @@ namespace GHL.NET.V3.PhoneSystem
         /// <summary>
         /// Active numbers available for the location
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("numbers", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("numbers")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<ListNumberItemResponseDto> Numbers { get; set; } = new System.Collections.ObjectModel.Collection<ListNumberItemResponseDto>();
 
         /// <summary>
         /// Whether the account is managed under LC. Renamed from isUnderGhl.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("isUnderLc", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("isUnderLc")]
         public bool IsUnderLc { get; set; }
 
         /// <summary>
         /// The page size requested
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("pageSize", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("pageSize")]
         public double PageSize { get; set; }
 
         /// <summary>
         /// The zero-based page index requested
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("page", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("page")]
         public double Page { get; set; }
 
         /// <summary>
         /// Twilio account status for the location
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("accountStatus", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("accountStatus")]
         public string AccountStatus { get; set; }
 
         /// <summary>
         /// Optional RCS sender IDs returned with the number list
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("rcsSenderIds", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("rcsSenderIds")]
         public System.Collections.Generic.ICollection<RcsSenderIdResponseDto> RcsSenderIds { get; set; }
 
         /// <summary>
         /// Total number of active numbers when available
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("total", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("total")]
         public double Total { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -1260,34 +1257,34 @@ namespace GHL.NET.V3.PhoneSystem
         /// <summary>
         /// Outcome indicator from the shared success helper.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("status", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("status")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<ListNumbersV3Http200ResponseDtoStatus>))]
         public ListNumbersV3Http200ResponseDtoStatus Status { get; set; }
 
         /// <summary>
         /// V3 list payload: numbers, pagination fields, isUnderLc (renamed from isUnderGhl), etc.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("data", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("data")]
         [System.ComponentModel.DataAnnotations.Required]
         public ListNumbersV3ResponseDto Data { get; set; } = new ListNumbersV3ResponseDto();
 
         /// <summary>
         /// Human-readable success message.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// HTTP status echoed in the response body.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("statusCode", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("statusCode")]
         public double StatusCode { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }

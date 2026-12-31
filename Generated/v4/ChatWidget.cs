@@ -222,8 +222,8 @@ namespace GHL.NET.V4.ChatWidget
         #pragma warning restore 8618
 
         private System.Net.Http.HttpClient _httpClient;
-        private static System.Lazy<Newtonsoft.Json.JsonSerializerSettings> _settings = new System.Lazy<Newtonsoft.Json.JsonSerializerSettings>(CreateSerializerSettings, true);
-        private Newtonsoft.Json.JsonSerializerSettings _instanceSettings;
+        private static System.Lazy<System.Text.Json.JsonSerializerOptions> _settings = new System.Lazy<System.Text.Json.JsonSerializerOptions>(CreateSerializerSettings, true);
+        private System.Text.Json.JsonSerializerOptions _instanceSettings;
 
     #pragma warning disable CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider declaring as nullable.
         public ChatWidgetClient(System.Net.Http.HttpClient httpClient)
@@ -234,9 +234,9 @@ namespace GHL.NET.V4.ChatWidget
             Initialize();
         }
 
-        private static Newtonsoft.Json.JsonSerializerSettings CreateSerializerSettings()
+        private static System.Text.Json.JsonSerializerOptions CreateSerializerSettings()
         {
-            var settings = new Newtonsoft.Json.JsonSerializerSettings();
+            var settings = new System.Text.Json.JsonSerializerOptions();
             UpdateJsonSerializerSettings(settings);
             return settings;
         }
@@ -252,9 +252,9 @@ namespace GHL.NET.V4.ChatWidget
             }
         }
 
-        protected Newtonsoft.Json.JsonSerializerSettings JsonSerializerSettings { get { return _instanceSettings ?? _settings.Value; } }
+        protected System.Text.Json.JsonSerializerOptions JsonSerializerSettings { get { return _instanceSettings ?? _settings.Value; } }
 
-        static partial void UpdateJsonSerializerSettings(Newtonsoft.Json.JsonSerializerSettings settings);
+        static partial void UpdateJsonSerializerSettings(System.Text.Json.JsonSerializerOptions settings);
 
         partial void Initialize();
 
@@ -610,8 +610,8 @@ namespace GHL.NET.V4.ChatWidget
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("PUT");
@@ -769,8 +769,8 @@ namespace GHL.NET.V4.ChatWidget
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("PATCH");
@@ -923,8 +923,8 @@ namespace GHL.NET.V4.ChatWidget
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("POST");
@@ -1076,8 +1076,8 @@ namespace GHL.NET.V4.ChatWidget
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("POST");
@@ -1413,10 +1413,10 @@ namespace GHL.NET.V4.ChatWidget
                 var responseText = await ReadAsStringAsync(response.Content, cancellationToken).ConfigureAwait(false);
                 try
                 {
-                    var typedBody = Newtonsoft.Json.JsonConvert.DeserializeObject<T>(responseText, JsonSerializerSettings);
+                    var typedBody = System.Text.Json.JsonSerializer.Deserialize<T>(responseText, JsonSerializerSettings);
                     return new ObjectResponseResult<T>(typedBody, responseText);
                 }
-                catch (Newtonsoft.Json.JsonException exception)
+                catch (System.Text.Json.JsonException exception)
                 {
                     var message = "Could not deserialize the response body string as " + typeof(T).FullName + ".";
                     throw new ApiException(message, (int)response.StatusCode, responseText, headers, exception);
@@ -1427,15 +1427,12 @@ namespace GHL.NET.V4.ChatWidget
                 try
                 {
                     using (var responseStream = await ReadAsStreamAsync(response.Content, cancellationToken).ConfigureAwait(false))
-                    using (var streamReader = new System.IO.StreamReader(responseStream))
-                    using (var jsonTextReader = new Newtonsoft.Json.JsonTextReader(streamReader))
                     {
-                        var serializer = Newtonsoft.Json.JsonSerializer.Create(JsonSerializerSettings);
-                        var typedBody = serializer.Deserialize<T>(jsonTextReader);
+                        var typedBody = await System.Text.Json.JsonSerializer.DeserializeAsync<T>(responseStream, JsonSerializerSettings, cancellationToken).ConfigureAwait(false);
                         return new ObjectResponseResult<T>(typedBody, string.Empty);
                     }
                 }
-                catch (Newtonsoft.Json.JsonException exception)
+                catch (System.Text.Json.JsonException exception)
                 {
                     var message = "Could not deserialize the response body stream as " + typeof(T).FullName + ".";
                     throw new ApiException(message, (int)response.StatusCode, string.Empty, headers, exception);
@@ -1505,32 +1502,32 @@ namespace GHL.NET.V4.ChatWidget
         /// <summary>
         /// Acknowledgement icon. Either a preset name (`Check`, `CheckCircle`, `MessageDotsCircle`, `MessageSmileSquare`) or an absolute URL to a custom uploaded image.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("icon", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("icon")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Icon>))]
         public Icon Icon { get; set; }
 
         /// <summary>
         /// Placeholder color
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("placeholderColor", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("placeholderColor")]
         public string PlaceholderColor { get; set; }
 
         /// <summary>
         /// Live-chat acknowledgement icon. Either a preset name (`Check`, `CheckCircle`, `MessageDotsCircle`, `MessageSmileSquare`) or an absolute URL to a custom uploaded image.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("liveChatIcon", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("liveChatIcon")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<LiveChatIcon>))]
         public LiveChatIcon LiveChatIcon { get; set; }
 
         /// <summary>
         /// Placeholder color for live chat
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("liveChatPlaceholderColor", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("liveChatPlaceholderColor")]
         public string LiveChatPlaceholderColor { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -1546,54 +1543,54 @@ namespace GHL.NET.V4.ChatWidget
         /// <summary>
         /// Chat Bubble Color
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("chatBubbleColor", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("chatBubbleColor")]
         public string ChatBubbleColor { get; set; }
 
         /// <summary>
         /// Background Color
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("backgroundColor", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("backgroundColor")]
         public string BackgroundColor { get; set; }
 
         /// <summary>
         /// Header Color
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("headerColor", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("headerColor")]
         public string HeaderColor { get; set; }
 
         /// <summary>
         /// Button Color
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("buttonColor", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("buttonColor")]
         public string ButtonColor { get; set; }
 
         /// <summary>
         /// Avatar Background Color
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("avatarBackgroundColor", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("avatarBackgroundColor")]
         public string AvatarBackgroundColor { get; set; }
 
         /// <summary>
         /// Avatar Border Color
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("avatarBorderColor", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("avatarBorderColor")]
         public string AvatarBorderColor { get; set; }
 
         /// <summary>
         /// Sender Message Color
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("senderMessageColor", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("senderMessageColor")]
         public string SenderMessageColor { get; set; }
 
         /// <summary>
         /// Received Message Color
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("receivedMessageColor", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("receivedMessageColor")]
         public string ReceivedMessageColor { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -1609,36 +1606,36 @@ namespace GHL.NET.V4.ChatWidget
         /// <summary>
         /// Sender Message Text Color
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("senderMessageTextColor", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("senderMessageTextColor")]
         public string SenderMessageTextColor { get; set; }
 
         /// <summary>
         /// Received Message Text Color
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("receivedMessageTextColor", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("receivedMessageTextColor")]
         public string ReceivedMessageTextColor { get; set; }
 
         /// <summary>
         /// Header Message Text Color
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("headerMessageTextColor", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("headerMessageTextColor")]
         public string HeaderMessageTextColor { get; set; }
 
         /// <summary>
         /// Welcome Message Text Color
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("welcomeMessageTextColor", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("welcomeMessageTextColor")]
         public string WelcomeMessageTextColor { get; set; }
 
         /// <summary>
         /// System Message Text Color
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("systemMessageTextColor", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("systemMessageTextColor")]
         public string SystemMessageTextColor { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -1654,18 +1651,18 @@ namespace GHL.NET.V4.ChatWidget
         /// <summary>
         /// Font Family
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("fontFamily", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("fontFamily")]
         public string FontFamily { get; set; }
 
         /// <summary>
         /// Typography Color Options
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("colors", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("colors")]
         public WidgetSettingsTypographyColorDTO Colors { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -1681,31 +1678,31 @@ namespace GHL.NET.V4.ChatWidget
         /// <summary>
         /// Theme preset name. Use "custom" together with a colors/typography object to override.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<WidgetSettingsThemeDTOName>))]
         public WidgetSettingsThemeDTOName Name { get; set; }
 
         /// <summary>
         /// Resolved theme value / preset identifier persisted alongside the preset name.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("value", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("value")]
         public string Value { get; set; }
 
         /// <summary>
         /// Custom Color Options
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("colors", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("colors")]
         public WidgetSettingsThemeCustomColorDTO Colors { get; set; }
 
         /// <summary>
         /// Typography Options
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("typography", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("typography")]
         public WidgetSettingsTypographyDTO Typography { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -1721,18 +1718,18 @@ namespace GHL.NET.V4.ChatWidget
         /// <summary>
         /// Width in pixels. Accepts a number (360), a CSS length ("600px"), or "" for auto.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("width", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("width")]
         public double Width { get; set; }
 
         /// <summary>
         /// Height in pixels. Accepts a number (640), a CSS length ("600px"), or "" for auto.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("height", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("height")]
         public double Height { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -1748,19 +1745,19 @@ namespace GHL.NET.V4.ChatWidget
         /// <summary>
         /// Widget anchor position on the host page (kebab-case).
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("position", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("position")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<WidgetSettingsCustomizationDTOPosition>))]
         public WidgetSettingsCustomizationDTOPosition Position { get; set; }
 
         /// <summary>
         /// Widget dimensions (width/height)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("sizes", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("sizes")]
         public WidgetSettingsCustomizationSizeDTO Sizes { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -1776,24 +1773,24 @@ namespace GHL.NET.V4.ChatWidget
         /// <summary>
         /// Redirect Action
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("redirectAction", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("redirectAction")]
         public bool RedirectAction { get; set; }
 
         /// <summary>
         /// Redirect Website
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("redirectWebsite", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("redirectWebsite")]
         public string RedirectWebsite { get; set; }
 
         /// <summary>
         /// Redirect Text
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("redirectText", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("redirectText")]
         public string RedirectText { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -1809,18 +1806,18 @@ namespace GHL.NET.V4.ChatWidget
         /// <summary>
         /// Day of week
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("daysOfTheWeek", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("daysOfTheWeek")]
         public System.Collections.Generic.ICollection<string> DaysOfTheWeek { get; set; }
 
         /// <summary>
         /// Hours
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("hours", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("hours")]
         public System.Collections.Generic.ICollection<string> Hours { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -1836,30 +1833,30 @@ namespace GHL.NET.V4.ChatWidget
         /// <summary>
         /// Enable Business Hours
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("enableBusinessHours", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("enableBusinessHours")]
         public bool EnableBusinessHours { get; set; }
 
         /// <summary>
         /// Open Hours
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("openHours", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("openHours")]
         public System.Collections.Generic.ICollection<OpenHoursDTO> OpenHours { get; set; }
 
         /// <summary>
         /// Time Zone
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("timezone", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("timezone")]
         public string Timezone { get; set; }
 
         /// <summary>
         /// Welcome message shown when the widget is opened outside business hours
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("outsideOfficeHoursWelcomeMsg", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("outsideOfficeHoursWelcomeMsg")]
         public string OutsideOfficeHoursWelcomeMsg { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -1875,61 +1872,61 @@ namespace GHL.NET.V4.ChatWidget
         /// <summary>
         /// Display label shown next to the field in the form.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("label", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("label")]
         public string Label { get; set; }
 
         /// <summary>
         /// Field identifier. For standard fields use one of: `name`, `phone`, `email`, `message`. For custom fields use the contact custom-field id.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("value", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("value")]
         public string Value { get; set; }
 
         /// <summary>
         /// Data type of the field, used to pick the input control and validation.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("dataType", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("dataType")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<ContactFormOptionsDTODataType>))]
         public ContactFormOptionsDTODataType DataType { get; set; }
 
         /// <summary>
         /// Placeholder text rendered inside the input.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("placeholder", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("placeholder")]
         public string Placeholder { get; set; }
 
         /// <summary>
         /// Dotted field key used to write the value onto the contact (e.g. `contact.email`).
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("fieldKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("fieldKey")]
         public string FieldKey { get; set; }
 
         /// <summary>
         /// Whether the field must be filled in to submit the form.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("required", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("required")]
         public bool Required { get; set; }
 
         /// <summary>
         /// Client-assigned field identifier; the chat-widget UI round-trips this on save.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         public string Id { get; set; }
 
         /// <summary>
         /// Whether the field is shown but disabled in the form editor.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("disabled", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("disabled")]
         public bool Disabled { get; set; }
 
         /// <summary>
         /// Choices for option-type custom fields (SINGLE_OPTIONS, MULTIPLE_OPTIONS, RADIO, CHECKBOX).
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("picklistOptions", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("picklistOptions")]
         public System.Collections.Generic.ICollection<string> PicklistOptions { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -1945,18 +1942,18 @@ namespace GHL.NET.V4.ChatWidget
         /// <summary>
         /// Facebook Page ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("facebookPageId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("facebookPageId")]
         public string FacebookPageId { get; set; }
 
         /// <summary>
         /// Facebook Page Name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("facebookPageName", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("facebookPageName")]
         public string FacebookPageName { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -1972,30 +1969,30 @@ namespace GHL.NET.V4.ChatWidget
         /// <summary>
         /// Facebook Page ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("facebookPageId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("facebookPageId")]
         public string FacebookPageId { get; set; }
 
         /// <summary>
         /// Facebook Page Name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("facebookPageName", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("facebookPageName")]
         public string FacebookPageName { get; set; }
 
         /// <summary>
         /// Instagram Page ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("instagramPageId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("instagramPageId")]
         public string InstagramPageId { get; set; }
 
         /// <summary>
         /// Instagram UserName
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("instagramUsername", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("instagramUsername")]
         public string InstagramUsername { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -2011,19 +2008,19 @@ namespace GHL.NET.V4.ChatWidget
         /// <summary>
         /// Master toggle. Off by default.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("enabled", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("enabled")]
         public bool Enabled { get; set; }
 
         /// <summary>
         /// Action applied to ambiguous leads during a volume anomaly.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("action", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("action")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<SpamProtectionDTOAction>))]
         public SpamProtectionDTOAction Action { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -2039,159 +2036,159 @@ namespace GHL.NET.V4.ChatWidget
         /// <summary>
         /// Branding Title
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("brandingTitle", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("brandingTitle")]
         public string BrandingTitle { get; set; }
 
         /// <summary>
         /// Redirect Object
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("redirect", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("redirect")]
         public RedirectDTO Redirect { get; set; }
 
         /// <summary>
         /// Boolean for showing contact form at start
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("enableContactForm", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("enableContactForm")]
         public bool EnableContactForm { get; set; }
 
         /// <summary>
         /// By default consent check for contact form
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("defaultConsentCheck", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("defaultConsentCheck")]
         public bool DefaultConsentCheck { get; set; }
 
         /// <summary>
         /// Business Office Hours
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("businessOfficeHours", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("businessOfficeHours")]
         public BusinessOfficeHoursDTO BusinessOfficeHours { get; set; }
 
         /// <summary>
         /// Ordered list of fields shown on the chat-widget contact form. Standard fields are identified by `value` = `name | phone | email | message`; custom fields use the contact custom-field id.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("contactFormOptions", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("contactFormOptions")]
         public System.Collections.Generic.ICollection<ContactFormOptionsDTO> ContactFormOptions { get; set; }
 
         /// <summary>
         /// All In One Chat Type
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("allInOneChatTypes", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("allInOneChatTypes")]
         public System.Collections.Generic.ICollection<string> AllInOneChatTypes { get; set; }
 
         /// <summary>
         /// All In One Initial Msg
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("allInOneInitialMsg", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("allInOneInitialMsg")]
         public string AllInOneInitialMsg { get; set; }
 
         /// <summary>
         /// Contact Form Intro Message
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("contactFormIntroMessage", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("contactFormIntroMessage")]
         public string ContactFormIntroMessage { get; set; }
 
         /// <summary>
         /// Contact Form System Message
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("contactFormSystemMessage", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("contactFormSystemMessage")]
         public string ContactFormSystemMessage { get; set; }
 
         /// <summary>
         /// Prefilled Message Text
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("prefilledMessageText", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("prefilledMessageText")]
         public string PrefilledMessageText { get; set; }
 
         /// <summary>
         /// Voice AI Agent
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("voiceAiAgent", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("voiceAiAgent")]
         public object VoiceAiAgent { get; set; }
 
         /// <summary>
         /// Facebook Page
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("fbPage", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("fbPage")]
         public FBPageDTO FbPage { get; set; }
 
         /// <summary>
         /// Instagram Page
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("instagramPage", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("instagramPage")]
         public InstagramPageDTO InstagramPage { get; set; }
 
         /// <summary>
         /// Play Notification Sound
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("playNotificationSound", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("playNotificationSound")]
         public bool PlayNotificationSound { get; set; }
 
         /// <summary>
         /// Allow visitors to record and send voice notes from the chat window
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("allowVoiceNotes", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("allowVoiceNotes")]
         public bool AllowVoiceNotes { get; set; }
 
         /// <summary>
         /// Allow visitors to send attachments (images, PDFs, files) alongside their messages
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("allowAttachments", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("allowAttachments")]
         public bool AllowAttachments { get; set; }
 
         /// <summary>
         /// Voice Ai Send Action Text
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("voiceAiSendActionText", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("voiceAiSendActionText")]
         public string VoiceAiSendActionText { get; set; }
 
         /// <summary>
         /// Voice AI display mode
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("voiceAiDisplayMode", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("voiceAiDisplayMode")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<AdvanceSettingsDTOVoiceAiDisplayMode>))]
         public AdvanceSettingsDTOVoiceAiDisplayMode VoiceAiDisplayMode { get; set; }
 
         /// <summary>
         /// Voice AI Animation ID. Only "1" is supported for now.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("voiceAiAnimation", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("voiceAiAnimation")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<AdvanceSettingsDTOVoiceAiAnimation>))]
         public AdvanceSettingsDTOVoiceAiAnimation VoiceAiAnimation { get; set; }
 
         /// <summary>
         /// Voice AI animation visualiser color
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("voiceAiAnimationColor", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("voiceAiAnimationColor")]
         public string VoiceAiAnimationColor { get; set; }
 
         /// <summary>
         /// Voice AI animation size for the embedded visualiser orb
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("voiceAiAnimationSize", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("voiceAiAnimationSize")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<AdvanceSettingsDTOVoiceAiAnimationSize>))]
         public AdvanceSettingsDTOVoiceAiAnimationSize VoiceAiAnimationSize { get; set; }
 
         /// <summary>
         /// Add Supporting Text
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("addSupportingText", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("addSupportingText")]
         public bool AddSupportingText { get; set; }
 
         /// <summary>
         /// Supporting Text
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("supportingText", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("supportingText")]
         public string SupportingText { get; set; }
 
         /// <summary>
         /// Per-widget spam protection settings. The volume anomaly detection itself and the hard-reject path (anomaly + suspicious request) run unconditionally as platform-level abuse defense — these settings only control the "ambiguous lead" path: when a location is in anomaly but the request itself looks human, what happens to the captured contact.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("spamProtection", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("spamProtection")]
         public SpamProtectionDTO SpamProtection { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -2207,318 +2204,318 @@ namespace GHL.NET.V4.ChatWidget
         /// <summary>
         /// Acknowledgement Details
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("acknowledgementDetails", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("acknowledgementDetails")]
         public AcknowledgementDetailsDTO AcknowledgementDetails { get; set; }
 
         /// <summary>
         /// Name of the agency
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("agencyName", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("agencyName")]
         public string AgencyName { get; set; }
 
         /// <summary>
         /// Website URL of the agency
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("agencyWebsite", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("agencyWebsite")]
         public string AgencyWebsite { get; set; }
 
         /// <summary>
         /// Allow avatar image
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("allowAvatarImage", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("allowAvatarImage")]
         public bool AllowAvatarImage { get; set; }
 
         /// <summary>
         /// Boolean indicating whether to automatically detect country code
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("autoCountryCode", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("autoCountryCode")]
         public bool AutoCountryCode { get; set; }
 
         /// <summary>
         /// Country code
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("countryCode", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("countryCode")]
         public string CountryCode { get; set; }
 
         /// <summary>
         /// Chat Type. The public API supports only liveChat and emailChat; any other value is rejected with a 422.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("chatType", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("chatType")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<WidgetSettingsDTOChatType>))]
         public WidgetSettingsDTOChatType ChatType { get; set; }
 
         /// <summary>
         /// Chat bubble style — "avatar" shows the agent avatar, "normal" shows a plain bubble.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("promptType", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("promptType")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<WidgetSettingsDTOPromptType>))]
         public WidgetSettingsDTOPromptType PromptType { get; set; }
 
         /// <summary>
         /// Icon shown on the closed chat bubble. Either a preset name (`messageChatCircle`, `messageChatSquare`, `messageSquare`, `messageDotsCircle`, `messageWhatsApp`, `phoneCall01`, `phone`, `phoneOutgoing02`, `fbMessenger`, `instagram`) or an absolute URL to a custom uploaded image.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("chatIcon", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("chatIcon")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<ChatIcon>))]
         public ChatIcon ChatIcon { get; set; }
 
         /// <summary>
         /// Boolean indicating whether to enable a revisit message
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("enableRevisitMessage", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("enableRevisitMessage")]
         public bool EnableRevisitMessage { get; set; }
 
         /// <summary>
         /// Heading text
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("heading", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("heading")]
         public string Heading { get; set; }
 
         /// <summary>
         /// Boolean indicating whether the compliance notice &amp; consent group is enabled
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("complianceEnabled", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("complianceEnabled")]
         public bool ComplianceEnabled { get; set; }
 
         /// <summary>
         /// Boolean indicating whether to show the display-only legal notice
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("showLegalNotice", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("showLegalNotice")]
         public bool ShowLegalNotice { get; set; }
 
         /// <summary>
         /// Display-only legal notice text shown under the contact form
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("legalNoticeText", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("legalNoticeText")]
         public string LegalNoticeText { get; set; }
 
         /// <summary>
         /// Boolean indicating whether the visitor must tick the consent checkbox before submitting
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("consentRequired", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("consentRequired")]
         public bool ConsentRequired { get; set; }
 
         /// <summary>
         /// Legal message
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("legalMsg", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("legalMsg")]
         public string LegalMsg { get; set; }
 
         /// <summary>
         /// Message acknowledging a live chat
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("liveChatAckMsg", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("liveChatAckMsg")]
         public string LiveChatAckMsg { get; set; }
 
         /// <summary>
         /// Message indicating the end of a live chat
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("liveChatEndedMsg", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("liveChatEndedMsg")]
         public string LiveChatEndedMsg { get; set; }
 
         /// <summary>
         /// Message asking for feedback after a live chat
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("liveChatFeedbackMsg", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("liveChatFeedbackMsg")]
         public string LiveChatFeedbackMsg { get; set; }
 
         /// <summary>
         /// Note regarding live chat feedback
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("liveChatFeedbackNote", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("liveChatFeedbackNote")]
         public string LiveChatFeedbackNote { get; set; }
 
         /// <summary>
         /// Introduction message for a live chat
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("liveChatIntroMsg", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("liveChatIntroMsg")]
         public string LiveChatIntroMsg { get; set; }
 
         /// <summary>
         /// Message for inactive users during a live chat
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("liveChatUserInactiveMsg", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("liveChatUserInactiveMsg")]
         public string LiveChatUserInactiveMsg { get; set; }
 
         /// <summary>
         /// Time for considering a user inactive during a live chat
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("liveChatUserInactiveTime", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("liveChatUserInactiveTime")]
         public string LiveChatUserInactiveTime { get; set; }
 
         /// <summary>
         /// Message for inactive visitors during a live chat
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("liveChatVisitorInactiveMsg", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("liveChatVisitorInactiveMsg")]
         public string LiveChatVisitorInactiveMsg { get; set; }
 
         /// <summary>
         /// Time for considering a visitor inactive during a live chat
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("liveChatVisitorInactiveTime", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("liveChatVisitorInactiveTime")]
         public string LiveChatVisitorInactiveTime { get; set; }
 
         /// <summary>
         /// Locale setting. Use "location" to inherit from the location's locale, or "auto" to detect from the visitor's browser. Otherwise pick a BCP 47 tag in hyphen-lowercase form.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locale", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("locale")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<WidgetSettingsDTOLocale>))]
         public WidgetSettingsDTOLocale Locale { get; set; }
 
         /// <summary>
         /// Avatar for prompts
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("promptAvatar", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("promptAvatar")]
         public string PromptAvatar { get; set; }
 
         /// <summary>
         /// Prompt Avatar Alt Text
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("promptAvatarAltText", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("promptAvatarAltText")]
         public string PromptAvatarAltText { get; set; }
 
         /// <summary>
         /// Avatar Image Optimization
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("isPromptAvatarImageOptimize", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("isPromptAvatarImageOptimize")]
         public bool IsPromptAvatarImageOptimize { get; set; }
 
         /// <summary>
         /// Prompt message
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("promptMsg", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("promptMsg")]
         public string PromptMsg { get; set; }
 
         /// <summary>
         /// Message for revisiting prompts
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("revisitPromptMsg", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("revisitPromptMsg")]
         public string RevisitPromptMsg { get; set; }
 
         /// <summary>
         /// Text for send action
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("sendActionText", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("sendActionText")]
         public string SendActionText { get; set; }
 
         /// <summary>
         /// Boolean indicating whether to show agency branding
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("showAgencyBranding", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("showAgencyBranding")]
         public bool ShowAgencyBranding { get; set; }
 
         /// <summary>
         /// Boolean indicating whether to show a consent checkbox
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("showConsentCheckbox", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("showConsentCheckbox")]
         public bool ShowConsentCheckbox { get; set; }
 
         /// <summary>
         /// Boolean indicating whether to show a welcome message for live chat
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("showLiveChatWelcomeMsg", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("showLiveChatWelcomeMsg")]
         public bool ShowLiveChatWelcomeMsg { get; set; }
 
         /// <summary>
         /// Boolean indicating whether to show prompts
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("showPrompt", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("showPrompt")]
         public bool ShowPrompt { get; set; }
 
         /// <summary>
         /// Subheading text
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("subHeading", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("subHeading")]
         public string SubHeading { get; set; }
 
         /// <summary>
         /// Success message
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("successMsg", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("successMsg")]
         public string SuccessMsg { get; set; }
 
         /// <summary>
         /// Contact information for support
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("supportContact", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("supportContact")]
         public string SupportContact { get; set; }
 
         /// <summary>
         /// Thank you message
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("thankYouMsg", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("thankYouMsg")]
         public string ThankYouMsg { get; set; }
 
         /// <summary>
         /// Theme
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("theme", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("theme")]
         public WidgetSettingsThemeDTO Theme { get; set; }
 
         /// <summary>
         /// WhatsApp number
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("waNumber", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("waNumber")]
         public string WaNumber { get; set; }
 
         /// <summary>
         /// Primary color for the widget
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("widgetPrimaryColor", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("widgetPrimaryColor")]
         public string WidgetPrimaryColor { get; set; }
 
         /// <summary>
         /// Representative Assigned Message
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("representativeAssignedMessage", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("representativeAssignedMessage")]
         public string RepresentativeAssignedMessage { get; set; }
 
         /// <summary>
         /// Customizations
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("dimensions", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("dimensions")]
         public WidgetSettingsCustomizationDTO Dimensions { get; set; }
 
         /// <summary>
         /// Prefilled Message Text
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("prefilledMessageText", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("prefilledMessageText")]
         public string PrefilledMessageText { get; set; }
 
         /// <summary>
         /// Advance Settings
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("advanceSettings", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("advanceSettings")]
         public AdvanceSettingsDTO AdvanceSettings { get; set; }
 
         /// <summary>
         /// Location Country Code
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationCountryCode", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationCountryCode")]
         public string LocationCountryCode { get; set; }
 
         /// <summary>
         /// Widget Id
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("widgetId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("widgetId")]
         public string WidgetId { get; set; }
 
         /// <summary>
         /// Widget Placement. "sticky" keeps the widget pinned to a page corner; "embedded" renders inline within the host page.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("widgetPlacement", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("widgetPlacement")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<WidgetSettingsDTOWidgetPlacement>))]
         public WidgetSettingsDTOWidgetPlacement WidgetPlacement { get; set; }
 
         /// <summary>
         /// Load strategy for the embed script: "immediate" loads on page load (default), "interaction" defers until user interacts.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("loadStrategy", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("loadStrategy")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<WidgetSettingsDTOLoadStrategy>))]
         public WidgetSettingsDTOLoadStrategy LoadStrategy { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -2534,52 +2531,52 @@ namespace GHL.NET.V4.ChatWidget
         /// <summary>
         /// Version
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("version", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("version")]
         public double Version { get; set; }
 
         /// <summary>
         /// Chat Type. The public API supports only liveChat and emailChat; any other value is rejected with a 422.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("chatType", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("chatType")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<CreateWidgetDTOChatType>))]
         public CreateWidgetDTOChatType ChatType { get; set; }
 
         /// <summary>
         /// Name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Name { get; set; }
 
         /// <summary>
         /// Location ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string LocationId { get; set; }
 
         /// <summary>
         /// Deleted
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("deleted", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("deleted")]
         public bool Deleted { get; set; }
 
         /// <summary>
         /// Default
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("default", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("default")]
         public bool Default { get; set; }
 
         /// <summary>
         /// Settings
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("settings", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("settings")]
         public WidgetSettingsDTO Settings { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -2595,92 +2592,92 @@ namespace GHL.NET.V4.ChatWidget
         /// <summary>
         /// Chat widget ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("_id", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("_id")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string _id { get; set; }
 
         /// <summary>
         /// Schema version of the widget
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("version", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("version")]
         public double Version { get; set; }
 
         /// <summary>
         /// Chat Type. Reads are not restricted to the public-API write allow-list, so any stored chat type can be returned here.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("chatType", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("chatType")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<ChatWidgetDTOChatType>))]
         public ChatWidgetDTOChatType ChatType { get; set; }
 
         /// <summary>
         /// Widget name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Name { get; set; }
 
         /// <summary>
         /// The location ID that owns this widget
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string LocationId { get; set; }
 
         /// <summary>
         /// Whether the widget is soft-deleted
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("deleted", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("deleted")]
         public bool Deleted { get; set; }
 
         /// <summary>
         /// Whether this is the default widget for the location
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("default", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("default")]
         public bool Default { get; set; }
 
         /// <summary>
         /// Widget settings
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("settings", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("settings")]
         public WidgetSettingsDTO Settings { get; set; }
 
         /// <summary>
         /// How the widget was created
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("creationSource", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("creationSource")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<ChatWidgetDTOCreationSource>))]
         public ChatWidgetDTOCreationSource CreationSource { get; set; }
 
         /// <summary>
         /// ID of the user who last updated the widget
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("updatedBy", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("updatedBy")]
         public string UpdatedBy { get; set; }
 
         /// <summary>
         /// ID of the widget this one was cloned or imported from
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("originId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("originId")]
         public string OriginId { get; set; }
 
         /// <summary>
         /// Creation timestamp (ISO 8601)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("createdAt", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("createdAt")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string CreatedAt { get; set; }
 
         /// <summary>
         /// Last update timestamp (ISO 8601)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("updatedAt", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("updatedAt")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string UpdatedAt { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -2696,18 +2693,18 @@ namespace GHL.NET.V4.ChatWidget
         /// <summary>
         /// HTTP status code for invalid location access
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("statusCode", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("statusCode")]
         public double StatusCode { get; set; }
 
         /// <summary>
         /// Error message describing the location access failure
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         public string Message { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -2723,61 +2720,61 @@ namespace GHL.NET.V4.ChatWidget
         /// <summary>
         /// Chat widget ID
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("_id", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("_id")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string _id { get; set; }
 
         /// <summary>
         /// Widget name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Name { get; set; }
 
         /// <summary>
         /// Chat Type. Reads are not restricted to the public-API write allow-list, so any stored chat type can be returned here.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("chatType", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("chatType")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<ChatWidgetListItemDTOChatType>))]
         public ChatWidgetListItemDTOChatType ChatType { get; set; }
 
         /// <summary>
         /// Whether this is the default widget for the location
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("default", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("default")]
         public bool Default { get; set; }
 
         /// <summary>
         /// How the widget was created
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("creationSource", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("creationSource")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<ChatWidgetListItemDTOCreationSource>))]
         public ChatWidgetListItemDTOCreationSource CreationSource { get; set; }
 
         /// <summary>
         /// Projected subset of settings returned for list rows
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("settings", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("settings")]
         public object Settings { get; set; }
 
         /// <summary>
         /// Creation timestamp (ISO 8601)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("createdAt", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("createdAt")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string CreatedAt { get; set; }
 
         /// <summary>
         /// Last update timestamp (ISO 8601)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("updatedAt", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("updatedAt")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string UpdatedAt { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -2793,19 +2790,19 @@ namespace GHL.NET.V4.ChatWidget
         /// <summary>
         /// Matching chat widgets for this page
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("chatWidgets", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("chatWidgets")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<ChatWidgetListItemDTO> ChatWidgets { get; set; } = new System.Collections.ObjectModel.Collection<ChatWidgetListItemDTO>();
 
         /// <summary>
         /// Total widgets matching the filters, ignoring limit and offset
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("totalCount", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("totalCount")]
         public double TotalCount { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -2821,24 +2818,24 @@ namespace GHL.NET.V4.ChatWidget
         /// <summary>
         /// HTTP status code for not found
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("statusCode", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("statusCode")]
         public double StatusCode { get; set; }
 
         /// <summary>
         /// Error message describing the not found failure
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         public string Message { get; set; }
 
         /// <summary>
         /// Error type identifier
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         public string Error { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -2854,37 +2851,37 @@ namespace GHL.NET.V4.ChatWidget
         /// <summary>
         /// Version
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("version", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("version")]
         public double Version { get; set; }
 
         /// <summary>
         /// Chat Type. The public API supports only liveChat and emailChat; any other value is rejected with a 422.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("chatType", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("chatType")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<UpdateWidgetDTOChatType>))]
         public UpdateWidgetDTOChatType ChatType { get; set; }
 
         /// <summary>
         /// Name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         public string Name { get; set; }
 
         /// <summary>
         /// Default
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("default", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("default")]
         public bool Default { get; set; }
 
         /// <summary>
         /// Settings
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("settings", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("settings")]
         public WidgetSettingsDTO Settings { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -2900,26 +2897,26 @@ namespace GHL.NET.V4.ChatWidget
         /// <summary>
         /// locationId
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string LocationId { get; set; }
 
         /// <summary>
         /// ID of the widget to clone. Cloning is rejected with a 422 when the source widget’s stored chatType is outside liveChat and emailChat — the restriction is evaluated against the persisted widget, not against this request body.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("chatWidgetId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("chatWidgetId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string ChatWidgetId { get; set; }
 
         /// <summary>
         /// Name for the cloned widget
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         public string Name { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -2932,15 +2929,15 @@ namespace GHL.NET.V4.ChatWidget
     public partial class BadRequestDTO
     {
 
-        [Newtonsoft.Json.JsonProperty("statusCode", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("statusCode")]
         public double StatusCode { get; set; }
 
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         public string Message { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -2953,18 +2950,18 @@ namespace GHL.NET.V4.ChatWidget
     public partial class UnauthorizedDTO
     {
 
-        [Newtonsoft.Json.JsonProperty("statusCode", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("statusCode")]
         public double StatusCode { get; set; }
 
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         public string Message { get; set; }
 
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         public string Error { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -2977,18 +2974,18 @@ namespace GHL.NET.V4.ChatWidget
     public partial class UnprocessableDTO
     {
 
-        [Newtonsoft.Json.JsonProperty("statusCode", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("statusCode")]
         public double StatusCode { get; set; }
 
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         public System.Collections.Generic.ICollection<string> Message { get; set; }
 
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         public string Error { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }

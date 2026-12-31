@@ -208,8 +208,8 @@ namespace GHL.NET.V4.CustomFields
         #pragma warning restore 8618
 
         private System.Net.Http.HttpClient _httpClient;
-        private static System.Lazy<Newtonsoft.Json.JsonSerializerSettings> _settings = new System.Lazy<Newtonsoft.Json.JsonSerializerSettings>(CreateSerializerSettings, true);
-        private Newtonsoft.Json.JsonSerializerSettings _instanceSettings;
+        private static System.Lazy<System.Text.Json.JsonSerializerOptions> _settings = new System.Lazy<System.Text.Json.JsonSerializerOptions>(CreateSerializerSettings, true);
+        private System.Text.Json.JsonSerializerOptions _instanceSettings;
 
     #pragma warning disable CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider declaring as nullable.
         public CustomFieldsClient(System.Net.Http.HttpClient httpClient)
@@ -220,9 +220,9 @@ namespace GHL.NET.V4.CustomFields
             Initialize();
         }
 
-        private static Newtonsoft.Json.JsonSerializerSettings CreateSerializerSettings()
+        private static System.Text.Json.JsonSerializerOptions CreateSerializerSettings()
         {
-            var settings = new Newtonsoft.Json.JsonSerializerSettings();
+            var settings = new System.Text.Json.JsonSerializerOptions();
             UpdateJsonSerializerSettings(settings);
             return settings;
         }
@@ -238,9 +238,9 @@ namespace GHL.NET.V4.CustomFields
             }
         }
 
-        protected Newtonsoft.Json.JsonSerializerSettings JsonSerializerSettings { get { return _instanceSettings ?? _settings.Value; } }
+        protected System.Text.Json.JsonSerializerOptions JsonSerializerSettings { get { return _instanceSettings ?? _settings.Value; } }
 
-        static partial void UpdateJsonSerializerSettings(Newtonsoft.Json.JsonSerializerSettings settings);
+        static partial void UpdateJsonSerializerSettings(System.Text.Json.JsonSerializerOptions settings);
 
         partial void Initialize();
 
@@ -523,8 +523,8 @@ namespace GHL.NET.V4.CustomFields
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("POST");
@@ -885,8 +885,8 @@ namespace GHL.NET.V4.CustomFields
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("PATCH");
@@ -1259,10 +1259,10 @@ namespace GHL.NET.V4.CustomFields
                 var responseText = await ReadAsStringAsync(response.Content, cancellationToken).ConfigureAwait(false);
                 try
                 {
-                    var typedBody = Newtonsoft.Json.JsonConvert.DeserializeObject<T>(responseText, JsonSerializerSettings);
+                    var typedBody = System.Text.Json.JsonSerializer.Deserialize<T>(responseText, JsonSerializerSettings);
                     return new ObjectResponseResult<T>(typedBody, responseText);
                 }
-                catch (Newtonsoft.Json.JsonException exception)
+                catch (System.Text.Json.JsonException exception)
                 {
                     var message = "Could not deserialize the response body string as " + typeof(T).FullName + ".";
                     throw new ApiException(message, (int)response.StatusCode, responseText, headers, exception);
@@ -1273,15 +1273,12 @@ namespace GHL.NET.V4.CustomFields
                 try
                 {
                     using (var responseStream = await ReadAsStreamAsync(response.Content, cancellationToken).ConfigureAwait(false))
-                    using (var streamReader = new System.IO.StreamReader(responseStream))
-                    using (var jsonTextReader = new Newtonsoft.Json.JsonTextReader(streamReader))
                     {
-                        var serializer = Newtonsoft.Json.JsonSerializer.Create(JsonSerializerSettings);
-                        var typedBody = serializer.Deserialize<T>(jsonTextReader);
+                        var typedBody = await System.Text.Json.JsonSerializer.DeserializeAsync<T>(responseStream, JsonSerializerSettings, cancellationToken).ConfigureAwait(false);
                         return new ObjectResponseResult<T>(typedBody, string.Empty);
                     }
                 }
-                catch (Newtonsoft.Json.JsonException exception)
+                catch (System.Text.Json.JsonException exception)
                 {
                     var message = "Could not deserialize the response body stream as " + typeof(T).FullName + ".";
                     throw new ApiException(message, (int)response.StatusCode, string.Empty, headers, exception);
@@ -1355,25 +1352,25 @@ namespace GHL.NET.V4.CustomFields
         /// <br/>- `allow_only`: only allowedDomains.
         /// <br/>- `block`: anything except blockedDomains.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("mode", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("mode")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<UrlValidationDtoMode>))]
         public UrlValidationDtoMode Mode { get; set; }
 
         /// <summary>
         /// Required when mode is allow_only. Domains accepted, e.g. example.com.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("allowedDomains", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("allowedDomains")]
         public System.Collections.Generic.ICollection<string> AllowedDomains { get; set; }
 
         /// <summary>
         /// Required when mode is block. Domains rejected, e.g. spam-domain.com.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("blockedDomains", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("blockedDomains")]
         public System.Collections.Generic.ICollection<string> BlockedDomains { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -1396,43 +1393,43 @@ namespace GHL.NET.V4.CustomFields
         /// <br/>
         /// <br/>TIME fields support any and range only.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("mode", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("mode")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<DateTimeValidationDtoMode>))]
         public DateTimeValidationDtoMode Mode { get; set; }
 
         /// <summary>
         /// For future_only: minimum days from today before a date is selectable
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("bufferDays", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("bufferDays")]
         public double BufferDays { get; set; }
 
         /// <summary>
         /// For future_only: rolling window in days from today (e.g. 30 = next 30 days). Mutually exclusive with bufferDays.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("rollingDays", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("rollingDays")]
         public double RollingDays { get; set; }
 
         /// <summary>
         /// Required when mode is range. Date (YYYY-MM-DD) for DATE and DATE_TIME fields, time (24-hour HH:MM) for TIME fields.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("rangeMin", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("rangeMin")]
         public string RangeMin { get; set; }
 
         /// <summary>
         /// Required when mode is range. Date (YYYY-MM-DD) for DATE and DATE_TIME fields, time (24-hour HH:MM) for TIME fields.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("rangeMax", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("rangeMax")]
         public string RangeMax { get; set; }
 
         /// <summary>
         /// Days of week 0=Sunday..6=Saturday. Use with future_only, past_only or range. Not supported on TIME.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("daysAllowed", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("daysAllowed")]
         public System.Collections.Generic.ICollection<double> DaysAllowed { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -1448,12 +1445,12 @@ namespace GHL.NET.V4.CustomFields
         /// <summary>
         /// Required. Single or multi-select; cannot change after create.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("multiSelect", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("multiSelect")]
         public bool MultiSelect { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -1469,33 +1466,33 @@ namespace GHL.NET.V4.CustomFields
         /// <summary>
         /// A machine-readable code identifying the error category.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<AipErrorBodyDtoCode>))]
         public AipErrorBodyDtoCode Code { get; set; }
 
         /// <summary>
         /// A human-readable message providing more details about the error.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Additional structured context about the error.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("details", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("details")]
         public object Details { get; set; }
 
         /// <summary>
         /// Actionable guidance to help resolve the error.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("resolution", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("resolution")]
         public string Resolution { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -1511,19 +1508,19 @@ namespace GHL.NET.V4.CustomFields
         /// <summary>
         /// Error response envelope.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required]
         public AipErrorBodyDto Error { get; set; } = new AipErrorBodyDto();
 
         /// <summary>
         /// Id of this request, for support.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("traceId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("traceId")]
         public string TraceId { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -1559,7 +1556,7 @@ namespace GHL.NET.V4.CustomFields
         /// <br/>
         /// <br/>&lt;/details&gt;
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("key", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("key")]
         public string Key { get; set; }
 
         /// <summary>
@@ -1569,44 +1566,44 @@ namespace GHL.NET.V4.CustomFields
         /// <br/>- **Contact and opportunity:** unique within the field, ignoring case.
         /// <br/>- **Other objects:** labels may repeat; keys may not.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("label", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("label")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Label { get; set; }
 
         /// <summary>
         /// TEXTBOX_LIST only: the text the box starts with.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("prefill", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("prefill")]
         public string Prefill { get; set; }
 
         /// <summary>
         /// Option hyperlink (RADIO). For image options the image is read from `src`; the response repeats `src` in `url`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("url", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("url")]
         public string Url { get; set; }
 
         /// <summary>
         /// Public image URL (RADIO or CHECKBOX with optionDisplayType TEXT_WITH_IMAGE or TEXT_WITH_ICON).
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("src", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("src")]
         public string Src { get; set; }
 
         /// <summary>
         /// Public URL of a smaller image for thumbnails (RADIO or CHECKBOX).
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("thumbnailUrl", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("thumbnailUrl")]
         public string ThumbnailUrl { get; set; }
 
         /// <summary>
         /// File name of the uploaded image (RADIO or CHECKBOX).
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("fileName", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("fileName")]
         public string FileName { get; set; }
 
         /// <summary>
         /// Alt text of the image (RADIO or CHECKBOX).
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("description", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("description")]
         public string Description { get; set; }
 
         /// <summary>
@@ -1631,12 +1628,12 @@ namespace GHL.NET.V4.CustomFields
         /// <br/>
         /// <br/>&lt;/details&gt;
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("deleted", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("deleted")]
         public bool Deleted { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -1659,49 +1656,49 @@ namespace GHL.NET.V4.CustomFields
         /// <br/>
         /// <br/>TIME fields support any and range only.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("mode", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("mode")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<DateTimeValidationResponseMode>))]
         public DateTimeValidationResponseMode Mode { get; set; }
 
         /// <summary>
         /// For future_only: minimum days from today before a date is selectable
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("bufferDays", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("bufferDays")]
         public double BufferDays { get; set; }
 
         /// <summary>
         /// For future_only: rolling window in days from today (e.g. 30 = next 30 days). Mutually exclusive with bufferDays.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("rollingDays", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("rollingDays")]
         public double RollingDays { get; set; }
 
         /// <summary>
         /// Required when mode is range. Date (YYYY-MM-DD) for DATE and DATE_TIME fields, time (24-hour HH:MM) for TIME fields.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("rangeMin", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("rangeMin")]
         public string RangeMin { get; set; }
 
         /// <summary>
         /// Required when mode is range. Date (YYYY-MM-DD) for DATE and DATE_TIME fields, time (24-hour HH:MM) for TIME fields.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("rangeMax", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("rangeMax")]
         public string RangeMax { get; set; }
 
         /// <summary>
         /// Days of week 0=Sunday..6=Saturday. Use with future_only, past_only or range. Not supported on TIME.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("daysAllowed", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("daysAllowed")]
         public System.Collections.Generic.ICollection<double> DaysAllowed { get; set; }
 
         /// <summary>
         /// Time zone the rule is checked in: the sub-account's, set by the server. Read-only.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("timezone", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("timezone")]
         public string Timezone { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -1717,110 +1714,110 @@ namespace GHL.NET.V4.CustomFields
         /// <summary>
         /// Id of the sub-account the field or folder belongs to.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string LocationId { get; set; }
 
         /// <summary>
         /// Name of the field or folder.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         public string Name { get; set; }
 
         /// <summary>
         /// Description of the field
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("description", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("description")]
         public string Description { get; set; }
 
         /// <summary>
         /// Placeholder text for the field
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("placeholder", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("placeholder")]
         public string Placeholder { get; set; }
 
         /// <summary>
         /// Order of the record within its folder; the list sorts by it by default.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("position", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("position")]
         public double Position { get; set; }
 
         /// <summary>
         /// Text a form pre-fills in this field, when set. Set in the HighLevel app; this API does not set it.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("prefill", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("prefill")]
         public string Prefill { get; set; }
 
         /// <summary>
         /// Whether the field should be shown in forms
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("showInForms", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("showInForms")]
         public bool ShowInForms { get; set; }
 
         /// <summary>
         /// Id of the custom field or folder.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Id { get; set; }
 
         /// <summary>
         /// The object the field belongs to: `contact`, `opportunity`, `business` (companies), `task`, or a custom object, whose key starts with `custom_objects.`, for example `custom_objects.pet`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("objectKey", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("objectKey")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string ObjectKey { get; set; }
 
         /// <summary>
         /// Maximum file limit for uploads
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("maxFileLimit", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("maxFileLimit")]
         public double MaxFileLimit { get; set; }
 
         /// <summary>
         /// FILE_UPLOAD only, read-only: `true` when `maxFileLimit` is above 1. Set from `maxFileLimit` on create and update.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("isMultiFileAllowed", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("isMultiFileAllowed")]
         public bool IsMultiFileAllowed { get; set; }
 
         /// <summary>
         /// URL validation (URL fields)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("urlValidation", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("urlValidation")]
         public UrlValidationDto UrlValidation { get; set; }
 
         /// <summary>
         /// User field config (USER fields)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("userFieldConfig", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("userFieldConfig")]
         public UserFieldConfigDto UserFieldConfig { get; set; }
 
         /// <summary>
         /// Option rendering mode for RADIO / CHECKBOX. One of TEXT_ONLY, TEXT_WITH_ICON, TEXT_WITH_IMAGE.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("optionDisplayType", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("optionDisplayType")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<CustomFieldListItemOptionDisplayType>))]
         public CustomFieldListItemOptionDisplayType OptionDisplayType { get; set; }
 
         /// <summary>
         /// Used by task fields: the project-management places the field is limited to, each a `scopeType` (`workspace`, `space`, `folder` or `list`) and its `scopeId`. `[]` when none.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("scopes", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("scopes")]
         public System.Collections.Generic.ICollection<Scopes> Scopes { get; set; }
 
         /// <summary>
         /// When the field or folder was created (ISO 8601).
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("dateAdded", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("dateAdded")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public System.DateTimeOffset DateAdded { get; set; }
 
         /// <summary>
         /// Kind of record: `FIELD` or `FOLDER`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("documentType", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("documentType")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<CustomFieldListItemDocumentType>))]
         public CustomFieldListItemDocumentType DocumentType { get; set; }
 
         /// <summary>
@@ -1830,7 +1827,7 @@ namespace GHL.NET.V4.CustomFields
         /// <br/>- On a custom object, `name` is stored as `custom_objects.pet.name` for the `custom_objects.pet` object.
         /// <br/>- Lowercase, with underscores for spaces. Characters other than letters, digits, underscores and dots are dropped. A folder has none.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("fieldKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("fieldKey")]
         public string FieldKey { get; set; }
 
         /// <summary>
@@ -1840,25 +1837,25 @@ namespace GHL.NET.V4.CustomFields
         /// <br/>- Contact also returns `CASCADE_DROPDOWN`.
         /// <br/>- A folder has none.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("dataType", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("dataType")]
         public string DataType { get; set; }
 
         /// <summary>
         /// Id of the folder the field is in. Folders, and some standard fields, have none.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("parentId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("parentId")]
         public string ParentId { get; set; }
 
         /// <summary>
         /// Id of the record this one was copied from (a snapshot or a cloned sub-account), when it was.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("originId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("originId")]
         public string OriginId { get; set; }
 
         /// <summary>
         /// When the record was last changed (ISO 8601). A record never changed may have none.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("dateUpdated", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("dateUpdated")]
         public string DateUpdated { get; set; }
 
         /// <summary>
@@ -1881,13 +1878,13 @@ namespace GHL.NET.V4.CustomFields
         /// <br/>
         /// <br/>&lt;/details&gt;
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("options", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("options")]
         public System.Collections.Generic.ICollection<CustomFieldOption> Options { get; set; }
 
         /// <summary>
         /// Whether the record is one of the object's standard fields or folders (read-only).
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("standard", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("standard")]
         public bool Standard { get; set; }
 
         /// <summary>
@@ -1897,42 +1894,43 @@ namespace GHL.NET.V4.CustomFields
         /// <br/>- `.jpg`, `.doc`, `.xls` and `.xlsx` sent alone are dropped.
         /// <br/>- `.svg` only on contact and opportunity.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("acceptedFormats", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore, ItemConverterType = typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("acceptedFormats")]
+        // TODO(system.text.json): Add ItemConverterType with enum converter when supported
         public System.Collections.Generic.ICollection<AcceptedFormats> AcceptedFormats { get; set; }
 
         /// <summary>
         /// RADIO and CHECKBOX fields: whether a record may hold a value that is not one of the options. That value stays on the record; it does not become an option.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("allowCustomOption", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("allowCustomOption")]
         public bool AllowCustomOption { get; set; }
 
         /// <summary>
         /// Date and time rule (DATE, TIME and DATE_TIME fields).
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("dateTimeValidation", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("dateTimeValidation")]
         public DateTimeValidationResponse DateTimeValidation { get; set; }
 
         /// <summary>
         /// Whether a contact FILE_UPLOAD field stores its files privately. Set only when the field is created; it cannot be changed after.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("isPrivate", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("isPrivate")]
         public bool IsPrivate { get; set; }
 
         /// <summary>
         /// Id of the external object an import created this field from.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("externalObjectId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("externalObjectId")]
         public string ExternalObjectId { get; set; }
 
         /// <summary>
         /// Metadata of the import that created this field.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("externalImportMetaData", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("externalImportMetaData")]
         public object ExternalImportMetaData { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -1948,25 +1946,25 @@ namespace GHL.NET.V4.CustomFields
         /// <summary>
         /// Fields and folders on this page, told apart by `documentType`. Standard fields are included unless `includeStandards=false`; send `documentType=FIELD` for fields only.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("customFields", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("customFields")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<CustomFieldListItem> CustomFields { get; set; } = new System.Collections.ObjectModel.Collection<CustomFieldListItem>();
 
         /// <summary>
         /// Total number of matching records, ignoring skip and limit.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("total", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("total")]
         public double Total { get; set; }
 
         /// <summary>
         /// Id of this request, for support. Every answer with a body carries it; delete answers 204 with no body.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("traceId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("traceId")]
         public string TraceId { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -1982,110 +1980,110 @@ namespace GHL.NET.V4.CustomFields
         /// <summary>
         /// Id of the sub-account the field or folder belongs to.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string LocationId { get; set; }
 
         /// <summary>
         /// Name of the field or folder.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         public string Name { get; set; }
 
         /// <summary>
         /// Description of the field
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("description", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("description")]
         public string Description { get; set; }
 
         /// <summary>
         /// Placeholder text for the field
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("placeholder", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("placeholder")]
         public string Placeholder { get; set; }
 
         /// <summary>
         /// Order of the record within its folder; the list sorts by it by default.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("position", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("position")]
         public double Position { get; set; }
 
         /// <summary>
         /// Text a form pre-fills in this field, when set. Set in the HighLevel app; this API does not set it.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("prefill", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("prefill")]
         public string Prefill { get; set; }
 
         /// <summary>
         /// Whether the field should be shown in forms
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("showInForms", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("showInForms")]
         public bool ShowInForms { get; set; }
 
         /// <summary>
         /// Id of the custom field or folder.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Id { get; set; }
 
         /// <summary>
         /// The object the field belongs to: `contact`, `opportunity`, `business` (companies), `task`, or a custom object, whose key starts with `custom_objects.`, for example `custom_objects.pet`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("objectKey", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("objectKey")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string ObjectKey { get; set; }
 
         /// <summary>
         /// Maximum file limit for uploads
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("maxFileLimit", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("maxFileLimit")]
         public double MaxFileLimit { get; set; }
 
         /// <summary>
         /// FILE_UPLOAD only, read-only: `true` when `maxFileLimit` is above 1. Set from `maxFileLimit` on create and update.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("isMultiFileAllowed", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("isMultiFileAllowed")]
         public bool IsMultiFileAllowed { get; set; }
 
         /// <summary>
         /// URL validation (URL fields)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("urlValidation", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("urlValidation")]
         public UrlValidationDto UrlValidation { get; set; }
 
         /// <summary>
         /// User field config (USER fields)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("userFieldConfig", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("userFieldConfig")]
         public UserFieldConfigDto UserFieldConfig { get; set; }
 
         /// <summary>
         /// Option rendering mode for RADIO / CHECKBOX. One of TEXT_ONLY, TEXT_WITH_ICON, TEXT_WITH_IMAGE.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("optionDisplayType", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("optionDisplayType")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<CustomFieldResponseOptionDisplayType>))]
         public CustomFieldResponseOptionDisplayType OptionDisplayType { get; set; }
 
         /// <summary>
         /// Used by task fields: the project-management places the field is limited to, each a `scopeType` (`workspace`, `space`, `folder` or `list`) and its `scopeId`. `[]` when none.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("scopes", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("scopes")]
         public System.Collections.Generic.ICollection<Scopes2> Scopes { get; set; }
 
         /// <summary>
         /// When the field or folder was created (ISO 8601).
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("dateAdded", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("dateAdded")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public System.DateTimeOffset DateAdded { get; set; }
 
         /// <summary>
         /// Kind of record: `FIELD` or `FOLDER`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("documentType", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("documentType")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<CustomFieldResponseDocumentType>))]
         public CustomFieldResponseDocumentType DocumentType { get; set; }
 
         /// <summary>
@@ -2095,7 +2093,7 @@ namespace GHL.NET.V4.CustomFields
         /// <br/>- On a custom object, `name` is stored as `custom_objects.pet.name` for the `custom_objects.pet` object.
         /// <br/>- Lowercase, with underscores for spaces. Characters other than letters, digits, underscores and dots are dropped. A folder has none.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("fieldKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("fieldKey")]
         public string FieldKey { get; set; }
 
         /// <summary>
@@ -2105,25 +2103,25 @@ namespace GHL.NET.V4.CustomFields
         /// <br/>- Contact also returns `CASCADE_DROPDOWN`.
         /// <br/>- A folder has none.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("dataType", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("dataType")]
         public string DataType { get; set; }
 
         /// <summary>
         /// Id of the folder the field is in. Folders, and some standard fields, have none.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("parentId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("parentId")]
         public string ParentId { get; set; }
 
         /// <summary>
         /// Id of the record this one was copied from (a snapshot or a cloned sub-account), when it was.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("originId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("originId")]
         public string OriginId { get; set; }
 
         /// <summary>
         /// When the record was last changed (ISO 8601). A record never changed may have none.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("dateUpdated", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("dateUpdated")]
         public string DateUpdated { get; set; }
 
         /// <summary>
@@ -2146,13 +2144,13 @@ namespace GHL.NET.V4.CustomFields
         /// <br/>
         /// <br/>&lt;/details&gt;
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("options", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("options")]
         public System.Collections.Generic.ICollection<CustomFieldOption> Options { get; set; }
 
         /// <summary>
         /// Whether the record is one of the object's standard fields or folders (read-only).
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("standard", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("standard")]
         public bool Standard { get; set; }
 
         /// <summary>
@@ -2162,48 +2160,49 @@ namespace GHL.NET.V4.CustomFields
         /// <br/>- `.jpg`, `.doc`, `.xls` and `.xlsx` sent alone are dropped.
         /// <br/>- `.svg` only on contact and opportunity.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("acceptedFormats", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore, ItemConverterType = typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("acceptedFormats")]
+        // TODO(system.text.json): Add ItemConverterType with enum converter when supported
         public System.Collections.Generic.ICollection<AcceptedFormats2> AcceptedFormats { get; set; }
 
         /// <summary>
         /// RADIO and CHECKBOX fields: whether a record may hold a value that is not one of the options. That value stays on the record; it does not become an option.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("allowCustomOption", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("allowCustomOption")]
         public bool AllowCustomOption { get; set; }
 
         /// <summary>
         /// Date and time rule (DATE, TIME and DATE_TIME fields).
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("dateTimeValidation", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("dateTimeValidation")]
         public DateTimeValidationResponse DateTimeValidation { get; set; }
 
         /// <summary>
         /// Id of this request, for support. Every answer with a body carries it; delete answers 204 with no body.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("traceId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("traceId")]
         public string TraceId { get; set; }
 
         /// <summary>
         /// Whether a contact FILE_UPLOAD field stores its files privately. Set only when the field is created; it cannot be changed after.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("isPrivate", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("isPrivate")]
         public bool IsPrivate { get; set; }
 
         /// <summary>
         /// Id of the external object an import created this field from.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("externalObjectId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("externalObjectId")]
         public string ExternalObjectId { get; set; }
 
         /// <summary>
         /// Metadata of the import that created this field.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("externalImportMetaData", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("externalImportMetaData")]
         public object ExternalImportMetaData { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -2219,70 +2218,70 @@ namespace GHL.NET.V4.CustomFields
         /// <summary>
         /// Description of the field
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("description", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("description")]
         public string Description { get; set; }
 
         /// <summary>
         /// Placeholder text for the field
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("placeholder", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("placeholder")]
         public string Placeholder { get; set; }
 
         /// <summary>
         /// Whether the field should be shown in forms
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("showInForms", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("showInForms")]
         public bool ShowInForms { get; set; }
 
         /// <summary>
         /// Contact FILE_UPLOAD fields only: whether uploaded files are stored privately. Set only at create; refused on every other object.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("isPrivate", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("isPrivate")]
         public bool IsPrivate { get; set; }
 
         /// <summary>
         /// The object the field belongs to: `contact`, `opportunity`, `business` (companies), `task`, or a custom object, whose key starts with `custom_objects.`, for example `custom_objects.pet`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("objectKey", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("objectKey")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string ObjectKey { get; set; }
 
         /// <summary>
         /// URL validation rules. Required when dataType is URL.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("urlValidation", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("urlValidation")]
         public UrlValidationDto UrlValidation { get; set; }
 
         /// <summary>
         /// Date/time validation. Required for TIME and DATE_TIME; optional for DATE when using validation rules.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("dateTimeValidation", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("dateTimeValidation")]
         public DateTimeValidationDto DateTimeValidation { get; set; }
 
         /// <summary>
         /// User field options. Required when dataType is USER. multiSelect cannot be changed after create.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("userFieldConfig", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("userFieldConfig")]
         public UserFieldConfigDto UserFieldConfig { get; set; }
 
         /// <summary>
         /// Option rendering mode for RADIO / CHECKBOX. One of TEXT_ONLY, TEXT_WITH_ICON, TEXT_WITH_IMAGE. Defaults to TEXT_ONLY when omitted (or TEXT_WITH_IMAGE / TEXT_WITH_ICON when options carry image refs).
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("optionDisplayType", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("optionDisplayType")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<CreateCustomFieldBodyOptionDisplayType>))]
         public CreateCustomFieldBodyOptionDisplayType OptionDisplayType { get; set; }
 
         /// <summary>
         /// External import metadata persisted on the field for traceability
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("externalImportMetaData", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("externalImportMetaData")]
         public object ExternalImportMetaData { get; set; }
 
         /// <summary>
         /// Kind of record: `FIELD` (a custom field, the default) or `FOLDER`. A folder takes `objectKey` and `name`, and optionally `externalObjectId` and `externalImportMetaData`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("documentType", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("documentType")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<CreateCustomFieldBodyDocumentType>))]
         public CreateCustomFieldBodyDocumentType DocumentType { get; set; }
 
         /// <summary>
@@ -2293,13 +2292,13 @@ namespace GHL.NET.V4.CustomFields
         /// <br/>- At most 10 per custom object; one more returns 422.
         /// <br/>- Get and list do not return it: uniqueness is kept on the custom object, in its `uniqueProperties`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("isUnique", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("isUnique")]
         public bool IsUnique { get; set; }
 
         /// <summary>
         /// Name of the field or folder; not empty, at most 300 characters.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Name { get; set; }
 
@@ -2312,7 +2311,7 @@ namespace GHL.NET.V4.CustomFields
         /// <br/>
         /// <br/>A key left with nothing after the object prefix once those characters are dropped (for example `contact.!!!`) returns 422.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("fieldKey", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("fieldKey")]
         public string FieldKey { get; set; }
 
         /// <summary>
@@ -2322,8 +2321,8 @@ namespace GHL.NET.V4.CustomFields
         /// <br/>- `USER` is not available on business (400).
         /// <br/>- On contact and opportunity, URL, USER, TIME, DATE_TIME and RICH_TEXT need the sub-account's **New custom field types** Labs feature; without it they return 400.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("dataType", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("dataType")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<CreateCustomFieldBodyDataType>))]
         public CreateCustomFieldBodyDataType DataType { get; set; }
 
         /// <summary>
@@ -2332,7 +2331,7 @@ namespace GHL.NET.V4.CustomFields
         /// <br/>- An id from another object returns 422.
         /// <br/>- On contact and opportunity, any id that is not a folder returns 422 too.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("parentId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("parentId")]
         public string ParentId { get; set; }
 
         /// <summary>
@@ -2355,7 +2354,7 @@ namespace GHL.NET.V4.CustomFields
         /// <br/>
         /// <br/>&lt;/details&gt;
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("options", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("options")]
         public System.Collections.Generic.ICollection<CustomFieldOption> Options { get; set; }
 
         /// <summary>
@@ -2365,19 +2364,20 @@ namespace GHL.NET.V4.CustomFields
         /// <br/>- `.jpg`, `.doc`, `.xls` and `.xlsx` sent alone are dropped.
         /// <br/>- `.svg` only on contact and opportunity.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("acceptedFormats", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore, ItemConverterType = typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("acceptedFormats")]
+        // TODO(system.text.json): Add ItemConverterType with enum converter when supported
         public System.Collections.Generic.ICollection<AcceptedFormats3> AcceptedFormats { get; set; }
 
         /// <summary>
         /// Required for FILE_UPLOAD: the most files a record may hold, at least 1. Not used by other types.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("maxFileLimit", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("maxFileLimit")]
         public double MaxFileLimit { get; set; }
 
         /// <summary>
         /// RADIO and CHECKBOX fields: whether a record may hold a value that is not one of the options. That value stays on the record; it does not become an option.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("allowCustomOption", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("allowCustomOption")]
         public bool AllowCustomOption { get; set; }
 
         /// <summary>
@@ -2386,12 +2386,12 @@ namespace GHL.NET.V4.CustomFields
         /// <br/>- Unique per sub-account and object, for fields and for folders separately.
         /// <br/>- A second create with the same id returns 409; `details.existingId` names the record already created.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("externalObjectId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("externalObjectId")]
         public string ExternalObjectId { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -2407,33 +2407,33 @@ namespace GHL.NET.V4.CustomFields
         /// <summary>
         /// New name; not empty, at most 300 characters.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         [System.ComponentModel.DataAnnotations.StringLength(300)]
         public string Name { get; set; }
 
         /// <summary>
         /// Help text shown with the field; at most 300 characters.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("description", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("description")]
         [System.ComponentModel.DataAnnotations.StringLength(300)]
         public string Description { get; set; }
 
         /// <summary>
         /// Placeholder text for the field
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("placeholder", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("placeholder")]
         public string Placeholder { get; set; }
 
         /// <summary>
         /// Whether the field should be shown in forms
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("showInForms", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("showInForms")]
         public bool ShowInForms { get; set; }
 
         /// <summary>
         /// Maximum file limit for uploads. Applicable only for fields with a data type of FILE_UPLOAD.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("maxFileLimit", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("maxFileLimit")]
         public double MaxFileLimit { get; set; }
 
         /// <summary>
@@ -2443,32 +2443,32 @@ namespace GHL.NET.V4.CustomFields
         /// <br/>- `true` is ignored on every object: a field can be made unique only when it is created.
         /// <br/>- Get and list do not return it: uniqueness is kept on the custom object, in its `uniqueProperties`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("isUnique", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("isUnique")]
         public bool IsUnique { get; set; }
 
         /// <summary>
         /// When provided, replaces URL validation rules (URL fields only).
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("urlValidation", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("urlValidation")]
         public UrlValidationDto UrlValidation { get; set; }
 
         /// <summary>
         /// When provided, replaces date/time validation rules (DATE, TIME, DATE_TIME fields only).
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("dateTimeValidation", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("dateTimeValidation")]
         public DateTimeValidationDto DateTimeValidation { get; set; }
 
         /// <summary>
         /// When provided, updates user field options except multiSelect (immutable after create).
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("userFieldConfig", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("userFieldConfig")]
         public UserFieldConfigDto UserFieldConfig { get; set; }
 
         /// <summary>
         /// When provided, updates the option rendering mode (RADIO / CHECKBOX only). One of TEXT_ONLY, TEXT_WITH_ICON, TEXT_WITH_IMAGE.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("optionDisplayType", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("optionDisplayType")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<UpdateCustomFieldBodyOptionDisplayType>))]
         public UpdateCustomFieldBodyOptionDisplayType OptionDisplayType { get; set; }
 
         /// <summary>
@@ -2492,7 +2492,8 @@ namespace GHL.NET.V4.CustomFields
         /// <br/>
         /// <br/>&lt;/details&gt;
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("acceptedFormats", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore, ItemConverterType = typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("acceptedFormats")]
+        // TODO(system.text.json): Add ItemConverterType with enum converter when supported
         public System.Collections.Generic.ICollection<AcceptedFormats4> AcceptedFormats { get; set; }
 
         /// <summary>
@@ -2532,12 +2533,12 @@ namespace GHL.NET.V4.CustomFields
         /// <br/>
         /// <br/>&lt;/details&gt;
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("options", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("options")]
         public System.Collections.Generic.ICollection<CustomFieldOption> Options { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -2553,13 +2554,13 @@ namespace GHL.NET.V4.CustomFields
     public partial class UnsupportedVersionDto
     {
 
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Error { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -2575,19 +2576,19 @@ namespace GHL.NET.V4.CustomFields
     public partial class RouteNotFoundDto
     {
 
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         public string Error { get; set; }
 
-        [Newtonsoft.Json.JsonProperty("statusCode", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("statusCode")]
         public double StatusCode { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -2662,7 +2663,7 @@ namespace GHL.NET.V4.CustomFields
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -2677,7 +2678,7 @@ namespace GHL.NET.V4.CustomFields
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -2692,7 +2693,7 @@ namespace GHL.NET.V4.CustomFields
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -2707,7 +2708,7 @@ namespace GHL.NET.V4.CustomFields
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -2909,16 +2910,16 @@ namespace GHL.NET.V4.CustomFields
     public partial class Scopes
     {
 
-        [Newtonsoft.Json.JsonProperty("scopeType", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("scopeType")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<ScopesScopeType>))]
         public ScopesScopeType ScopeType { get; set; }
 
-        [Newtonsoft.Json.JsonProperty("scopeId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("scopeId")]
         public string ScopeId { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -3000,16 +3001,16 @@ namespace GHL.NET.V4.CustomFields
     public partial class Scopes2
     {
 
-        [Newtonsoft.Json.JsonProperty("scopeType", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("scopeType")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Scopes2ScopeType>))]
         public Scopes2ScopeType ScopeType { get; set; }
 
-        [Newtonsoft.Json.JsonProperty("scopeId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("scopeId")]
         public string ScopeId { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }

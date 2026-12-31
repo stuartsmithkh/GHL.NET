@@ -1160,8 +1160,8 @@ namespace GHL.NET.V3.Opportunities
         #pragma warning restore 8618
 
         private System.Net.Http.HttpClient _httpClient;
-        private static System.Lazy<Newtonsoft.Json.JsonSerializerSettings> _settings = new System.Lazy<Newtonsoft.Json.JsonSerializerSettings>(CreateSerializerSettings, true);
-        private Newtonsoft.Json.JsonSerializerSettings _instanceSettings;
+        private static System.Lazy<System.Text.Json.JsonSerializerOptions> _settings = new System.Lazy<System.Text.Json.JsonSerializerOptions>(CreateSerializerSettings, true);
+        private System.Text.Json.JsonSerializerOptions _instanceSettings;
 
     #pragma warning disable CS8618 // Non-nullable field must contain a non-null value when exiting constructor. Consider declaring as nullable.
         public OpportunitiesClient(System.Net.Http.HttpClient httpClient)
@@ -1172,9 +1172,9 @@ namespace GHL.NET.V3.Opportunities
             Initialize();
         }
 
-        private static Newtonsoft.Json.JsonSerializerSettings CreateSerializerSettings()
+        private static System.Text.Json.JsonSerializerOptions CreateSerializerSettings()
         {
-            var settings = new Newtonsoft.Json.JsonSerializerSettings();
+            var settings = new System.Text.Json.JsonSerializerOptions();
             UpdateJsonSerializerSettings(settings);
             return settings;
         }
@@ -1190,9 +1190,9 @@ namespace GHL.NET.V3.Opportunities
             }
         }
 
-        protected Newtonsoft.Json.JsonSerializerSettings JsonSerializerSettings { get { return _instanceSettings ?? _settings.Value; } }
+        protected System.Text.Json.JsonSerializerOptions JsonSerializerSettings { get { return _instanceSettings ?? _settings.Value; } }
 
-        static partial void UpdateJsonSerializerSettings(Newtonsoft.Json.JsonSerializerSettings settings);
+        static partial void UpdateJsonSerializerSettings(System.Text.Json.JsonSerializerOptions settings);
 
         partial void Initialize();
 
@@ -1239,8 +1239,8 @@ namespace GHL.NET.V3.Opportunities
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("POST");
@@ -1891,8 +1891,8 @@ namespace GHL.NET.V3.Opportunities
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("PUT");
@@ -2323,8 +2323,8 @@ namespace GHL.NET.V3.Opportunities
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("POST");
@@ -2806,8 +2806,8 @@ namespace GHL.NET.V3.Opportunities
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("POST");
@@ -3140,8 +3140,8 @@ namespace GHL.NET.V3.Opportunities
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("PUT");
@@ -3451,8 +3451,8 @@ namespace GHL.NET.V3.Opportunities
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("PATCH");
@@ -3765,8 +3765,8 @@ namespace GHL.NET.V3.Opportunities
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("POST");
@@ -3939,8 +3939,8 @@ namespace GHL.NET.V3.Opportunities
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("POST");
@@ -4114,8 +4114,8 @@ namespace GHL.NET.V3.Opportunities
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("POST");
@@ -4602,8 +4602,8 @@ namespace GHL.NET.V3.Opportunities
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("PUT");
@@ -5076,8 +5076,8 @@ namespace GHL.NET.V3.Opportunities
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("POST");
@@ -5249,8 +5249,8 @@ namespace GHL.NET.V3.Opportunities
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("POST");
@@ -5741,8 +5741,8 @@ namespace GHL.NET.V3.Opportunities
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("PUT");
@@ -5910,8 +5910,8 @@ namespace GHL.NET.V3.Opportunities
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("PUT");
@@ -6077,8 +6077,8 @@ namespace GHL.NET.V3.Opportunities
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("PUT");
@@ -6242,8 +6242,8 @@ namespace GHL.NET.V3.Opportunities
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("POST");
@@ -6420,8 +6420,8 @@ namespace GHL.NET.V3.Opportunities
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("POST");
@@ -6589,8 +6589,8 @@ namespace GHL.NET.V3.Opportunities
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("DELETE");
@@ -6936,8 +6936,8 @@ namespace GHL.NET.V3.Opportunities
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("POST");
@@ -7307,8 +7307,8 @@ namespace GHL.NET.V3.Opportunities
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("PUT");
@@ -7663,8 +7663,8 @@ namespace GHL.NET.V3.Opportunities
                     if (version == null)
                         throw new System.ArgumentNullException("version");
                     request_.Headers.TryAddWithoutValidation("Version", ConvertToString(version, System.Globalization.CultureInfo.InvariantCulture));
-                    var json_ = Newtonsoft.Json.JsonConvert.SerializeObject(body, JsonSerializerSettings);
-                    var content_ = new System.Net.Http.StringContent(json_);
+                    var json_ = System.Text.Json.JsonSerializer.SerializeToUtf8Bytes(body, JsonSerializerSettings);
+                    var content_ = new System.Net.Http.ByteArrayContent(json_);
                     content_.Headers.ContentType = System.Net.Http.Headers.MediaTypeHeaderValue.Parse("application/json");
                     request_.Content = content_;
                     request_.Method = new System.Net.Http.HttpMethod("POST");
@@ -7834,10 +7834,10 @@ namespace GHL.NET.V3.Opportunities
                 var responseText = await ReadAsStringAsync(response.Content, cancellationToken).ConfigureAwait(false);
                 try
                 {
-                    var typedBody = Newtonsoft.Json.JsonConvert.DeserializeObject<T>(responseText, JsonSerializerSettings);
+                    var typedBody = System.Text.Json.JsonSerializer.Deserialize<T>(responseText, JsonSerializerSettings);
                     return new ObjectResponseResult<T>(typedBody, responseText);
                 }
-                catch (Newtonsoft.Json.JsonException exception)
+                catch (System.Text.Json.JsonException exception)
                 {
                     var message = "Could not deserialize the response body string as " + typeof(T).FullName + ".";
                     throw new ApiException(message, (int)response.StatusCode, responseText, headers, exception);
@@ -7848,15 +7848,12 @@ namespace GHL.NET.V3.Opportunities
                 try
                 {
                     using (var responseStream = await ReadAsStreamAsync(response.Content, cancellationToken).ConfigureAwait(false))
-                    using (var streamReader = new System.IO.StreamReader(responseStream))
-                    using (var jsonTextReader = new Newtonsoft.Json.JsonTextReader(streamReader))
                     {
-                        var serializer = Newtonsoft.Json.JsonSerializer.Create(JsonSerializerSettings);
-                        var typedBody = serializer.Deserialize<T>(jsonTextReader);
+                        var typedBody = await System.Text.Json.JsonSerializer.DeserializeAsync<T>(responseStream, JsonSerializerSettings, cancellationToken).ConfigureAwait(false);
                         return new ObjectResponseResult<T>(typedBody, string.Empty);
                     }
                 }
-                catch (Newtonsoft.Json.JsonException exception)
+                catch (System.Text.Json.JsonException exception)
                 {
                     var message = "Could not deserialize the response body stream as " + typeof(T).FullName + ".";
                     throw new ApiException(message, (int)response.StatusCode, string.Empty, headers, exception);
@@ -7926,24 +7923,24 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// HTTP status code
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("statusCode", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("statusCode")]
         public double StatusCode { get; set; }
 
         /// <summary>
         /// Error message
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         public string Message { get; set; }
 
         /// <summary>
         /// HTTP error name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         public string Error { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -7959,18 +7956,18 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// HTTP status code
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("statusCode", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("statusCode")]
         public double StatusCode { get; set; }
 
         /// <summary>
         /// Error message describing the internal server error
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         public string Message { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -7986,20 +7983,20 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// Identifier of the location (sub-account)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string LocationId { get; set; }
 
         /// <summary>
         /// Name of the lost reason to create
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Name { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -8015,49 +8012,49 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// lost reason id
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         public string Id { get; set; }
 
         /// <summary>
         /// Same value as id. Kept for existing clients; use id.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("_id", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("_id")]
         [System.Obsolete]
         public string _id { get; set; }
 
         /// <summary>
         /// lost reason name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         public string Name { get; set; }
 
         /// <summary>
         /// location id
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationId")]
         public string LocationId { get; set; }
 
         /// <summary>
         /// Whether the lost reason is deleted. Returned by create, get by id and update; not by the list.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("deleted", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("deleted")]
         public bool Deleted { get; set; }
 
         /// <summary>
         /// updated at
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("updatedAt", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("updatedAt")]
         public System.DateTimeOffset UpdatedAt { get; set; }
 
         /// <summary>
         /// created at
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("createdAt", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("createdAt")]
         public System.DateTimeOffset CreatedAt { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -8073,13 +8070,13 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// The created lost reason
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("lostReason", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("lostReason")]
         [System.ComponentModel.DataAnnotations.Required]
         public LostReasonResponseSchema LostReason { get; set; } = new LostReasonResponseSchema();
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -8095,18 +8092,18 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// List of lost reasons for the location
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("lostReasons", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("lostReasons")]
         public System.Collections.Generic.ICollection<LostReasonResponseSchema> LostReasons { get; set; }
 
         /// <summary>
         /// Total number of lost reasons matching the query
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("total", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("total")]
         public double Total { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -8122,24 +8119,24 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// Whether the lost reason was deleted
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("deleted", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("deleted")]
         public bool Deleted { get; set; }
 
         /// <summary>
         /// Why the lost reason was not deleted, present when deleted is false
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         public string Message { get; set; }
 
         /// <summary>
         /// Machine-readable reason, present when deleted is false
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         public string Code { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -8155,20 +8152,20 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// Identifier of the location (sub-account)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string LocationId { get; set; }
 
         /// <summary>
         /// Updated name of the lost reason
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Name { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -8184,30 +8181,30 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// Whether the lost reason was renamed. false when another lost reason in the location already has this name; the response then carries message and code instead of lostReason.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("updated", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("updated")]
         public bool Updated { get; set; }
 
         /// <summary>
         /// The updated lost reason, present when updated is true
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("lostReason", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("lostReason")]
         public LostReasonResponseSchema LostReason { get; set; }
 
         /// <summary>
         /// Why the lost reason was not updated, present when updated is false
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         public string Message { get; set; }
 
         /// <summary>
         /// Machine-readable reason, present when updated is false
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         public string Code { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -8223,42 +8220,42 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// Unique identifier of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         public string Id { get; set; }
 
         /// <summary>
         /// Full name of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         public string Name { get; set; }
 
         /// <summary>
         /// Company name associated with the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("companyName", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("companyName")]
         public string CompanyName { get; set; }
 
         /// <summary>
         /// Email address of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("email", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("email")]
         public string Email { get; set; }
 
         /// <summary>
         /// Phone number of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("phone", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("phone")]
         public string Phone { get; set; }
 
         /// <summary>
         /// Tags associated with the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("tags", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("tags")]
         public System.Collections.Generic.ICollection<string> Tags { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -8274,20 +8271,20 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// Unique identifier of the custom field
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Id { get; set; }
 
         /// <summary>
         /// The value of the custom field
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("fieldValue", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("fieldValue")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string FieldValue { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -8303,211 +8300,211 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// Unique identifier of the opportunity
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         public string Id { get; set; }
 
         /// <summary>
         /// Name of the opportunity
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         public string Name { get; set; }
 
         /// <summary>
         /// Monetary value of the opportunity
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("monetaryValue", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("monetaryValue")]
         public double MonetaryValue { get; set; }
 
         /// <summary>
         /// Identifier of the pipeline the opportunity belongs to
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("pipelineId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("pipelineId")]
         public string PipelineId { get; set; }
 
         /// <summary>
         /// Identifier of the pipeline stage the opportunity is in
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("pipelineStageId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("pipelineStageId")]
         public string PipelineStageId { get; set; }
 
         /// <summary>
         /// Identifier of the user the opportunity is assigned to
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("assignedTo", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("assignedTo")]
         public string AssignedTo { get; set; }
 
         /// <summary>
         /// Current status of the opportunity
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("status", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("status")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<SearchOpportunitiesResponseSchemaStatus>))]
         public SearchOpportunitiesResponseSchemaStatus Status { get; set; }
 
         /// <summary>
         /// Source of the opportunity
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("source", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("source")]
         public string Source { get; set; }
 
         /// <summary>
         /// ISO 8601 timestamp of the last status change
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("lastStatusChangeAt", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("lastStatusChangeAt")]
         public string LastStatusChangeAt { get; set; }
 
         /// <summary>
         /// ISO 8601 timestamp of the last stage change
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("lastStageChangeAt", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("lastStageChangeAt")]
         public string LastStageChangeAt { get; set; }
 
         /// <summary>
         /// ISO 8601 timestamp of the last action on the opportunity
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("lastActionDate", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("lastActionDate")]
         public string LastActionDate { get; set; }
 
         /// <summary>
         /// ISO 8601 timestamp when the opportunity was created
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("createdAt", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("createdAt")]
         public string CreatedAt { get; set; }
 
         /// <summary>
         /// ISO 8601 timestamp when the opportunity was last updated
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("updatedAt", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("updatedAt")]
         public string UpdatedAt { get; set; }
 
         /// <summary>
         /// Expected close date for the forecast (YYYY-MM-DD)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("forecastExpectedCloseDate", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("forecastExpectedCloseDate")]
         public string ForecastExpectedCloseDate { get; set; }
 
         /// <summary>
         /// Original forecast close date before any slippage (YYYY-MM-DD)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("forecastOriginalCloseDate", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("forecastOriginalCloseDate")]
         public string ForecastOriginalCloseDate { get; set; }
 
         /// <summary>
         /// Number of times the close date has slipped
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("forecastSlippageCount", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("forecastSlippageCount")]
         public double ForecastSlippageCount { get; set; }
 
         /// <summary>
         /// Total days the close date has slipped
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("forecastDaysSlipped", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("forecastDaysSlipped")]
         public double ForecastDaysSlipped { get; set; }
 
         /// <summary>
         /// ISO 8601 timestamp of the last close-date slip
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("forecastLastSlippedAt", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("forecastLastSlippedAt")]
         public string ForecastLastSlippedAt { get; set; }
 
         /// <summary>
         /// Forecast win probability percentage (0–100)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("forecastProbability", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("forecastProbability")]
         public double ForecastProbability { get; set; }
 
         /// <summary>
         /// Effective win probability after stage and forecast adjustments (0–100)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("effectiveProbability", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("effectiveProbability")]
         public double EffectiveProbability { get; set; }
 
         /// <summary>
         /// Identifier of the contact linked to the opportunity. Absent/null for contactless opportunities.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("contactId", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("contactId")]
         public string ContactId { get; set; }
 
         /// <summary>
         /// Identifier of the location (sub-account) the opportunity belongs to
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationId")]
         public string LocationId { get; set; }
 
         /// <summary>
         /// Contact details associated with the opportunity
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("contact", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("contact")]
         public SearchOpportunitiesContactResponseSchema Contact { get; set; }
 
         /// <summary>
         /// Notes linked to the opportunity or its contact, pinned first then newest first, with their count. Present only when notes were requested.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("notes", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("notes")]
         public object Notes { get; set; }
 
         /// <summary>
         /// Tasks attached to the opportunity
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("tasks", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("tasks")]
         public System.Collections.Generic.ICollection<object> Tasks { get; set; }
 
         /// <summary>
         /// Calendar events attached to the opportunity
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("calendarEvents", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("calendarEvents")]
         public System.Collections.Generic.ICollection<object> CalendarEvents { get; set; }
 
         /// <summary>
         /// Identifier of the lost reason if the opportunity was marked lost
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("lostReasonId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("lostReasonId")]
         public string LostReasonId { get; set; }
 
         /// <summary>
         /// Custom fields associated with the opportunity
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("customFields", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("customFields")]
         public System.Collections.Generic.ICollection<CustomFieldResponseSchema> CustomFields { get; set; }
 
         /// <summary>
         /// User IDs following this opportunity
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("followers", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("followers")]
         public System.Collections.Generic.ICollection<string> Followers { get; set; }
 
         /// <summary>
         /// External object identifier for integrations
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("externalObjectId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("externalObjectId")]
         public string ExternalObjectId { get; set; }
 
         /// <summary>
         /// Same value as `pipelineStageId`, kept for older clients. Search results only.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("pipelineStageUId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("pipelineStageUId")]
         public string PipelineStageUId { get; set; }
 
         /// <summary>
         /// Records linked to the opportunity through associations. Search results only. When the opportunity has a contact, this always includes the primary contact relation (`associationId` `OPPORTUNITIES_CONTACTS_ASSOCIATION`, `primary: true`, `objectKey` `contact`, `recordId` the contact id).
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("relations", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("relations")]
         public System.Collections.Generic.ICollection<object> Relations { get; set; }
 
         /// <summary>
         /// Attribution sessions recorded for the opportunity (first and last touch). Search results only; an empty list when there are none.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("attributions", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("attributions")]
         public System.Collections.Generic.ICollection<object> Attributions { get; set; }
 
         /// <summary>
         /// Sort values of this opportunity in the result set. To get the next page of POST `/opportunities/search`, send the `sort` of the last opportunity as `searchAfter`, unchanged. Search results only.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("sort", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("sort")]
         public System.Collections.Generic.ICollection<double> Sort { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -8523,48 +8520,48 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// Total number of opportunities matching the query
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("total", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("total")]
         public double Total { get; set; }
 
         /// <summary>
         /// URL to retrieve the next page of results
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("nextPageUrl", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("nextPageUrl")]
         public string NextPageUrl { get; set; }
 
         /// <summary>
         /// Cursor id to use for pagination (startAfterId param)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("startAfterId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("startAfterId")]
         public string StartAfterId { get; set; }
 
         /// <summary>
         /// Cursor timestamp to use for pagination (startAfter param)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("startAfter", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("startAfter")]
         public double StartAfter { get; set; }
 
         /// <summary>
         /// Current page number
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("currentPage", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("currentPage")]
         public double CurrentPage { get; set; }
 
         /// <summary>
         /// Next page number, or an empty string on the last page
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("nextPage", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("nextPage")]
         public double NextPage { get; set; }
 
         /// <summary>
         /// Previous page number
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("prevPage", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("prevPage")]
         public double PrevPage { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -8580,24 +8577,24 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// List of opportunities matching the search criteria
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("opportunities", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("opportunities")]
         public System.Collections.Generic.ICollection<SearchOpportunitiesResponseSchema> Opportunities { get; set; }
 
         /// <summary>
         /// Pagination metadata for the result set
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("meta", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("meta")]
         public SearchMetaResponseSchema Meta { get; set; }
 
         /// <summary>
         /// Aggregation results keyed by aggregation name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("aggregations", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("aggregations")]
         public object Aggregations { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -8613,30 +8610,30 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// Include notes in the response
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("notes", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("notes")]
         public bool Notes { get; set; }
 
         /// <summary>
         /// Include tasks in the response
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("tasks", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("tasks")]
         public bool Tasks { get; set; }
 
         /// <summary>
         /// Include calendar events in the response
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("calendarEvents", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("calendarEvents")]
         public bool CalendarEvents { get; set; }
 
         /// <summary>
         /// Include unread conversations count in the response
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("unReadConversations", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("unReadConversations")]
         public bool UnReadConversations { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -8652,21 +8649,21 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// Location ID in which the search needs to be performed
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string LocationId { get; set; }
 
         /// <summary>
         /// Text to search for within your opportunities. It is matched against the opportunity fields marked searchable in the location's settings. Maximum 75 characters.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("query", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("query")]
         [System.ComponentModel.DataAnnotations.StringLength(75)]
         public string Query { get; set; }
 
         /// <summary>
         /// Number of opportunities per page. Minimum 1, maximum 500.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("limit", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("limit")]
         [System.ComponentModel.DataAnnotations.Range(1D, 500D)]
         public double Limit { get; set; }
 
@@ -8676,7 +8673,7 @@ namespace GHL.NET.V3.Opportunities
         /// <br/>- To go past 10,000 records, use `searchAfter`.
         /// <br/>- ⚠️ When you use `searchAfter`, do not send `page`: it is ignored for the results but still counts toward the 10,000 limit.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("page", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("page")]
         [System.ComponentModel.DataAnnotations.Range(0D, double.MaxValue)]
         public double Page { get; set; }
 
@@ -8693,7 +8690,7 @@ namespace GHL.NET.V3.Opportunities
         /// <br/>
         /// <br/>• If the response has no opportunities, you have reached the end.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("searchAfter", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("searchAfter")]
         public System.Collections.Generic.ICollection<string> SearchAfter { get; set; }
 
         /// <summary>
@@ -8752,24 +8749,24 @@ namespace GHL.NET.V3.Opportunities
         /// <br/>- **Deletions:** deleted opportunities are not returned. Use the [OpportunityDelete](/docs/webhook/OpportunityDelete) webhook to track deletions.
         /// <br/>- **Contacts:** creating or updating an opportunity, or changing its contact, does not change the contact's `dateUpdated`. Sync contacts and opportunities separately.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("filters", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("filters")]
         public System.Collections.Generic.ICollection<Filters> Filters { get; set; }
 
         /// <summary>
         /// Sort order, applied in the order given. Without `sort`, the newest opportunities come first (`date_added` `desc`). Opportunities that tie are ordered by id, so `searchAfter` paging is stable.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("sort", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("sort")]
         public System.Collections.Generic.ICollection<Sort> Sort { get; set; }
 
         /// <summary>
         /// Related data to include with each opportunity: notes, tasks and calendar events
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("additionalDetails", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("additionalDetails")]
         public AdditionalDetailsDTO AdditionalDetails { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -8785,49 +8782,49 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// Identifier of the pipeline stage being aggregated
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("pipelineStageId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("pipelineStageId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string PipelineStageId { get; set; }
 
         /// <summary>
         /// Total number of opportunities in this stage
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("totalCount", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("totalCount")]
         public double TotalCount { get; set; }
 
         /// <summary>
         /// Total monetary value of all opportunities in this stage
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("totalValue", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("totalValue")]
         public double TotalValue { get; set; }
 
         /// <summary>
         /// Probability-weighted total value of opportunities in this stage
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("weightedValue", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("weightedValue")]
         public double WeightedValue { get; set; }
 
         /// <summary>
         /// Total value of open opportunities in this stage
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("openValue", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("openValue")]
         public double OpenValue { get; set; }
 
         /// <summary>
         /// Probability-weighted value of open opportunities in this stage
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("openWeightedValue", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("openWeightedValue")]
         public double OpenWeightedValue { get; set; }
 
         /// <summary>
         /// Total value of won opportunities in this stage
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("wonValue", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("wonValue")]
         public double WonValue { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -8843,30 +8840,30 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// List of opportunities matching the search criteria
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("opportunities", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("opportunities")]
         public System.Collections.Generic.ICollection<SearchOpportunitiesResponseSchema> Opportunities { get; set; }
 
         /// <summary>
         /// Total number of opportunities matching the query
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("total", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("total")]
         public double Total { get; set; }
 
         /// <summary>
         /// Per-stage totals when pipeline filter is present
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("stageAggregations", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("stageAggregations")]
         public System.Collections.Generic.ICollection<StageAggregationResponseDto> StageAggregations { get; set; }
 
         /// <summary>
         /// Aggregation results keyed by aggregation name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("aggregations", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("aggregations")]
         public object Aggregations { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -8882,54 +8879,54 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// Unique identifier of the stage
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         public string Id { get; set; }
 
         /// <summary>
         /// Name of the stage
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         public string Name { get; set; }
 
         /// <summary>
         /// Whether the stage is shown in the funnel view
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("showInFunnel", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("showInFunnel")]
         public bool ShowInFunnel { get; set; }
 
         /// <summary>
         /// Whether the stage is shown in the pie chart view
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("showInPieChart", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("showInPieChart")]
         public bool ShowInPieChart { get; set; }
 
         /// <summary>
         /// Order of the stage in the pipeline (unique within the pipeline)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("position", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("position")]
         public double Position { get; set; }
 
         /// <summary>
         /// Win probability (0–100) for opportunities in this stage. Always present in responses: when the stages have no saved probabilities, it is the automatic value spread evenly by position (100 / (number of stages + 1) × the stage's rank), whatever `useOpportunityProbability` is set to.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("stageWinProbability", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("stageWinProbability")]
         public double StageWinProbability { get; set; }
 
         /// <summary>
         /// Identifier of the stage this stage was copied from, if any
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("originId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("originId")]
         public string OriginId { get; set; }
 
         /// <summary>
         /// Stage color as a 6-digit hex code (`#RRGGBB`), shown according to the pipeline's `colorRenderMode`. Any other format fails validation.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("color", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("color")]
         public string Color { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -8945,34 +8942,34 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// Unique identifier of the pipeline
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Id { get; set; }
 
         /// <summary>
         /// Name of the pipeline
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Name { get; set; }
 
         /// <summary>
         /// Identifier of the location (sub-account) this pipeline belongs to
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string LocationId { get; set; }
 
         /// <summary>
         /// All stages of the pipeline, each with its `stageWinProbability`
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("stages", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("stages")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<StagesSchema> Stages { get; set; } = new System.Collections.ObjectModel.Collection<StagesSchema>();
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -8988,13 +8985,13 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// The pipeline that owns the requested stage, or the requested pipeline
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("pipeline", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("pipeline")]
         [System.ComponentModel.DataAnnotations.Required]
         public PipelineSearchResultSchema Pipeline { get; set; } = new PipelineSearchResultSchema();
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -9010,30 +9007,30 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// HTTP status code
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("statusCode", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("statusCode")]
         public double StatusCode { get; set; }
 
         /// <summary>
         /// HTTP error name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         public string Error { get; set; }
 
         /// <summary>
         /// Error message describing which resource was not found
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         public string Message { get; set; }
 
         /// <summary>
         /// Machine-readable error code naming the missing resource, such as `OPPORTUNITY_NOT_FOUND`, `PIPELINE_NOT_FOUND` or `OPPORTUNITY_CONTACT_NOT_FOUND`
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         public string Code { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -9049,73 +9046,73 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// Unique identifier of the pipeline
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         public string Id { get; set; }
 
         /// <summary>
         /// Name of the pipeline
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         public string Name { get; set; }
 
         /// <summary>
         /// Stages belonging to this pipeline
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("stages", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("stages")]
         public System.Collections.Generic.ICollection<StagesSchema> Stages { get; set; }
 
         /// <summary>
         /// Whether the pipeline is shown in the funnel view
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("showInFunnel", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("showInFunnel")]
         public bool ShowInFunnel { get; set; }
 
         /// <summary>
         /// Whether the pipeline is shown in the pie chart view
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("showInPieChart", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("showInPieChart")]
         public bool ShowInPieChart { get; set; }
 
         /// <summary>
         /// Identifier of the location (sub-account) this pipeline belongs to
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationId")]
         public string LocationId { get; set; }
 
         /// <summary>
         /// When `true`, forecasting uses an opportunity's own `forecastProbability` when it has one, and its stage's win probability otherwise. When `false` or unset, the stage probability is always used.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("useOpportunityProbability", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("useOpportunityProbability")]
         public bool UseOpportunityProbability { get; set; }
 
         /// <summary>
         /// How stage colors are shown: `dot` shows a colored dot next to each stage, `bg-tint` tints the stage background and `none` shows no color, whatever the stage `color` values are.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("colorRenderMode", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("colorRenderMode")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<PipelinesResponseSchemaColorRenderMode>))]
         public PipelinesResponseSchemaColorRenderMode ColorRenderMode { get; set; }
 
         /// <summary>
         /// Fractional-index key used to sort pipelines. Updated when the user reorders pipelines (via drag-and-drop or the reorder modal).
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("position", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("position")]
         public string Position { get; set; }
 
         /// <summary>
         /// ISO 8601 timestamp when the pipeline was created
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("dateAdded", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("dateAdded")]
         public string DateAdded { get; set; }
 
         /// <summary>
         /// ISO 8601 timestamp when the pipeline was last updated
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("dateUpdated", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("dateUpdated")]
         public string DateUpdated { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -9131,12 +9128,12 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// List of pipelines for the location
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("pipelines", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("pipelines")]
         public System.Collections.Generic.ICollection<PipelinesResponseSchema> Pipelines { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -9152,77 +9149,77 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// Deprecated: not returned at the top level. Use `pipeline.id`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         [System.Obsolete]
         public string Id { get; set; }
 
         /// <summary>
         /// Deprecated: not returned at the top level. Use `pipeline.name`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         [System.Obsolete]
         public string Name { get; set; }
 
         /// <summary>
         /// Deprecated: not returned at the top level. Use `pipeline.stages`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("stages", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("stages")]
         [System.Obsolete]
         public System.Collections.Generic.ICollection<StagesSchema> Stages { get; set; }
 
         /// <summary>
         /// Deprecated: not returned at the top level. Use `pipeline.showInFunnel`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("showInFunnel", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("showInFunnel")]
         [System.Obsolete]
         public bool ShowInFunnel { get; set; }
 
         /// <summary>
         /// Deprecated: not returned at the top level. Use `pipeline.showInPieChart`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("showInPieChart", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("showInPieChart")]
         [System.Obsolete]
         public bool ShowInPieChart { get; set; }
 
         /// <summary>
         /// Deprecated: not returned at the top level. Use `pipeline.locationId`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationId")]
         [System.Obsolete]
         public string LocationId { get; set; }
 
         /// <summary>
         /// Deprecated: not returned at the top level. Use `pipeline.useOpportunityProbability`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("useOpportunityProbability", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("useOpportunityProbability")]
         [System.Obsolete]
         public bool UseOpportunityProbability { get; set; }
 
         /// <summary>
         /// Deprecated: not returned at the top level. Use `pipeline.colorRenderMode`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("colorRenderMode", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("colorRenderMode")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<PipelineSuccessfulResponseDtoColorRenderMode>))]
         [System.Obsolete]
         public PipelineSuccessfulResponseDtoColorRenderMode ColorRenderMode { get; set; }
 
         /// <summary>
         /// Deprecated: not returned at the top level. Use `pipeline.position`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("position", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("position")]
         [System.Obsolete]
         public string Position { get; set; }
 
         /// <summary>
         /// The pipeline
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("pipeline", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("pipeline")]
         [System.ComponentModel.DataAnnotations.Required]
         public PipelinesResponseSchema Pipeline { get; set; } = new PipelinesResponseSchema();
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -9238,44 +9235,44 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// Name of the stage
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Name { get; set; }
 
         /// <summary>
         /// Order of the stage in the pipeline. Required, and must be unique within the pipeline.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("position", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("position")]
         public double Position { get; set; }
 
         /// <summary>
         /// Win probability (0–100) for opportunities in this stage, rounded to 2 decimals. Saved only when every stage in the request has a value; if any stage leaves it out, all values are dropped and forecasting uses an automatic probability spread evenly by position: 100 / (number of stages + 1) × the stage's rank.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("stageWinProbability", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("stageWinProbability")]
         [System.ComponentModel.DataAnnotations.Range(0D, 100D)]
         public double StageWinProbability { get; set; }
 
         /// <summary>
         /// Whether the stage is shown in the funnel view
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("showInFunnel", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("showInFunnel")]
         public bool ShowInFunnel { get; set; }
 
         /// <summary>
         /// Whether the stage is shown in the pie chart view
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("showInPieChart", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("showInPieChart")]
         public bool ShowInPieChart { get; set; }
 
         /// <summary>
         /// Stage color as a 6-digit hex code (`#RRGGBB`), shown according to the pipeline's `colorRenderMode`. Any other format fails validation.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("color", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("color")]
         public string Color { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -9291,52 +9288,52 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// Name of the pipeline
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Name { get; set; }
 
         /// <summary>
         /// List of stages belonging to this pipeline. Each stage needs a `name` and a unique `position`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("stages", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("stages")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<IStage> Stages { get; set; } = new System.Collections.ObjectModel.Collection<IStage>();
 
         /// <summary>
         /// Whether the pipeline is shown in the funnel view
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("showInFunnel", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("showInFunnel")]
         public bool ShowInFunnel { get; set; }
 
         /// <summary>
         /// Whether the pipeline is shown in the pie chart view
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("showInPieChart", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("showInPieChart")]
         public bool ShowInPieChart { get; set; }
 
         /// <summary>
         /// When `true`, forecasting uses an opportunity's own `forecastProbability` when it has one, and its stage's win probability otherwise. When `false` or unset, the stage probability is always used.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("useOpportunityProbability", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("useOpportunityProbability")]
         public bool UseOpportunityProbability { get; set; }
 
         /// <summary>
         /// Identifier of the location (sub-account) this pipeline belongs to
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string LocationId { get; set; }
 
         /// <summary>
         /// How stage colors are shown: `dot` shows a colored dot next to each stage, `bg-tint` tints the stage background and `none` shows no color, whatever the stage `color` values are.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("colorRenderMode", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("colorRenderMode")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<CreatePipelineDtoColorRenderMode>))]
         public CreatePipelineDtoColorRenderMode ColorRenderMode { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -9352,30 +9349,30 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// With `PIPELINE_DUPLICATE_NAME` on create, clone and restore: id of the pipeline that already has the name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         public string Id { get; set; }
 
         /// <summary>
         /// With `PIPELINE_DUPLICATE_EXTERNAL_OBJECT_ID`: id of the pipeline that already has the `externalObjectId`
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingId")]
         public string ExistingId { get; set; }
 
         /// <summary>
         /// With `PIPELINE_DUPLICATE_EXTERNAL_OBJECT_ID`: name of that pipeline
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("pipelineName", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("pipelineName")]
         public string PipelineName { get; set; }
 
         /// <summary>
         /// With `PIPELINE_DUPLICATE_EXTERNAL_OBJECT_ID`: the field that matched
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("matchingField", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("matchingField")]
         public string MatchingField { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -9391,31 +9388,31 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// Always `false` when present. Clone errors do not include it.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("success", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("success")]
         public bool Success { get; set; }
 
         /// <summary>
         /// Error message describing why the request is invalid
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         public string Message { get; set; }
 
         /// <summary>
         /// Machine-readable error code. Unexpected errors on create, update and restore have no `code`; on delete they use `COMMON_SOMETHING_WENT_WRONG`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<PipelineBadRequestDTOCode>))]
         public PipelineBadRequestDTOCode Code { get; set; }
 
         /// <summary>
         /// Details for recovering from the error; which keys appear depends on `code`
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("meta", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("meta")]
         public PipelineErrorMetaDTO Meta { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -9431,50 +9428,50 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// Name of the stage
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Name { get; set; }
 
         /// <summary>
         /// Order of the stage in the pipeline. Required, and must be unique within the pipeline.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("position", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("position")]
         public double Position { get; set; }
 
         /// <summary>
         /// Win probability (0–100) for opportunities in this stage, rounded to 2 decimals. Saved only when every stage in the request has a value; if any stage leaves it out, all values are dropped and forecasting uses an automatic probability spread evenly by position: 100 / (number of stages + 1) × the stage's rank.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("stageWinProbability", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("stageWinProbability")]
         [System.ComponentModel.DataAnnotations.Range(0D, 100D)]
         public double StageWinProbability { get; set; }
 
         /// <summary>
         /// Whether the stage is shown in the funnel view
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("showInFunnel", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("showInFunnel")]
         public bool ShowInFunnel { get; set; }
 
         /// <summary>
         /// Whether the stage is shown in the pie chart view
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("showInPieChart", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("showInPieChart")]
         public bool ShowInPieChart { get; set; }
 
         /// <summary>
         /// Stage color as a 6-digit hex code (`#RRGGBB`), shown according to the pipeline's `colorRenderMode`. Any other format fails validation.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("color", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("color")]
         public string Color { get; set; }
 
         /// <summary>
         /// Id of an existing stage, to keep it. Leave it out to add a new stage; an existing stage sent without its id is removed and replaced by a new one.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         public string Id { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -9490,43 +9487,43 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// Name of the pipeline
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         public string Name { get; set; }
 
         /// <summary>
         /// The full list of stages after the update; it replaces the current list. Keep a stage by sending its `id`, add one by leaving `id` out, and remove one by leaving it out of the array. Each stage needs a `name` and a unique `position`. Omit `stages` to leave the stages unchanged.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("stages", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("stages")]
         public System.Collections.Generic.ICollection<IStageUpdate> Stages { get; set; }
 
         /// <summary>
         /// Whether the pipeline is shown in the funnel view
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("showInFunnel", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("showInFunnel")]
         public bool ShowInFunnel { get; set; }
 
         /// <summary>
         /// Whether the pipeline is shown in the pie chart view
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("showInPieChart", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("showInPieChart")]
         public bool ShowInPieChart { get; set; }
 
         /// <summary>
         /// When `true`, forecasting uses an opportunity's own `forecastProbability` when it has one, and its stage's win probability otherwise. When `false` or unset, the stage probability is always used.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("useOpportunityProbability", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("useOpportunityProbability")]
         public bool UseOpportunityProbability { get; set; }
 
         /// <summary>
         /// How stage colors are shown: `dot` shows a colored dot next to each stage, `bg-tint` tints the stage background and `none` shows no color, whatever the stage `color` values are.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("colorRenderMode", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("colorRenderMode")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<UpdatePipelineDtoColorRenderMode>))]
         public UpdatePipelineDtoColorRenderMode ColorRenderMode { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -9542,18 +9539,18 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// ID of the pipeline that should sit right before the moved pipeline, or `null` to move it to the top. Required: send an id or `null`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("prevPipelineId", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("prevPipelineId")]
         public string PrevPipelineId { get; set; }
 
         /// <summary>
         /// ID of the pipeline that should sit right after the moved pipeline, or `null` to move it to the bottom. Required: send an id or `null`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("nextPipelineId", Required = Newtonsoft.Json.Required.AllowNull)]
+        [System.Text.Json.Serialization.JsonPropertyName("nextPipelineId")]
         public string NextPipelineId { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -9569,20 +9566,20 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// Unique identifier of the pipeline
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Id { get; set; }
 
         /// <summary>
         /// Updated fractional-index position of the pipeline
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("position", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("position")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Position { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -9598,19 +9595,19 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// Whether the pipeline position was successfully updated
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("success", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("success")]
         public bool Success { get; set; }
 
         /// <summary>
         /// Pipelines whose `position` changed: usually only the moved pipeline. When the location still had pipelines without a `position`, every pipeline in the location gets a new one.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("positions", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("positions")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<UpdatePipelinePositionEntry> Positions { get; set; } = new System.Collections.ObjectModel.Collection<UpdatePipelinePositionEntry>();
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -9626,19 +9623,19 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// Error message describing why the pipeline cannot be moved
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         public string Message { get; set; }
 
         /// <summary>
         /// Machine-readable error code. `PIPELINE_INVALID_ANCHORS`: both anchors are null or missing. `PIPELINE_ANCHORS_REQUIRED`: `prevPipelineId` or `nextPipelineId` was not sent. `PIPELINE_ANCHOR_INVALID`: the same id in both fields, or an anchor is the pipeline being moved. `PIPELINE_ANCHOR_NOT_FOUND`: an anchor is not a pipeline of this location.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<PipelinePositionBadRequestDTOCode>))]
         public PipelinePositionBadRequestDTOCode Code { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -9654,18 +9651,18 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// Whether the pipeline was successfully deleted
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("success", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("success")]
         public bool Success { get; set; }
 
         /// <summary>
         /// Error message if the deletion failed
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         public string Message { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -9681,19 +9678,19 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// Always `true`
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("success", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("success")]
         public bool Success { get; set; }
 
         /// <summary>
         /// The restored pipeline, including its stages
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("pipeline", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("pipeline")]
         [System.ComponentModel.DataAnnotations.Required]
         public PipelinesResponseSchema Pipeline { get; set; } = new PipelinesResponseSchema();
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -9709,52 +9706,52 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// Name of the pipeline
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Name { get; set; }
 
         /// <summary>
         /// The full list of stages for the copy. Each stage needs a `name` and a unique `position`. Send each source stage's `id`: the copy gets new stage ids, and the source pipeline's smart tags are copied with their stage filters moved to the new ids only for stages sent with their source `id`. A stage sent without one is created, but copied smart tags that filter on it keep pointing at the source stage and match nothing.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("stages", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("stages")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<IStageUpdate> Stages { get; set; } = new System.Collections.ObjectModel.Collection<IStageUpdate>();
 
         /// <summary>
         /// Whether the pipeline is shown in the funnel view
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("showInFunnel", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("showInFunnel")]
         public bool ShowInFunnel { get; set; }
 
         /// <summary>
         /// Whether the pipeline is shown in the pie chart view
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("showInPieChart", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("showInPieChart")]
         public bool ShowInPieChart { get; set; }
 
         /// <summary>
         /// When `true`, forecasting uses an opportunity's own `forecastProbability` when it has one, and its stage's win probability otherwise. When `false` or unset, the stage probability is always used.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("useOpportunityProbability", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("useOpportunityProbability")]
         public bool UseOpportunityProbability { get; set; }
 
         /// <summary>
         /// Identifier of the location (sub-account) this pipeline belongs to
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string LocationId { get; set; }
 
         /// <summary>
         /// How stage colors are shown: `dot` shows a colored dot next to each stage, `bg-tint` tints the stage background and `none` shows no color, whatever the stage `color` values are.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("colorRenderMode", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("colorRenderMode")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<ClonePipelineDtoColorRenderMode>))]
         public ClonePipelineDtoColorRenderMode ColorRenderMode { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -9770,13 +9767,13 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// The new pipeline, with new stage ids
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("pipeline", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("pipeline")]
         [System.ComponentModel.DataAnnotations.Required]
         public PipelinesResponseSchema Pipeline { get; set; } = new PipelinesResponseSchema();
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -9792,19 +9789,19 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// Name to give the duplicated pipeline(s)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         public string Name { get; set; }
 
         /// <summary>
         /// Target location IDs to duplicate the pipeline into (max 25)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationIds", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationIds")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<string> LocationIds { get; set; } = new System.Collections.ObjectModel.Collection<string>();
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -9820,20 +9817,20 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// The sub-account the pipeline was copied into
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string LocationId { get; set; }
 
         /// <summary>
         /// The id of the new pipeline in that sub-account
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Id { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -9849,19 +9846,19 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// Whether the pipeline was successfully duplicated to all target locations
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("success", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("success")]
         public bool Success { get; set; }
 
         /// <summary>
         /// The newly created pipelines, one per target location
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("pipelines", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("pipelines")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<DuplicatedPipelineDto> Pipelines { get; set; } = new System.Collections.ObjectModel.Collection<DuplicatedPipelineDto>();
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -9877,31 +9874,31 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// HTTP status code
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("statusCode", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("statusCode")]
         public double StatusCode { get; set; }
 
         /// <summary>
         /// Error message describing why the request is invalid
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         public string Message { get; set; }
 
         /// <summary>
         /// Set when targets already have a pipeline with the same name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<DuplicatePipelineBadRequestDTOCode>))]
         public DuplicatePipelineBadRequestDTOCode Code { get; set; }
 
         /// <summary>
         /// With `DUPLICATE_PIPELINE_NAME`: the targets that already have a pipeline with that name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationIds", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationIds")]
         public System.Collections.Generic.ICollection<string> LocationIds { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -9917,61 +9914,61 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// Name of the smart filter
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Name { get; set; }
 
         /// <summary>
         /// Description of the smart filter
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("description", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("description")]
         public string Description { get; set; }
 
         /// <summary>
         /// Type of smart filter
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("filterType", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("filterType")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<CreateSmartFilterDTOFilterType>))]
         public CreateSmartFilterDTOFilterType FilterType { get; set; }
 
         /// <summary>
         /// Identifier of the location (sub-account) this filter belongs to
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string LocationId { get; set; }
 
         /// <summary>
         /// Identifier of the pipeline this filter applies to
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("pipelineId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("pipelineId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string PipelineId { get; set; }
 
         /// <summary>
         /// Hex color code used to display the filter
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("color", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("color")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Color { get; set; }
 
         /// <summary>
         /// Filter configuration: an array of filters (`field`, `operator`, `value`) and filter groups (`group`: `AND` / `OR`, with nested `filters`), in the same format as the `filters` of `POST /opportunities/search`. Field names, and whether an operator suits the field, are not checked when the smart filter is saved.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("filters", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("filters")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<Filters2> Filters { get; set; } = new System.Collections.ObjectModel.Collection<Filters2>();
 
         /// <summary>
         /// Position of the smart filter in the ordered list
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("position", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("position")]
         public double Position { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -9987,80 +9984,80 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// Unique identifier of the smart filter
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Id { get; set; }
 
         /// <summary>
         /// Name of the smart filter
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Name { get; set; }
 
         /// <summary>
         /// Description of the smart filter
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("description", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("description")]
         public string Description { get; set; }
 
         /// <summary>
         /// Type of smart filter
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("filterType", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("filterType")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<SmartFilterResponseDTOFilterType>))]
         public SmartFilterResponseDTOFilterType FilterType { get; set; }
 
         /// <summary>
         /// Identifier of the location (sub-account) this filter belongs to
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string LocationId { get; set; }
 
         /// <summary>
         /// Identifier of the pipeline this filter applies to
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("pipelineId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("pipelineId")]
         public string PipelineId { get; set; }
 
         /// <summary>
         /// Hex color code used to display the filter
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("color", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("color")]
         public string Color { get; set; }
 
         /// <summary>
         /// Filter configuration: an array of filters (`field`, `operator`, `value`) and filter groups (`group`: `AND` / `OR`, with nested `filters`), in the same format as the `filters` of `POST /opportunities/search`. Field names, and whether an operator suits the field, are not checked when the smart filter is saved.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("filters", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("filters")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<Filters3> Filters { get; set; } = new System.Collections.ObjectModel.Collection<Filters3>();
 
         /// <summary>
         /// Position of the smart filter in the ordered list
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("position", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("position")]
         public double Position { get; set; }
 
         /// <summary>
         /// Timestamp when the smart filter was created
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("dateAdded", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("dateAdded")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public System.DateTimeOffset DateAdded { get; set; }
 
         /// <summary>
         /// Timestamp when the smart filter was last updated
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("dateUpdated", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("dateUpdated")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public System.DateTimeOffset DateUpdated { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -10076,31 +10073,31 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// List of smart filters matching the query
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("smartFilters", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("smartFilters")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<SmartFilterResponseDTO> SmartFilters { get; set; } = new System.Collections.ObjectModel.Collection<SmartFilterResponseDTO>();
 
         /// <summary>
         /// Total number of smart filters matching the query
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("total", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("total")]
         public double Total { get; set; }
 
         /// <summary>
         /// Current page number
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("page", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("page")]
         public double Page { get; set; }
 
         /// <summary>
         /// Number of items returned per page
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("limit", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("limit")]
         public double Limit { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -10116,49 +10113,49 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// Name of the smart filter
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         public string Name { get; set; }
 
         /// <summary>
         /// Description of the smart filter
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("description", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("description")]
         public string Description { get; set; }
 
         /// <summary>
         /// Type of smart filter
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("filterType", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("filterType")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<UpdateSmartFilterDTOFilterType>))]
         public UpdateSmartFilterDTOFilterType FilterType { get; set; }
 
         /// <summary>
         /// Identifier of the pipeline this filter applies to
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("pipelineId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("pipelineId")]
         public string PipelineId { get; set; }
 
         /// <summary>
         /// Hex color code used to display the filter
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("color", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("color")]
         public string Color { get; set; }
 
         /// <summary>
         /// Filter configuration: an array of filters (`field`, `operator`, `value`) and filter groups (`group`: `AND` / `OR`, with nested `filters`), in the same format as the `filters` of `POST /opportunities/search`. Field names, and whether an operator suits the field, are not checked when the smart filter is saved.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("filters", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("filters")]
         public System.Collections.Generic.ICollection<Filters4> Filters { get; set; }
 
         /// <summary>
         /// Position of the smart filter in the ordered list
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("position", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("position")]
         public double Position { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -10174,25 +10171,25 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// Whether the smart filter was deleted
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("success", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("success")]
         public bool Success { get; set; }
 
         /// <summary>
         /// Human-readable result message
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Machine-readable result code
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         public string Code { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -10208,19 +10205,19 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// The restored smart filter
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("data", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("data")]
         [System.ComponentModel.DataAnnotations.Required]
         public SmartFilterResponseDTO Data { get; set; } = new SmartFilterResponseDTO();
 
         /// <summary>
         /// Whether the smart filter was restored
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("success", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("success")]
         public bool Success { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -10236,30 +10233,30 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// The cap that was exceeded (filters or sort fields)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("max", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("max")]
         public double Max { get; set; }
 
         /// <summary>
         /// How many filters or sort fields the request sent
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("received", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("received")]
         public double Received { get; set; }
 
         /// <summary>
         /// The date-range cap, in days
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("maxDays", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("maxDays")]
         public double MaxDays { get; set; }
 
         /// <summary>
         /// Days from `startDate` to `endDate` in the request, both included
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("receivedDays", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("receivedDays")]
         public double ReceivedDays { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -10275,38 +10272,38 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// HTTP status code
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("statusCode", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("statusCode")]
         public double StatusCode { get; set; }
 
         /// <summary>
         /// HTTP status text
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         public string Error { get; set; }
 
         /// <summary>
         /// Human-readable message, translated to the caller language. Display only: read `code`. Request validation errors (a malformed body) have no `code` and return `message` as a list of strings instead.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Stable error code. `FORECAST_*_LIMIT_EXCEEDED` (422): a cap for apps was exceeded, see `arguments`. `FORECAST_SEARCH_FAILED` (400, or the status the search engine returned, for example 503): the search failed; retry later. `FORECAST_QUERY_INVALID` (500): the request could not be turned into a safe query.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<ForecastErrorDTOCode>))]
         public ForecastErrorDTOCode Code { get; set; }
 
         /// <summary>
         /// Values behind the error; which keys appear depends on `code`
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("arguments", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("arguments")]
         public ForecastErrorArgumentsDTO Arguments { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -10321,7 +10318,7 @@ namespace GHL.NET.V3.Opportunities
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -10337,59 +10334,59 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// Identifier of the location (sub-account) to generate the forecast summary for
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string LocationId { get; set; }
 
         /// <summary>
         /// Identifier of the pipeline to scope the forecast summary to
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("pipelineId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("pipelineId")]
         public string PipelineId { get; set; }
 
         /// <summary>
         /// Dimension of the rows. `stage` lists the stages of `pipelineId` in pipeline order (or every stage with deals when no pipeline is sent); `status` always returns the open, won, lost and abandoned rows, the last two zero.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("groupBy", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("groupBy")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<ForecastSummaryQueryDtoGroupBy>))]
         public ForecastSummaryQueryDtoGroupBy GroupBy { get; set; }
 
         /// <summary>
         /// Time bucket used when grouping by close date
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("closeDateBucket", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("closeDateBucket")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<ForecastSummaryQueryDtoCloseDateBucket>))]
         public ForecastSummaryQueryDtoCloseDateBucket CloseDateBucket { get; set; } = GHL.NET.V3.Opportunities.ForecastSummaryQueryDtoCloseDateBucket.Month;
 
         /// <summary>
         /// For `close_date` grouping: `windowed` returns 5 periods (two before the current one, the current one, two after, in UTC); `all_available` returns every period that has deals.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("closeDateMode", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("closeDateMode")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<ForecastSummaryQueryDtoCloseDateMode>))]
         public ForecastSummaryQueryDtoCloseDateMode CloseDateMode { get; set; } = GHL.NET.V3.Opportunities.ForecastSummaryQueryDtoCloseDateMode.Windowed;
 
         /// <summary>
         /// Search query to filter opportunities (max 75 characters)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("query", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("query")]
         public string Query { get; set; }
 
         /// <summary>
         /// Not used: the summary returns totals and rows, not opportunities, so sorting does not change it. Apps can send up to 5 entries.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("sort", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("sort")]
         public System.Collections.Generic.ICollection<SortDTO> Sort { get; set; }
 
         /// <summary>
         /// Opportunity filters, as in opportunity search: field filters or nested groups. A `forecast_expected_close_date` range narrows the window (open deals by expected close date, won deals by win date). Apps can send up to 20, counting the filters inside groups.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("filters", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("filters")]
         public System.Collections.Generic.ICollection<object> Filters { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -10405,36 +10402,36 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// Best case: unweighted value of open opportunities plus closed-won value. Lost and abandoned are not counted.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("bestCase", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("bestCase")]
         public double BestCase { get; set; }
 
         /// <summary>
         /// Probability-weighted total value of all open opportunities
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("weightedForecast", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("weightedForecast")]
         public double WeightedForecast { get; set; }
 
         /// <summary>
         /// Value of won opportunities in scope (won in the requested window when a close-date filter is sent)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("closedWon", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("closedWon")]
         public double ClosedWon { get; set; }
 
         /// <summary>
         /// Count of open opportunities in scope
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("activeOpportunities", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("activeOpportunities")]
         public double ActiveOpportunities { get; set; }
 
         /// <summary>
         /// Weighted forecast as a percentage of the best-case total
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("weightedCoveragePct", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("weightedCoveragePct")]
         public double WeightedCoveragePct { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -10450,30 +10447,30 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// Count of open opportunities missing a forecast expected close date
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("missingForecastExpectedCloseDateCount", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("missingForecastExpectedCloseDateCount")]
         public double MissingForecastExpectedCloseDateCount { get; set; }
 
         /// <summary>
         /// Count of open opportunities missing a monetary amount
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("missingAmountCount", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("missingAmountCount")]
         public double MissingAmountCount { get; set; }
 
         /// <summary>
         /// Count of open opportunities whose forecast expected close date has already passed
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("overdueForecastExpectedCloseDateCount", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("overdueForecastExpectedCloseDateCount")]
         public double OverdueForecastExpectedCloseDateCount { get; set; }
 
         /// <summary>
         /// Total count of open opportunities considered for readiness checks
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("totalOpenCount", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("totalOpenCount")]
         public double TotalOpenCount { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -10489,86 +10486,86 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// Stable key of the row: the stage id (`stage`), the owner user id or `__unassigned__` (`owner`), the status code `open`, `won`, `lost` or `abandoned` (`status`), or the period start date YYYY-MM-DD (`close_date`)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("key", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("key")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Key { get; set; }
 
         /// <summary>
         /// Display text only, do not parse it: the same as `key`, except `Unassigned` for the owner row without an owner and the English status name (`Open`, `Won`, …) for status rows. Resolve stage and user names from their ids.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("label", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("label")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Label { get; set; }
 
         /// <summary>
         /// Count of opportunities in this group
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("opportunities", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("opportunities")]
         public double Opportunities { get; set; }
 
         /// <summary>
         /// Best case of this group: unweighted value of its open opportunities plus its closed-won value
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("bestCase", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("bestCase")]
         public double BestCase { get; set; }
 
         /// <summary>
         /// Probability-weighted total value of open opportunities in this group
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("weighted", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("weighted")]
         public double Weighted { get; set; }
 
         /// <summary>
         /// Total value of closed-won opportunities in this group
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("closedWon", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("closedWon")]
         public double ClosedWon { get; set; }
 
         /// <summary>
         /// Unweighted value of open opportunities in this group (bestCase minus closedWon)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("openUnweighted", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("openUnweighted")]
         public double OpenUnweighted { get; set; }
 
         /// <summary>
         /// Weighted value representing the open potential in this group
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("openPotential", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("openPotential")]
         public double OpenPotential { get; set; }
 
         /// <summary>
         /// Open potential as a percentage of the unweighted open value
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("openPotentialPct", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("openPotentialPct")]
         public double OpenPotentialPct { get; set; }
 
         /// <summary>
         /// Total potential value in this group (open potential plus closed-won)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("totalPotential", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("totalPotential")]
         public double TotalPotential { get; set; }
 
         /// <summary>
         /// Total potential as a percentage of the best-case value
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("totalPotentialPct", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("totalPotentialPct")]
         public double TotalPotentialPct { get; set; }
 
         /// <summary>
         /// Effective win-probability applied when weighting opportunities in this group
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("effectiveProbability", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("effectiveProbability")]
         public double EffectiveProbability { get; set; }
 
         /// <summary>
         /// This group's share of the overall best-case total, as a percentage
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("sharePct", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("sharePct")]
         public double SharePct { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -10584,24 +10581,24 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// Total count of opportunities across all groups
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("opportunities", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("opportunities")]
         public double Opportunities { get; set; }
 
         /// <summary>
         /// Total monetary value across all groups
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("totalAmount", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("totalAmount")]
         public double TotalAmount { get; set; }
 
         /// <summary>
         /// Total probability-weighted value across all groups
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("weighted", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("weighted")]
         public double Weighted { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -10617,42 +10614,42 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// Dimension the summary rows are grouped by
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("groupBy", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("groupBy")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<ForecastSummaryGroupingDtoGroupBy>))]
         public ForecastSummaryGroupingDtoGroupBy GroupBy { get; set; }
 
         /// <summary>
         /// Time bucket used when grouping by close date, or null when not grouping by close date
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("closeDateBucket", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("closeDateBucket")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<ForecastSummaryGroupingDtoCloseDateBucket>))]
         public ForecastSummaryGroupingDtoCloseDateBucket? CloseDateBucket { get; set; }
 
         /// <summary>
         /// Close date windowing mode used, or null when not grouping by close date
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("closeDateMode", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("closeDateMode")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<ForecastSummaryGroupingDtoCloseDateMode>))]
         public ForecastSummaryGroupingDtoCloseDateMode? CloseDateMode { get; set; }
 
         /// <summary>
         /// Forecast summary rows, one per group
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("rows", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("rows")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<ForecastSummaryGroupingRowDto> Rows { get; set; } = new System.Collections.ObjectModel.Collection<ForecastSummaryGroupingRowDto>();
 
         /// <summary>
         /// Totals aggregated across all groups
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("total", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("total")]
         [System.ComponentModel.DataAnnotations.Required]
         public ForecastSummaryGroupingTotalDto Total { get; set; } = new ForecastSummaryGroupingTotalDto();
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -10668,26 +10665,26 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// Identifier of the location (sub-account) the summary was generated for
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string LocationId { get; set; }
 
         /// <summary>
         /// Identifier of the pipeline the summary was scoped to, or null when covering all pipelines
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("pipelineId", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("pipelineId")]
         public string PipelineId { get; set; }
 
         /// <summary>
         /// Timestamp when the forecast summary was generated
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("generatedAt", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("generatedAt")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string GeneratedAt { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -10703,34 +10700,34 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// Top-line forecast metrics for the requested scope
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("summary", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("summary")]
         [System.ComponentModel.DataAnnotations.Required]
         public ForecastSummaryMetricsDto Summary { get; set; } = new ForecastSummaryMetricsDto();
 
         /// <summary>
         /// Data-quality readiness statistics for opportunities in scope
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("readiness", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("readiness")]
         [System.ComponentModel.DataAnnotations.Required]
         public ForecastReadinessStatsDto Readiness { get; set; } = new ForecastReadinessStatsDto();
 
         /// <summary>
         /// Forecast summary broken down by the requested grouping dimension
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("grouping", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("grouping")]
         [System.ComponentModel.DataAnnotations.Required]
         public ForecastSummaryGroupingDto Grouping { get; set; } = new ForecastSummaryGroupingDto();
 
         /// <summary>
         /// Metadata describing the scope and generation time of this summary
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("meta", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("meta")]
         [System.ComponentModel.DataAnnotations.Required]
         public ForecastSummaryMetaDto Meta { get; set; } = new ForecastSummaryMetaDto();
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -10746,25 +10743,25 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// Minimum number of times the close date must have slipped to qualify as high risk
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("minSlippageCount", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("minSlippageCount")]
         public double MinSlippageCount { get; set; }
 
         /// <summary>
         /// Minimum total number of days the close date must have slipped to qualify as high risk
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("minDaysSlipped", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("minDaysSlipped")]
         public double MinDaysSlipped { get; set; }
 
         /// <summary>
         /// Condition to evaluate high risk thresholds
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("condition", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("condition")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<ForecastSlippageHighRiskThresholdDtoCondition>))]
         public ForecastSlippageHighRiskThresholdDtoCondition Condition { get; set; } = GHL.NET.V3.Opportunities.ForecastSlippageHighRiskThresholdDtoCondition.Or;
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -10780,25 +10777,25 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// Minimum number of times the close date must have slipped to qualify as medium risk
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("minSlippageCount", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("minSlippageCount")]
         public double MinSlippageCount { get; set; }
 
         /// <summary>
         /// Minimum total number of days the close date must have slipped to qualify as medium risk
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("minDaysSlipped", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("minDaysSlipped")]
         public double MinDaysSlipped { get; set; }
 
         /// <summary>
         /// Condition to evaluate medium risk thresholds
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("condition", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("condition")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<ForecastSlippageMediumRiskThresholdDtoCondition>))]
         public ForecastSlippageMediumRiskThresholdDtoCondition Condition { get; set; } = GHL.NET.V3.Opportunities.ForecastSlippageMediumRiskThresholdDtoCondition.And;
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -10814,25 +10811,25 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// Minimum number of times the close date must have slipped to qualify as low risk
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("minSlippageCount", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("minSlippageCount")]
         public double MinSlippageCount { get; set; }
 
         /// <summary>
         /// Minimum total number of days the close date must have slipped to qualify as low risk
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("minDaysSlipped", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("minDaysSlipped")]
         public double MinDaysSlipped { get; set; }
 
         /// <summary>
         /// Condition to evaluate low risk thresholds
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("condition", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("condition")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<ForecastSlippageLowRiskThresholdDtoCondition>))]
         public ForecastSlippageLowRiskThresholdDtoCondition Condition { get; set; } = GHL.NET.V3.Opportunities.ForecastSlippageLowRiskThresholdDtoCondition.And;
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -10848,24 +10845,24 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// Thresholds used to classify opportunities as high slippage risk
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("high", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("high")]
         public ForecastSlippageHighRiskThresholdDto High { get; set; }
 
         /// <summary>
         /// Thresholds used to classify opportunities as medium slippage risk
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("medium", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("medium")]
         public ForecastSlippageMediumRiskThresholdDto Medium { get; set; }
 
         /// <summary>
         /// Thresholds used to classify opportunities as low slippage risk
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("low", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("low")]
         public ForecastSlippageLowRiskThresholdDto Low { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -10881,75 +10878,75 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// Identifier of the location (sub-account) to generate the slippage report for
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string LocationId { get; set; }
 
         /// <summary>
         /// Identifier of the pipeline to scope the slippage report to
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("pipelineId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("pipelineId")]
         public string PipelineId { get; set; }
 
         /// <summary>
         /// Only deals last pushed back on or after this day (YYYY-MM-DD, location timezone). Send with `endDate`. Apps can ask for up to 366 days.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("startDate", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("startDate")]
         public string StartDate { get; set; }
 
         /// <summary>
         /// Only deals last pushed back on or before this day (YYYY-MM-DD, location timezone). Send with `startDate`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("endDate", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("endDate")]
         public string EndDate { get; set; }
 
         /// <summary>
         /// Filter opportunities by slippage risk level
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("risk", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("risk")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<ForecastSlippageQueryDtoRisk>))]
         public ForecastSlippageQueryDtoRisk Risk { get; set; }
 
         /// <summary>
         /// Custom thresholds used to classify opportunities into high/medium/low slippage risk. Defaults apply when omitted.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("riskThresholds", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("riskThresholds")]
         public ForecastSlippageRiskThresholdsDto RiskThresholds { get; set; }
 
         /// <summary>
         /// Search query to filter opportunities (max 75 characters)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("query", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("query")]
         public string Query { get; set; }
 
         /// <summary>
         /// Sort order for the returned opportunities. Defaults to the most recently pushed back first. Apps can send up to 5 entries.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("sort", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("sort")]
         public System.Collections.Generic.ICollection<SortDTO> Sort { get; set; }
 
         /// <summary>
         /// Opportunity filters, as in opportunity search: field filters or nested groups. Filters on `status`, `location_id` and the slippage fields are ignored. Apps can send up to 20, counting the filters inside groups.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("filters", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("filters")]
         public System.Collections.Generic.ICollection<object> Filters { get; set; }
 
         /// <summary>
         /// Page number for pagination
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("page", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("page")]
         public double Page { get; set; }
 
         /// <summary>
         /// Number of items to return per page (max 200)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("limit", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("limit")]
         [System.ComponentModel.DataAnnotations.Range(double.MinValue, 200D)]
         public double Limit { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -10965,67 +10962,68 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// Risk level code of this group
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("risk", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("risk")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<ForecastSlippageSummaryGroupDtoRisk>))]
         public ForecastSlippageSummaryGroupDtoRisk Risk { get; set; }
 
         /// <summary>
         /// English display text for the group. Display only: it may change, so do not parse it.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("label", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("label")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Label { get; set; }
 
         /// <summary>
         /// English display text for the rule. Display only: it may change, so do not parse it. The rule is given as codes in `minSlippageCount`, `minDaysSlipped`, `condition` and `excludesRisks`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("rule", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("rule")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Rule { get; set; }
 
         /// <summary>
         /// Minimum number of close-date pushes for this group
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("minSlippageCount", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("minSlippageCount")]
         public double MinSlippageCount { get; set; }
 
         /// <summary>
         /// Minimum total days the close date was pushed for this group
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("minDaysSlipped", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("minDaysSlipped")]
         public double MinDaysSlipped { get; set; }
 
         /// <summary>
         /// How the two minimums combine: `or` (either is enough) or `and` (both are needed)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("condition", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("condition")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<ForecastSlippageSummaryGroupDtoCondition>))]
         public ForecastSlippageSummaryGroupDtoCondition Condition { get; set; }
 
         /// <summary>
         /// Higher risk levels a deal of this group does not match (a deal belongs to its highest level only)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("excludesRisks", Required = Newtonsoft.Json.Required.Always, ItemConverterType = typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("excludesRisks")]
+        // TODO(system.text.json): Add ItemConverterType with enum converter when supported
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<ExcludesRisks> ExcludesRisks { get; set; } = new System.Collections.ObjectModel.Collection<ExcludesRisks>();
 
         /// <summary>
         /// Number of slipped open opportunities in this group
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("count", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("count")]
         public double Count { get; set; }
 
         /// <summary>
         /// Total monetary value of the opportunities in this group
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("totalValue", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("totalValue")]
         public double TotalValue { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -11041,25 +11039,25 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// Number of open opportunities whose close date was pushed back
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("totalSlippedCount", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("totalSlippedCount")]
         public double TotalSlippedCount { get; set; }
 
         /// <summary>
         /// Total monetary value of those opportunities
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("totalSlippedValue", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("totalSlippedValue")]
         public double TotalSlippedValue { get; set; }
 
         /// <summary>
         /// One group per risk level, always in the order high, medium, low
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("groups", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("groups")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<ForecastSlippageSummaryGroupDto> Groups { get; set; } = new System.Collections.ObjectModel.Collection<ForecastSlippageSummaryGroupDto>();
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -11075,93 +11073,93 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// Opportunity id
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Id { get; set; }
 
         /// <summary>
         /// Opportunity name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         public string Name { get; set; }
 
         /// <summary>
         /// Pipeline id
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("pipelineId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("pipelineId")]
         public string PipelineId { get; set; }
 
         /// <summary>
         /// Monetary value of the opportunity
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("amount", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("amount")]
         public double Amount { get; set; }
 
         /// <summary>
         /// Win probability used for the forecast, 0 to 100
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("probability", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("probability")]
         public double Probability { get; set; }
 
         /// <summary>
         /// Pipeline stage id
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("stage", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("stage")]
         public string Stage { get; set; }
 
         /// <summary>
         /// Owner (assigned user) id. Same value as `ownerId`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("owner", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("owner")]
         public string Owner { get; set; }
 
         /// <summary>
         /// Owner (assigned user) id
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("ownerId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("ownerId")]
         public string OwnerId { get; set; }
 
         /// <summary>
         /// First expected close date (YYYY-MM-DD, UTC)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("origCloseDate", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("origCloseDate")]
         public string OrigCloseDate { get; set; }
 
         /// <summary>
         /// Current expected close date (YYYY-MM-DD, UTC)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("newCloseDate", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("newCloseDate")]
         public string NewCloseDate { get; set; }
 
         /// <summary>
         /// Total days the close date was pushed back
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("daysSlipped", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("daysSlipped")]
         public double DaysSlipped { get; set; }
 
         /// <summary>
         /// Number of times the close date was pushed back
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("slippageCount", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("slippageCount")]
         public double SlippageCount { get; set; }
 
         /// <summary>
         /// When the close date was last pushed back (ISO 8601, UTC)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("lastSlippedAt", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("lastSlippedAt")]
         public string LastSlippedAt { get; set; }
 
         /// <summary>
         /// Risk level code of the opportunity
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("risk", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("risk")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<ForecastSlippageDealDtoRisk>))]
         public ForecastSlippageDealDtoRisk Risk { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -11177,30 +11175,30 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// Page returned
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("page", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("page")]
         public double Page { get; set; }
 
         /// <summary>
         /// Page size used
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("limit", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("limit")]
         public double Limit { get; set; }
 
         /// <summary>
         /// Total matching opportunities
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("total", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("total")]
         public double Total { get; set; }
 
         /// <summary>
         /// Total pages
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("totalPages", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("totalPages")]
         public double TotalPages { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -11216,27 +11214,27 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// Totals and the three risk groups
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("summary", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("summary")]
         [System.ComponentModel.DataAnnotations.Required]
         public ForecastSlippageSummaryDto Summary { get; set; } = new ForecastSlippageSummaryDto();
 
         /// <summary>
         /// Slipped open opportunities for the requested page
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("opportunities", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("opportunities")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<ForecastSlippageDealDto> Opportunities { get; set; } = new System.Collections.ObjectModel.Collection<ForecastSlippageDealDto>();
 
         /// <summary>
         /// Pagination of `opportunities`
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("pagination", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("pagination")]
         [System.ComponentModel.DataAnnotations.Required]
         public ForecastSlippagePaginationDto Pagination { get; set; } = new ForecastSlippagePaginationDto();
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -11252,54 +11250,54 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// Unique identifier of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         public string Id { get; set; }
 
         /// <summary>
         /// Full name of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         public string Name { get; set; }
 
         /// <summary>
         /// Company name associated with the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("companyName", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("companyName")]
         public string CompanyName { get; set; }
 
         /// <summary>
         /// Email address of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("email", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("email")]
         public string Email { get; set; }
 
         /// <summary>
         /// Phone number of the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("phone", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("phone")]
         public string Phone { get; set; }
 
         /// <summary>
         /// Tags associated with the contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("tags", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("tags")]
         public System.Collections.Generic.ICollection<string> Tags { get; set; }
 
         /// <summary>
         /// Identifier of the user the contact is assigned to
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("assignedTo", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("assignedTo")]
         public string AssignedTo { get; set; }
 
         /// <summary>
         /// User IDs following this contact
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("followers", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("followers")]
         public System.Collections.Generic.ICollection<string> Followers { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -11315,187 +11313,187 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// Unique identifier of the opportunity
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         public string Id { get; set; }
 
         /// <summary>
         /// Name of the opportunity
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         public string Name { get; set; }
 
         /// <summary>
         /// Monetary value of the opportunity
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("monetaryValue", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("monetaryValue")]
         public double MonetaryValue { get; set; }
 
         /// <summary>
         /// Identifier of the pipeline the opportunity belongs to
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("pipelineId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("pipelineId")]
         public string PipelineId { get; set; }
 
         /// <summary>
         /// Identifier of the pipeline stage the opportunity is in
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("pipelineStageId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("pipelineStageId")]
         public string PipelineStageId { get; set; }
 
         /// <summary>
         /// Identifier of the user the opportunity is assigned to
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("assignedTo", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("assignedTo")]
         public string AssignedTo { get; set; }
 
         /// <summary>
         /// Current status of the opportunity
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("status", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("status")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<GetOpportunityResponseSchemaStatus>))]
         public GetOpportunityResponseSchemaStatus Status { get; set; }
 
         /// <summary>
         /// Source of the opportunity
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("source", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("source")]
         public string Source { get; set; }
 
         /// <summary>
         /// ISO 8601 timestamp of the last status change
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("lastStatusChangeAt", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("lastStatusChangeAt")]
         public string LastStatusChangeAt { get; set; }
 
         /// <summary>
         /// ISO 8601 timestamp of the last stage change
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("lastStageChangeAt", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("lastStageChangeAt")]
         public string LastStageChangeAt { get; set; }
 
         /// <summary>
         /// ISO 8601 timestamp when the opportunity was created
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("createdAt", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("createdAt")]
         public string CreatedAt { get; set; }
 
         /// <summary>
         /// ISO 8601 timestamp when the opportunity was last updated
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("updatedAt", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("updatedAt")]
         public string UpdatedAt { get; set; }
 
         /// <summary>
         /// Identifier of the contact linked to the opportunity. Absent/null for contactless opportunities.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("contactId", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("contactId")]
         public string ContactId { get; set; }
 
         /// <summary>
         /// Whether the opportunity was created via attribution
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("isAttribute", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("isAttribute")]
         public bool IsAttribute { get; set; }
 
         /// <summary>
         /// Internal source metadata for the opportunity
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("internalSource", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("internalSource")]
         public object InternalSource { get; set; }
 
         /// <summary>
         /// Identifier of the location (sub-account) the opportunity belongs to
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationId")]
         public string LocationId { get; set; }
 
         /// <summary>
         /// ISO 8601 timestamp of the last action on the opportunity
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("lastActionDate", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("lastActionDate")]
         public string LastActionDate { get; set; }
 
         /// <summary>
         /// Index version of the opportunity record
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("indexVersion", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("indexVersion")]
         public double IndexVersion { get; set; }
 
         /// <summary>
         /// Identifier of the lost reason if the opportunity was marked lost
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("lostReasonId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("lostReasonId")]
         public string LostReasonId { get; set; }
 
         /// <summary>
         /// Custom fields associated with the opportunity
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("customFields", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("customFields")]
         public System.Collections.Generic.ICollection<CustomFieldResponseSchema> CustomFields { get; set; }
 
         /// <summary>
         /// User IDs following this opportunity
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("followers", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("followers")]
         public System.Collections.Generic.ICollection<string> Followers { get; set; }
 
         /// <summary>
         /// Expected close date for the forecast (YYYY-MM-DD)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("forecastExpectedCloseDate", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("forecastExpectedCloseDate")]
         public string ForecastExpectedCloseDate { get; set; }
 
         /// <summary>
         /// Original forecast close date before any slippage (YYYY-MM-DD)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("forecastOriginalCloseDate", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("forecastOriginalCloseDate")]
         public string ForecastOriginalCloseDate { get; set; }
 
         /// <summary>
         /// Number of times the close date has slipped
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("forecastSlippageCount", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("forecastSlippageCount")]
         public double ForecastSlippageCount { get; set; }
 
         /// <summary>
         /// Total days the close date has slipped
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("forecastDaysSlipped", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("forecastDaysSlipped")]
         public double ForecastDaysSlipped { get; set; }
 
         /// <summary>
         /// ISO 8601 timestamp of the last close-date slip
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("forecastLastSlippedAt", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("forecastLastSlippedAt")]
         public string ForecastLastSlippedAt { get; set; }
 
         /// <summary>
         /// Forecast win probability percentage (0–100)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("forecastProbability", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("forecastProbability")]
         public double ForecastProbability { get; set; }
 
         /// <summary>
         /// External object identifier for integrations
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("externalObjectId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("externalObjectId")]
         public string ExternalObjectId { get; set; }
 
         /// <summary>
         /// Metadata captured when the opportunity was imported from an external system
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("externalImportMetaData", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("externalImportMetaData")]
         public object ExternalImportMetaData { get; set; }
 
         /// <summary>
         /// Contact details associated with the opportunity
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("contact", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("contact")]
         public GetOpportunityContactResponseSchema Contact { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -11511,12 +11509,12 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// The retrieved opportunity object
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("opportunity", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("opportunity")]
         public GetOpportunityResponseSchema Opportunity { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -11532,12 +11530,12 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// Indicates whether the operation was successful
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("success", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("success")]
         public bool Success { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -11553,20 +11551,20 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// New status for the opportunity
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("status", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("status")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<UpdateStatusDtoStatus>))]
         public UpdateStatusDtoStatus Status { get; set; }
 
         /// <summary>
         /// Lost reason id (24-character hex) from `GET /opportunities/lost-reason`. Used only when the opportunity's status is, or is set to, `lost`; any other status clears the stored lost reason, and `null` clears it too. A malformed id returns 400 `LOST_REASON_NOT_FOUND`; an id that is unknown, deleted or from another location is saved as `null`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("lostReasonId", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("lostReasonId")]
         public string LostReasonId { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -11582,30 +11580,30 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// HTTP status code
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("statusCode", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("statusCode")]
         public double StatusCode { get; set; }
 
         /// <summary>
         /// Error message describing why the request is invalid
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         public string Message { get; set; }
 
         /// <summary>
         /// Machine-readable error code. `LOST_REASON_NOT_FOUND`: `lostReasonId` is malformed. A well-formed id that matches no lost reason of the location is saved as `null`, with no error.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         public string Code { get; set; }
 
         /// <summary>
         /// HTTP error name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         public string Error { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -11621,24 +11619,24 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// Custom field id. Pass either `id` or `key`. An id that matches no opportunity custom field in the location is ignored.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         public string Id { get; set; }
 
         /// <summary>
         /// Custom field key without the `opportunity.` prefix (for `opportunity.my_custom_field`, send `my_custom_field`). Pass either `id` or `key`. A key sent with the prefix, or one that matches no custom field, is ignored.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("key", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("key")]
         public string Key { get; set; }
 
         /// <summary>
         /// Value of the custom field
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("fieldValue", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("fieldValue")]
         public string FieldValue { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -11654,24 +11652,24 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// Custom field id. Pass either `id` or `key`. An id that matches no opportunity custom field in the location is ignored.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         public string Id { get; set; }
 
         /// <summary>
         /// Custom field key without the `opportunity.` prefix (for `opportunity.my_custom_field`, send `my_custom_field`). Pass either `id` or `key`. A key sent with the prefix, or one that matches no custom field, is ignored.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("key", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("key")]
         public string Key { get; set; }
 
         /// <summary>
         /// Value of the custom field
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("fieldValue", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("fieldValue")]
         public System.Collections.Generic.ICollection<string> FieldValue { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -11687,24 +11685,24 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// Custom field id. Pass either `id` or `key`. An id that matches no opportunity custom field in the location is ignored.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         public string Id { get; set; }
 
         /// <summary>
         /// Custom field key without the `opportunity.` prefix (for `opportunity.my_custom_field`, send `my_custom_field`). Pass either `id` or `key`. A key sent with the prefix, or one that matches no custom field, is ignored.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("key", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("key")]
         public string Key { get; set; }
 
         /// <summary>
         /// Value of the custom field
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("fieldValue", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("fieldValue")]
         public object FieldValue { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -11720,21 +11718,21 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// Identifier of the pipeline
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("pipelineId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("pipelineId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string PipelineId { get; set; }
 
         /// <summary>
         /// Identifier of the location (sub-account)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string LocationId { get; set; }
 
         /// <summary>
         /// Name of the opportunity, up to 255 characters. A longer name returns 422, unless it is the name already stored.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         [System.ComponentModel.DataAnnotations.StringLength(255)]
         public string Name { get; set; }
@@ -11742,64 +11740,64 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// Identifier of the pipeline stage
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("pipelineStageId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("pipelineStageId")]
         public string PipelineStageId { get; set; }
 
         /// <summary>
         /// Current status of the opportunity
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("status", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("status")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<CreateDtoV3Status>))]
         public CreateDtoV3Status Status { get; set; }
 
         /// <summary>
         /// Identifier of the contact linked to the opportunity. Optional: an opportunity can be created without a contact. Unless the location allows duplicate opportunities (`allowDuplicateOpportunity`), a contact can have only one opportunity per pipeline. Opportunities without a contact are never treated as duplicates.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("contactId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("contactId")]
         public string ContactId { get; set; }
 
         /// <summary>
         /// Monetary value of the opportunity
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("monetaryValue", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("monetaryValue")]
         [System.ComponentModel.DataAnnotations.Range(0D, double.MaxValue)]
         public double MonetaryValue { get; set; }
 
         /// <summary>
         /// Expected close date. Supported formats: YYYY/MM/DD, MM/DD/YYYY, YYYY-MM-DD, MM-DD-YYYY, YYYY.MM.DD, MM.DD.YYYY, or ISO 8601
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("forecastExpectedCloseDate", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("forecastExpectedCloseDate")]
         public string ForecastExpectedCloseDate { get; set; }
 
         /// <summary>
         /// Forecast probability, in percent (0 to 100)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("forecastProbability", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("forecastProbability")]
         [System.ComponentModel.DataAnnotations.Range(0D, 100D)]
         public double ForecastProbability { get; set; }
 
         /// <summary>
         /// Identifier of the user the opportunity is assigned to
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("assignedTo", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("assignedTo")]
         public string AssignedTo { get; set; }
 
         /// <summary>
         /// Lost reason id (24-character hex) from `GET /opportunities/lost-reason`. Used only when `status` is `lost`, and ignored otherwise. A malformed id returns 400 `LOST_REASON_NOT_FOUND`; an id that is unknown, deleted or from another location is saved as `null`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("lostReasonId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("lostReasonId")]
         public string LostReasonId { get; set; }
 
         /// <summary>
         /// Custom field values to set, each with `fieldValue`. Identify each field by `id` or by `key` (without the `opportunity.` prefix). Entries that match no opportunity custom field in the location are ignored, not rejected. `field_value` is the 2021-07-28 name and is ignored from v3 on.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("customFields", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("customFields")]
         public System.Collections.Generic.ICollection<CustomFields> CustomFields { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -11815,12 +11813,12 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// The created or retrieved opportunity object
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("opportunity", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("opportunity")]
         public SearchOpportunitiesResponseSchema Opportunity { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -11836,12 +11834,12 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// Id of the opportunity that already exists for this contact in this pipeline
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("existingId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("existingId")]
         public string ExistingId { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -11857,36 +11855,36 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// HTTP status code
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("statusCode", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("statusCode")]
         public double StatusCode { get; set; }
 
         /// <summary>
         /// Error message describing why the request is invalid
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         public string Message { get; set; }
 
         /// <summary>
         /// Machine-readable error code. `OPPORTUNITY_NO_DUPLICATE`: the contact already has an opportunity in this pipeline and the location does not allow duplicates; read `meta.existingId` and update that opportunity instead. `OPPORTUNITY_NO_OWNER_PERMISSION`: the `assignedTo` user cannot see the pipeline under its pipeline permission rule. `LOST_REASON_NOT_FOUND`: `lostReasonId` is malformed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         public string Code { get; set; }
 
         /// <summary>
         /// Details for recovering from the error. Present for `OPPORTUNITY_NO_DUPLICATE`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("meta", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("meta")]
         public OpportunityDuplicateMetaDTO Meta { get; set; }
 
         /// <summary>
         /// HTTP error name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         public string Error { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -11902,70 +11900,70 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// Identifier of the pipeline
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("pipelineId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("pipelineId")]
         public string PipelineId { get; set; }
 
         /// <summary>
         /// Name of the opportunity, up to 255 characters. A longer name returns 422, unless it is the name already stored.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         [System.ComponentModel.DataAnnotations.StringLength(255)]
         public string Name { get; set; }
 
         /// <summary>
         /// Identifier of the pipeline stage
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("pipelineStageId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("pipelineStageId")]
         public string PipelineStageId { get; set; }
 
         /// <summary>
         /// Current status of the opportunity
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("status", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("status")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<UpdateOpportunityDtoV3Status>))]
         public UpdateOpportunityDtoV3Status Status { get; set; }
 
         /// <summary>
         /// Monetary value of the opportunity. `null` leaves the stored value unchanged, and the response shows the stored value. An empty string is ignored the same way. Send `0` to clear the value.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("monetaryValue", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("monetaryValue")]
         [System.ComponentModel.DataAnnotations.Range(0D, double.MaxValue)]
         public double? MonetaryValue { get; set; }
 
         /// <summary>
         /// Expected close date. Supported formats: YYYY/MM/DD, MM/DD/YYYY, YYYY-MM-DD, MM-DD-YYYY, YYYY.MM.DD, MM.DD.YYYY, or ISO 8601
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("forecastExpectedCloseDate", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("forecastExpectedCloseDate")]
         public string ForecastExpectedCloseDate { get; set; }
 
         /// <summary>
         /// Forecast probability, in percent (0 to 100)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("forecastProbability", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("forecastProbability")]
         [System.ComponentModel.DataAnnotations.Range(0D, 100D)]
         public double ForecastProbability { get; set; }
 
         /// <summary>
         /// Identifier of the user the opportunity is assigned to
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("assignedTo", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("assignedTo")]
         public string AssignedTo { get; set; }
 
         /// <summary>
         /// Lost reason id (24-character hex) from `GET /opportunities/lost-reason`. Used only when the opportunity's status is, or is set to, `lost`; any other status clears the stored lost reason, and `null` clears it too. A malformed id returns 400 `LOST_REASON_NOT_FOUND`; an id that is unknown, deleted or from another location is saved as `null`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("lostReasonId", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("lostReasonId")]
         public string LostReasonId { get; set; }
 
         /// <summary>
         /// Custom field values to update, each with `fieldValue`. Identify each field by `id` or by `key` (without the `opportunity.` prefix). Entries that match no opportunity custom field in the location are ignored, not rejected. `field_value` is the 2021-07-28 name and is ignored from v3 on.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("customFields", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("customFields")]
         public System.Collections.Generic.ICollection<CustomFields2> CustomFields { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -11981,30 +11979,30 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// HTTP status code
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("statusCode", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("statusCode")]
         public double StatusCode { get; set; }
 
         /// <summary>
         /// Error message describing why the request is invalid
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         public string Message { get; set; }
 
         /// <summary>
         /// Machine-readable error code. `OPPORTUNITY_NO_DUPLICATE`: the opportunity is being moved to a pipeline where its contact already has an opportunity and the location does not allow duplicates. `OPPORTUNITY_NO_OWNER_PERMISSION`: the `assignedTo` user cannot see the pipeline under its pipeline permission rule. `LOST_REASON_NOT_FOUND`: `lostReasonId` is malformed.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         public string Code { get; set; }
 
         /// <summary>
         /// HTTP error name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         public string Error { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -12020,12 +12018,12 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// Not supported for apps: sending `true` returns 400 `OPPORTUNITY_FORCE_RESTORE_NOT_SUPPORTED`. If the opportunity's contact is deleted, restore the contact through the Contacts API first, then restore the opportunity.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("forceRestore", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("forceRestore")]
         public bool ForceRestore { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -12041,36 +12039,36 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// HTTP status code
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("statusCode", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("statusCode")]
         public double StatusCode { get; set; }
 
         /// <summary>
         /// Error message describing why the opportunity cannot be restored
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         public string Message { get; set; }
 
         /// <summary>
         /// Machine-readable error code. `OPPORTUNITY_NOT_DELETED`: the opportunity is not deleted. `OPPORTUNITY_FORCE_RESTORE_NOT_SUPPORTED`: `forceRestore` is `true`; restore the contact through the Contacts API first, then restore the opportunity. `OPPORTUNITY_CONTACT_DELETED_RESTORE`: the opportunity's contact is deleted; restore the contact first. `OPPORTUNITY_RESTORE_PIPELINE_DELETED`: the pipeline has been deleted. `OPPORTUNITY_RESTORE_STAGE_NOT_FOUND`: the pipeline has no stages to restore the opportunity into. `OPPORTUNITY_NO_DUPLICATE`: the contact already has an opportunity in this pipeline and the location does not allow duplicates; read `meta.existingId`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         public string Code { get; set; }
 
         /// <summary>
         /// Details for recovering from the error. Present for `OPPORTUNITY_NO_DUPLICATE`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("meta", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("meta")]
         public OpportunityDuplicateMetaDTO Meta { get; set; }
 
         /// <summary>
         /// HTTP error name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         public string Error { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -12086,107 +12084,107 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// Opportunity id. When sent, that opportunity is updated. An id that does not exist creates a new opportunity instead; an id that belongs to another location returns 404.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("id", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("id")]
         public string Id { get; set; }
 
         /// <summary>
         /// Pipeline Id. Required when `id` is not sent: the upsert then matches within this pipeline (see `contactId`).
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("pipelineId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("pipelineId")]
         public string PipelineId { get; set; }
 
         /// <summary>
         /// Identifier of the location (sub-account)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string LocationId { get; set; }
 
         /// <summary>
         /// User ids to add to or remove from the followers, depending on `followersActionType`
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("followers", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("followers")]
         public System.Collections.Generic.ICollection<string> Followers { get; set; }
 
         /// <summary>
         /// Set to true to remove all followers
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("isRemoveAllFollowers", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("isRemoveAllFollowers")]
         public bool IsRemoveAllFollowers { get; set; }
 
         /// <summary>
         /// Whether `followers` are added or removed
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("followersActionType", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("followersActionType")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<UpsertOpportunityDtoV3FollowersActionType>))]
         public UpsertOpportunityDtoV3FollowersActionType FollowersActionType { get; set; } = GHL.NET.V3.Opportunities.UpsertOpportunityDtoV3FollowersActionType.Add;
 
         /// <summary>
         /// Contact Id, the match key when `id` is not sent: the newest opportunity for this contact in `pipelineId` is updated, and a new one is created when there is none. Without `id` or `contactId` a new opportunity is always created, and `name` is required.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("contactId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("contactId")]
         public string ContactId { get; set; }
 
         /// <summary>
         /// Name of the opportunity, up to 255 characters. A longer name returns 422, unless it is the name already stored.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("name", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("name")]
         [System.ComponentModel.DataAnnotations.StringLength(255)]
         public string Name { get; set; }
 
         /// <summary>
         /// Current status of the opportunity
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("status", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("status")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<UpsertOpportunityDtoV3Status>))]
         public UpsertOpportunityDtoV3Status Status { get; set; }
 
         /// <summary>
         /// Identifier of the pipeline stage
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("pipelineStageId", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("pipelineStageId")]
         public string PipelineStageId { get; set; }
 
         /// <summary>
         /// Monetary value of the opportunity. A number, or a numeric string such as `"1200.50"` or `"$1,200.50"` (characters other than digits and the decimal point are dropped). Must not be negative. `null`, an empty string, a value with no number in it, or a malformed amount (exponent notation such as `"1e3"`, more than one decimal point, or a comma after the decimal point) is ignored, and an existing opportunity keeps its stored value.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("monetaryValue", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("monetaryValue")]
         public double? MonetaryValue { get; set; }
 
         /// <summary>
         /// Expected close date. Supported formats: YYYY/MM/DD, MM/DD/YYYY, YYYY-MM-DD, MM-DD-YYYY, YYYY.MM.DD, MM.DD.YYYY, or ISO 8601
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("forecastExpectedCloseDate", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("forecastExpectedCloseDate")]
         public string ForecastExpectedCloseDate { get; set; }
 
         /// <summary>
         /// Forecast probability, in percent (0 to 100)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("forecastProbability", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("forecastProbability")]
         [System.ComponentModel.DataAnnotations.Range(0D, 100D)]
         public double ForecastProbability { get; set; }
 
         /// <summary>
         /// Identifier of the user the opportunity is assigned to
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("assignedTo", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("assignedTo")]
         public string AssignedTo { get; set; }
 
         /// <summary>
         /// Lost reason id (24-character hex) from `GET /opportunities/lost-reason`. Used only when the opportunity's status is, or is set to, `lost`; any other status clears the stored lost reason, and `null` clears it too. A malformed id returns 400 `LOST_REASON_NOT_FOUND`; an id that is unknown, deleted or from another location is saved as `null`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("lostReasonId", Required = Newtonsoft.Json.Required.Default, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("lostReasonId")]
         public string LostReasonId { get; set; }
 
         /// <summary>
         /// Custom field values to set, each with `fieldValue`. Identify each field by `id` or by `key` (without the `opportunity.` prefix). Entries that match no opportunity custom field in the location are ignored, not rejected. Upsert still reads the 2021-07-28 `field_value`; when both are sent, `fieldValue` wins.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("customFields", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("customFields")]
         public System.Collections.Generic.ICollection<CustomFields3> CustomFields { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -12202,19 +12200,19 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// The updated or newly created opportunity
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("opportunity", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("opportunity")]
         [System.ComponentModel.DataAnnotations.Required]
         public SearchOpportunitiesResponseSchema Opportunity { get; set; } = new SearchOpportunitiesResponseSchema();
 
         /// <summary>
         /// Indicates whether the opportunity was newly created (true) or updated (false)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("new", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("new")]
         public bool New { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -12230,30 +12228,30 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// HTTP status code
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("statusCode", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("statusCode")]
         public double StatusCode { get; set; }
 
         /// <summary>
         /// Error message describing why the request is invalid
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         public string Message { get; set; }
 
         /// <summary>
         /// Machine-readable error code. `OPPORTUNITY_NO_DUPLICATE`: the contact already has an opportunity in the pipeline and the location does not allow duplicates. `OPPORTUNITY_NO_OWNER_PERMISSION`: the `assignedTo` user cannot see the pipeline under its pipeline permission rule. `LOST_REASON_NOT_FOUND`: `lostReasonId` is malformed. `OPPORTUNITY_PIPELINE_CONTACT_LOCATION_REQUIRED`: no `id` was sent and `pipelineId` or `locationId` is missing. `OPPORTUNITY_NAME_REQUIRED`: a new opportunity without a contact has no `name`. `OPPORTUNITY_NOT_FOUND`: the `id` belongs to another location.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         public string Code { get; set; }
 
         /// <summary>
         /// HTTP error name
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         public string Error { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -12269,13 +12267,13 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// Array of user IDs to add or remove as followers (max 10)
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("followers", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("followers")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<string> Followers { get; set; } = new System.Collections.ObjectModel.Collection<string>();
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -12291,18 +12289,18 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// Current list of all follower user IDs after the operation
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("followers", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("followers")]
         public System.Collections.Generic.ICollection<string> Followers { get; set; }
 
         /// <summary>
         /// User IDs that were successfully added as followers
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("followersAdded", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("followersAdded")]
         public System.Collections.Generic.ICollection<string> FollowersAdded { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -12318,12 +12316,12 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// User ids to remove as followers (max 10). Ids that are not followers are ignored. Not needed when `isRemoveAllFollowers` is `true`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("followers", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("followers")]
         public System.Collections.Generic.ICollection<string> Followers { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -12339,18 +12337,18 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// Current list of all follower user IDs after the operation
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("followers", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("followers")]
         public System.Collections.Generic.ICollection<string> Followers { get; set; }
 
         /// <summary>
         /// User IDs that were successfully removed as followers
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("followersRemoved", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("followersRemoved")]
         public System.Collections.Generic.ICollection<string> FollowersRemoved { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -12366,49 +12364,49 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// Pipeline the rule applies to
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("pipelineId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("pipelineId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string PipelineId { get; set; }
 
         /// <summary>
         /// Location (sub-account) of the pipeline
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string LocationId { get; set; }
 
         /// <summary>
         /// Who can see the pipeline. `all`: every user, with `defaultAccessType`. `some`: only the users in `overrides`. `all_except`: every user with `defaultAccessType`, except the users in `overrides`, who get their override instead. `none`: no user. Admin users always have full access, whatever the rule. Defaults to `all`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("defaultAccess", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("defaultAccess")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<AppPipelinePermissionDtoDefaultAccess>))]
         public AppPipelinePermissionDtoDefaultAccess DefaultAccess { get; set; }
 
         /// <summary>
         /// Access given by `all` and `all_except`: `view`, `edit` (edit includes view) or `none`. Ignored by `some` and `none`. Defaults to `view`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("defaultAccessType", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("defaultAccessType")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<AppPipelinePermissionDtoDefaultAccessType>))]
         public AppPipelinePermissionDtoDefaultAccessType DefaultAccessType { get; set; }
 
         /// <summary>
         /// Per-user access, keyed by user id. Empty when the mode does not use overrides.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("overrides", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("overrides")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.IDictionary<string, Anonymous> Overrides { get; set; } = new System.Collections.Generic.Dictionary<string, Anonymous>();
 
         /// <summary>
         /// `true` when the pipeline has no saved rule, so the built-in rule applies: every user can view it and only admins can edit it. Create a rule with Create Pipeline Permissions to change that.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("isDefault", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("isDefault")]
         public bool IsDefault { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -12424,13 +12422,13 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// One entry for every pipeline of the location, including pipelines with no saved rule (`isDefault: true`).
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("permissions", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("permissions")]
         [System.ComponentModel.DataAnnotations.Required]
         public System.Collections.Generic.ICollection<AppPipelinePermissionDto> Permissions { get; set; } = new System.Collections.ObjectModel.Collection<AppPipelinePermissionDto>();
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -12446,13 +12444,13 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// The permission rule of the pipeline
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("permission", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("permission")]
         [System.ComponentModel.DataAnnotations.Required]
         public AppPipelinePermissionDto Permission { get; set; } = new AppPipelinePermissionDto();
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -12468,40 +12466,40 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// Location (sub-account) the pipeline belongs to. Must be the location of your token.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string LocationId { get; set; }
 
         /// <summary>
         /// Pipeline to set the rule for. It must belong to `locationId`. A pipeline has at most one rule: use Update Pipeline Permissions to change it.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("pipelineId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("pipelineId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string PipelineId { get; set; }
 
         /// <summary>
         /// Who can see the pipeline. `all`: every user, with `defaultAccessType`. `some`: only the users in `overrides`. `all_except`: every user with `defaultAccessType`, except the users in `overrides`, who get their override instead. `none`: no user. Admin users always have full access, whatever the rule. Defaults to `all`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("defaultAccess", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("defaultAccess")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<CreatePermissionsSchemaDTODefaultAccess>))]
         public CreatePermissionsSchemaDTODefaultAccess DefaultAccess { get; set; } = GHL.NET.V3.Opportunities.CreatePermissionsSchemaDTODefaultAccess.All;
 
         /// <summary>
         /// Access given by `all` and `all_except`: `view`, `edit` (edit includes view) or `none`. Ignored by `some` and `none`. Defaults to `view`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("defaultAccessType", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("defaultAccessType")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<CreatePermissionsSchemaDTODefaultAccessType>))]
         public CreatePermissionsSchemaDTODefaultAccessType DefaultAccessType { get; set; } = GHL.NET.V3.Opportunities.CreatePermissionsSchemaDTODefaultAccessType.View;
 
         /// <summary>
         /// Per-user access, keyed by user id. Used only with `some` and `all_except`, and removed for the other modes. At most 100 entries (more returns 422); each must be a user of the location (or an agency user of its company), else 400 `PERMISSIONS_INVALID_USER`. `edit: true` also gives view. An entry that would limit an admin user is dropped.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("overrides", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("overrides")]
         public System.Collections.Generic.IDictionary<string, Anonymous2> Overrides { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -12517,33 +12515,33 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// Location (sub-account) the pipeline belongs to. Required, but the location of the saved rule is always the one used.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("locationId", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("locationId")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string LocationId { get; set; }
 
         /// <summary>
         /// Who can see the pipeline. `all`: every user, with `defaultAccessType`. `some`: only the users in `overrides`. `all_except`: every user with `defaultAccessType`, except the users in `overrides`, who get their override instead. `none`: no user. Admin users always have full access, whatever the rule. Defaults to `all`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("defaultAccess", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("defaultAccess")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<UpdatePermissionsSchemaDTODefaultAccess>))]
         public UpdatePermissionsSchemaDTODefaultAccess DefaultAccess { get; set; } = GHL.NET.V3.Opportunities.UpdatePermissionsSchemaDTODefaultAccess.All;
 
         /// <summary>
         /// Access given by `all` and `all_except`: `view`, `edit` (edit includes view) or `none`. Ignored by `some` and `none`. Defaults to `view`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("defaultAccessType", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("defaultAccessType")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<UpdatePermissionsSchemaDTODefaultAccessType>))]
         public UpdatePermissionsSchemaDTODefaultAccessType DefaultAccessType { get; set; } = GHL.NET.V3.Opportunities.UpdatePermissionsSchemaDTODefaultAccessType.View;
 
         /// <summary>
         /// Per-user access, keyed by user id. Used only with `some` and `all_except`, and removed for the other modes. At most 100 entries (more returns 422); each must be a user of the location (or an agency user of its company), else 400 `PERMISSIONS_INVALID_USER`. `edit: true` also gives view. An entry that would limit an admin user is dropped.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("overrides", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("overrides")]
         public System.Collections.Generic.IDictionary<string, Anonymous3> Overrides { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -12559,20 +12557,20 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// Result message
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Message { get; set; }
 
         /// <summary>
         /// Result code
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("code", Required = Newtonsoft.Json.Required.Always)]
+        [System.Text.Json.Serialization.JsonPropertyName("code")]
         [System.ComponentModel.DataAnnotations.Required(AllowEmptyStrings = true)]
         public string Code { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -12585,15 +12583,15 @@ namespace GHL.NET.V3.Opportunities
     public partial class BadRequestDTO
     {
 
-        [Newtonsoft.Json.JsonProperty("statusCode", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("statusCode")]
         public double StatusCode { get; set; }
 
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         public string Message { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -12606,18 +12604,18 @@ namespace GHL.NET.V3.Opportunities
     public partial class UnauthorizedDTO
     {
 
-        [Newtonsoft.Json.JsonProperty("statusCode", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("statusCode")]
         public double StatusCode { get; set; }
 
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         public string Message { get; set; }
 
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         public string Error { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -12630,18 +12628,18 @@ namespace GHL.NET.V3.Opportunities
     public partial class UnprocessableDTO
     {
 
-        [Newtonsoft.Json.JsonProperty("statusCode", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("statusCode")]
         public double StatusCode { get; set; }
 
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         public System.Collections.Generic.ICollection<string> Message { get; set; }
 
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         public string Error { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -12654,18 +12652,18 @@ namespace GHL.NET.V3.Opportunities
     public partial class ForbiddenDTO
     {
 
-        [Newtonsoft.Json.JsonProperty("statusCode", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("statusCode")]
         public double StatusCode { get; set; }
 
-        [Newtonsoft.Json.JsonProperty("message", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("message")]
         public string Message { get; set; }
 
-        [Newtonsoft.Json.JsonProperty("error", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("error")]
         public string Error { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -13150,7 +13148,7 @@ namespace GHL.NET.V3.Opportunities
         /// <br/>- TEXTBOX_LIST: add the option id, `custom_fields.{customFieldId}.{optionId}`, e.g. `custom_fields.OBj007JIEmLP0IEHdV1l.c1b70ec9-664f-400f-a3fc-6f7912c5e310`.
         /// <br/>- CHECKBOX / MULTIPLE_OPTIONS: `value` is an option, or an array of options to match any of them.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
@@ -13266,31 +13264,31 @@ namespace GHL.NET.V3.Opportunities
         /// <br/>}
         /// <br/>```
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("operator", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("operator")]
         public string Operator { get; set; }
 
         /// <summary>
         /// Value to compare with (filter item). A string, number or boolean for most operators (an array matches any of its values); `{ gte, lte, gt, lt }` for `range`; omitted for `exists` / `not_exists`. `contains` and `not_contains` values need at least 3 characters.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("value", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("value")]
         public string Value { get; set; }
 
         /// <summary>
         /// Logical group operator for the nested `filters` (group item). Must be either `AND` or `OR`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("group", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("group")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<FiltersGroup>))]
         public FiltersGroup Group { get; set; }
 
         /// <summary>
         /// Array of filters or nested filter groups to be grouped together (group item), in the same form as this item
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("filters", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("filters")]
         public System.Collections.Generic.ICollection<object> Filters1 { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -13418,19 +13416,19 @@ namespace GHL.NET.V3.Opportunities
         /// <br/>]
         /// <br/>```
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// Sorting direction: `asc` for ascending, `desc` for descending
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("direction", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("direction")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<SortDirection>))]
         public SortDirection Direction { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -13584,37 +13582,37 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// Opportunity field to filter on (filter item; required there), named as in the `filters` of `POST /opportunities/search`, e.g. `status`, `assigned_to` or `custom_fields.{customFieldId}`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// Operator to apply (filter item; required there), as in the `filters` of `POST /opportunities/search`: `eq`, `not_eq`, `contains`, `not_contains`, `exists`, `not_exists` or `range`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("operator", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("operator")]
         public string Operator { get; set; }
 
         /// <summary>
         /// Value to compare with (filter item). A string, number or boolean for most operators (an array matches any of its values); `{ gte, lte, gt, lt }` for `range`; omitted for `exists` / `not_exists`. `contains` and `not_contains` values need at least 3 characters.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("value", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("value")]
         public string Value { get; set; }
 
         /// <summary>
         /// Logical group operator for the nested `filters` (group item). Must be either `AND` or `OR`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("group", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("group")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Filters2Group>))]
         public Filters2Group Group { get; set; }
 
         /// <summary>
         /// Array of filters or nested filter groups to be grouped together (group item), in the same form as this item
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("filters", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("filters")]
         public System.Collections.Generic.ICollection<object> Filters { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -13642,37 +13640,37 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// Opportunity field to filter on (filter item; required there), named as in the `filters` of `POST /opportunities/search`, e.g. `status`, `assigned_to` or `custom_fields.{customFieldId}`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// Operator to apply (filter item; required there), as in the `filters` of `POST /opportunities/search`: `eq`, `not_eq`, `contains`, `not_contains`, `exists`, `not_exists` or `range`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("operator", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("operator")]
         public string Operator { get; set; }
 
         /// <summary>
         /// Value to compare with (filter item). A string, number or boolean for most operators (an array matches any of its values); `{ gte, lte, gt, lt }` for `range`; omitted for `exists` / `not_exists`. `contains` and `not_contains` values need at least 3 characters.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("value", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("value")]
         public string Value { get; set; }
 
         /// <summary>
         /// Logical group operator for the nested `filters` (group item). Must be either `AND` or `OR`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("group", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("group")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Filters3Group>))]
         public Filters3Group Group { get; set; }
 
         /// <summary>
         /// Array of filters or nested filter groups to be grouped together (group item), in the same form as this item
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("filters", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("filters")]
         public System.Collections.Generic.ICollection<object> Filters { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -13700,37 +13698,37 @@ namespace GHL.NET.V3.Opportunities
         /// <summary>
         /// Opportunity field to filter on (filter item; required there), named as in the `filters` of `POST /opportunities/search`, e.g. `status`, `assigned_to` or `custom_fields.{customFieldId}`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("field", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("field")]
         public string Field { get; set; }
 
         /// <summary>
         /// Operator to apply (filter item; required there), as in the `filters` of `POST /opportunities/search`: `eq`, `not_eq`, `contains`, `not_contains`, `exists`, `not_exists` or `range`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("operator", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("operator")]
         public string Operator { get; set; }
 
         /// <summary>
         /// Value to compare with (filter item). A string, number or boolean for most operators (an array matches any of its values); `{ gte, lte, gt, lt }` for `range`; omitted for `exists` / `not_exists`. `contains` and `not_contains` values need at least 3 characters.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("value", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("value")]
         public string Value { get; set; }
 
         /// <summary>
         /// Logical group operator for the nested `filters` (group item). Must be either `AND` or `OR`.
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("group", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
-        [Newtonsoft.Json.JsonConverter(typeof(Newtonsoft.Json.Converters.StringEnumConverter))]
+        [System.Text.Json.Serialization.JsonPropertyName("group")]
+        [System.Text.Json.Serialization.JsonConverter(typeof(System.Text.Json.Serialization.JsonStringEnumConverter<Filters4Group>))]
         public Filters4Group Group { get; set; }
 
         /// <summary>
         /// Array of filters or nested filter groups to be grouped together (group item), in the same form as this item
         /// </summary>
-        [Newtonsoft.Json.JsonProperty("filters", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("filters")]
         public System.Collections.Generic.ICollection<object> Filters { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -14018,7 +14016,7 @@ namespace GHL.NET.V3.Opportunities
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -14051,7 +14049,7 @@ namespace GHL.NET.V3.Opportunities
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -14096,7 +14094,7 @@ namespace GHL.NET.V3.Opportunities
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -14142,15 +14140,15 @@ namespace GHL.NET.V3.Opportunities
     public partial class Anonymous
     {
 
-        [Newtonsoft.Json.JsonProperty("view", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("view")]
         public bool View { get; set; }
 
-        [Newtonsoft.Json.JsonProperty("edit", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("edit")]
         public bool Edit { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -14196,15 +14194,15 @@ namespace GHL.NET.V3.Opportunities
     public partial class Anonymous2
     {
 
-        [Newtonsoft.Json.JsonProperty("view", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("view")]
         public bool View { get; set; }
 
-        [Newtonsoft.Json.JsonProperty("edit", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("edit")]
         public bool Edit { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
@@ -14250,15 +14248,15 @@ namespace GHL.NET.V3.Opportunities
     public partial class Anonymous3
     {
 
-        [Newtonsoft.Json.JsonProperty("view", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("view")]
         public bool View { get; set; }
 
-        [Newtonsoft.Json.JsonProperty("edit", Required = Newtonsoft.Json.Required.DisallowNull, NullValueHandling = Newtonsoft.Json.NullValueHandling.Ignore)]
+        [System.Text.Json.Serialization.JsonPropertyName("edit")]
         public bool Edit { get; set; }
 
         private System.Collections.Generic.IDictionary<string, object> _additionalProperties;
 
-        [Newtonsoft.Json.JsonExtensionData]
+        [System.Text.Json.Serialization.JsonExtensionData]
         public System.Collections.Generic.IDictionary<string, object> AdditionalProperties
         {
             get { return _additionalProperties ?? (_additionalProperties = new System.Collections.Generic.Dictionary<string, object>()); }
